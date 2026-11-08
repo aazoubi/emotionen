@@ -39,7 +39,7 @@
     for (let i = 0; i < 46; i++) {
       const a = rnd() * Math.PI * 2, rad = Math.sqrt(rnd());
       const g = svgEl('g', { transform: `translate(${(210 + Math.cos(a) * rad * 180).toFixed(1)} ${(100 + Math.sin(a) * rad * 70).toFixed(1)}) scale(${(0.7 + rnd() * 0.6).toFixed(2)})` });
-      const fish = svgEl('path', { class: 'fish', d: 'M0 0C6 -4.5 16 -4.5 22 0C16 4.5 6 4.5 0 0ZM21 0L29 -5.5L28 0L29 5.5Z' });
+      const fish = svgEl('path', { class: 'fish', d: 'M0 0C8 -6 20 -6 28 0C20 6 8 6 0 0ZM26.5 0L37 -8L35.5 0L37 8ZM9 -4Q16 -11 23 -5' });
       fish.style.animationDelay = `${(-rnd() * 3).toFixed(2)}s`;
       g.appendChild(fish); s.appendChild(g);
     }
@@ -163,6 +163,7 @@
     W = innerWidth; H = innerHeight;
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     Ocean3D.resize(W, H, devicePixelRatio || 1);
+    if (window.Tree3D) Tree3D.resize(W, H, devicePixelRatio || 1, vw < 860);
     needsDraw = true;
   }
   function depthAt(y) {
@@ -238,9 +239,16 @@
     const key = `${Math.round(lamp.x)}|${Math.round(lamp.y)}|${outside}|${r}`;
     if (key === lastMask) return;
     lastMask = key;
-    if (lamp.k <= 0.001) { stage.style.webkitMaskImage = stage.style.maskImage = ''; return; }
+    if (lamp.k <= 0.001) {
+      stage.style.webkitMaskImage = stage.style.maskImage = '';
+      if (cv3d) cv3d.style.webkitMaskImage = cv3d.style.maskImage = '';
+      return;
+    }
     const g = `radial-gradient(circle ${r}px at ${Math.round(lamp.x - stageRect.left)}px ${Math.round(lamp.y - stageRect.top)}px, #000 0%, #000 30%, rgba(0,0,0,${outside}) 100%)`;
     stage.style.webkitMaskImage = g; stage.style.maskImage = g;
+    /* tree3d canvas is full-viewport so lamp coords are viewport-relative (no stageRect offset) */
+    const g3d = `radial-gradient(circle ${r}px at ${Math.round(lamp.x)}px ${Math.round(lamp.y)}px, #000 0%, #000 30%, rgba(0,0,0,${outside}) 100%)`;
+    if (cv3d) { cv3d.style.webkitMaskImage = g3d; cv3d.style.maskImage = g3d; }
   }
 
   /* ── Tree colour: water light above, lamp-white below ─────
@@ -272,6 +280,8 @@
   let W = 0, H = 0;
   let curDepth = 0;
   Ocean3D.init(cv);
+  const cv3d = $('#tree3d');
+  if (cv3d && window.Tree3D) Tree3D.init(cv3d);
 
   const caustics = $('.caustics');
 
@@ -317,6 +327,7 @@
           if (Math.abs(off) < vh * 2) p.el.style.transform = `translate3d(0, ${(off * p.speed).toFixed(1)}px, 0)`;
         }
       } else if (treeSvg.style.transform) treeSvg.style.transform = '';
+      if (window.Tree3D) Tree3D.update({ depth, t, lampX: lamp.x, lampY: lamp.y, lampK: lamp.k, reduced, tilt });
       needsDraw = false;
     }
     requestAnimationFrame(frame);
