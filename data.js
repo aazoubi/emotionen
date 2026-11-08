@@ -139,21 +139,137 @@ window.OCEAN_DATA = {
   }
 };
 
-/* Extended poetic emotion model for the body epilogue.
-   bodyRegion: face_neck | chest | abdomen. */
+/* Extended poetic emotion model — 25 emotions across 5 zones and 3 body regions.
+   bodyRegion: face_neck | chest | abdomen.
+   The full tree, not a reduced subset (ozean-koerper branch). */
 window.OCEAN_DATA.emotionTree = [
-  { id: 'leichtigkeit', de: 'Leichtigkeit', ar: 'خفّة', family: 'Öffnung', zone: 'epi', bodyRegion: 'abdomen', creature: 'offene Schwärme', motion: 'weiches Gleiten', intensity: 0.35, text: 'Was trägt, ohne zu greifen.', sea: 'Phytoplankton erzeugt rund die Hälfte des Sauerstoffs der Erde.' },
-  { id: 'neugier', de: 'Neugier', ar: 'فضول', family: 'Öffnung', zone: 'epi', bodyRegion: 'face_neck', creature: 'silbrige Fische', motion: 'kurze Annäherung', intensity: 0.4, text: 'Der erste Blick, bevor das Urteil kommt.' },
-  { id: 'freude', de: 'Freude', ar: 'فرح', family: 'Öffnung', zone: 'epi', bodyRegion: 'face_neck', creature: 'Rippenquallen', motion: 'pulsierende Offenheit', intensity: 0.45, text: 'Licht, das sich selbst genügt.' },
-  { id: 'stille', de: 'Stille', ar: 'صمت', family: 'Verinnerlichung', zone: 'meso', bodyRegion: 'chest', creature: 'pulsierende Quallen', motion: 'langsame Atmung', intensity: 0.25, text: 'Nicht leer – leise.' },
-  { id: 'scham', de: 'Scham', ar: 'خجل', family: 'Verinnerlichung', zone: 'meso', bodyRegion: 'face_neck', creature: 'zurückgezogene Schwärme', motion: 'Wegdrehen', intensity: 0.5, text: 'Das Gesicht, das sich verbergen will.' },
-  { id: 'sehnsucht', de: 'Sehnsucht', ar: 'حنين', family: 'Verbindung', zone: 'meso', bodyRegion: 'chest', creature: 'Staatsquallen', motion: 'langes Ziehen', intensity: 0.55, text: 'Eine Linie zum Ort, der nicht mehr da ist.' },
-  { id: 'einsamkeit', de: 'Einsamkeit', ar: 'وحدة', family: 'Schwere', zone: 'bathy', bodyRegion: 'chest', creature: 'einzelne Silhouette', motion: 'langsame Entfernung', intensity: 0.6, text: 'Wer hier gesehen werden will, muss sein eigenes Licht machen.' },
-  { id: 'trauer', de: 'Trauer', ar: 'حزن', family: 'Schwere', zone: 'bathy', bodyRegion: 'chest', creature: 'schwere Qualle', motion: 'sinkendes Gewicht', intensity: 0.7, text: 'Das Loslassen, das Zeit braucht.' },
-  { id: 'angst', de: 'Angst', ar: 'خوف', family: 'Schwere', zone: 'bathy', bodyRegion: 'abdomen', creature: 'unruhiger Verband', motion: 'Auseinanderstreuen', intensity: 0.75, text: 'Bereit zur Flucht, auch wenn nichts verfolgt.' },
-  { id: 'wut', de: 'Wut', ar: 'غضب', family: 'Schwere', zone: 'bathy', bodyRegion: 'abdomen', creature: 'gestaute Energie', motion: 'scharfe Richtungswechsel', intensity: 0.8, text: 'Energie ohne Ausweg.' },
-  { id: 'ehrfrucht', de: 'Ehrfurcht', ar: 'خشوع', family: 'Loslassen', zone: 'abysso', bodyRegion: 'abdomen', creature: 'große ruhige Bewegung', motion: 'weites Innehalten', intensity: 0.4, text: 'Leben, das die Sonne nie gebraucht hat.' },
-  { id: 'demut', de: 'Demut', ar: 'تواضع', family: 'Loslassen', zone: 'abysso', bodyRegion: 'abdomen', creature: 'langsame Strömung', motion: 'sinkendes Ego', intensity: 0.3, text: 'Kleiner werden, ohne zu verschwinden.' },
-  { id: 'vertrauen', de: 'Vertrauen', ar: 'ثقة', family: 'Loslassen', zone: 'abysso', bodyRegion: 'chest', creature: 'ruhiger Verband', motion: 'gemeinsames Tragen', intensity: 0.35, text: 'Nicht allein sinken.' },
-  { id: 'trost', de: 'Trost', ar: 'عزاء', family: 'Loslassen', zone: 'roots', bodyRegion: 'abdomen', creature: 'Wurzeln', motion: 'halten', intensity: 0.2, text: 'Was bleibt, hält.' }
+  // ── Sonnenzone · Öffnung ──────────────────────────────────────────
+  { id: 'leichtigkeit', de: 'Leichtigkeit', ar: 'خفّة',
+    family: 'Öffnung', zone: 'epi', bodyRegion: 'chest',
+    creature: 'offene Schwärme', motion: 'weiches Gleiten', intensity: 0.35,
+    text: 'Was trägt, ohne zu greifen.',
+    sea: 'Phytoplankton erzeugt rund die Hälfte des Sauerstoffs der Erde.' },
+
+  { id: 'neugier', de: 'Neugier', ar: 'فضول',
+    family: 'Öffnung', zone: 'epi', bodyRegion: 'face_neck',
+    creature: 'silbrige Fische', motion: 'kurze Annäherung', intensity: 0.4,
+    text: 'Der erste Blick, bevor das Urteil kommt.' },
+
+  { id: 'freude', de: 'Freude', ar: 'فرح',
+    family: 'Öffnung', zone: 'epi', bodyRegion: 'face_neck',
+    creature: 'Rippenquallen', motion: 'pulsierende Offenheit', intensity: 0.45,
+    text: 'Licht, das sich selbst genügt.' },
+
+  { id: 'heiterkeit', de: 'Heiterkeit', ar: 'بهجة',
+    family: 'Öffnung', zone: 'epi', bodyRegion: 'face_neck',
+    creature: 'Sardinenspirale', motion: 'ruhige Kreisbewegung', intensity: 0.3,
+    text: 'Wenn das Schwimmen selbst zum Ziel wird.' },
+
+  { id: 'begeisterung', de: 'Begeisterung', ar: 'حماس',
+    family: 'Öffnung', zone: 'epi', bodyRegion: 'chest',
+    creature: 'dichter Sardinenschwarm', motion: 'ausbreitendes Ausströmen', intensity: 0.5,
+    text: 'Die Energie, die aufwärts zieht.',
+    sea: 'Schwärme können Millionen Individuen umfassen – und bewegen sich wie ein Körper.' },
+
+  // ── Dämmerzone · Verinnerlichung & Verbindung ─────────────────────
+  { id: 'stille', de: 'Stille', ar: 'صمت',
+    family: 'Verinnerlichung', zone: 'meso', bodyRegion: 'chest',
+    creature: 'pulsierende Quallen', motion: 'langsame Atmung', intensity: 0.25,
+    text: 'Nicht leer – leise.' },
+
+  { id: 'scham', de: 'Scham', ar: 'خجل',
+    family: 'Verinnerlichung', zone: 'meso', bodyRegion: 'face_neck',
+    creature: 'zurückgezogene Schwärme', motion: 'Wegdrehen', intensity: 0.5,
+    text: 'Das Gesicht, das sich verbergen will.' },
+
+  { id: 'melancholie', de: 'Melancholie', ar: 'حزن خفيف',
+    family: 'Verinnerlichung', zone: 'meso', bodyRegion: 'chest',
+    creature: 'langsam sinkende Qualle', motion: 'gleichmäßiges Sinken', intensity: 0.4,
+    text: 'Der leise Nachklang von etwas Vergangenem.',
+    sea: 'Laternenfische sinken morgens ab – als würde die Tiefe das Licht zurückfordern.' },
+
+  { id: 'sehnsucht', de: 'Sehnsucht', ar: 'حنين',
+    family: 'Verbindung', zone: 'meso', bodyRegion: 'chest',
+    creature: 'Staatsquallen', motion: 'langes Ziehen', intensity: 0.55,
+    text: 'Eine Linie zum Ort, der nicht mehr da ist.' },
+
+  { id: 'liebe', de: 'Liebe', ar: 'حب',
+    family: 'Verbindung', zone: 'meso', bodyRegion: 'chest',
+    creature: 'umkreisende Staatsquallen', motion: 'gemeinsame Kreisbahn', intensity: 0.45,
+    text: 'Zwei Strömungen, die dieselbe Richtung finden.' },
+
+  { id: 'mitgefuehl', de: 'Mitgefühl', ar: 'تعاطف',
+    family: 'Verbindung', zone: 'meso', bodyRegion: 'chest',
+    creature: 'Pottwal', motion: 'ruhige Begleitung', intensity: 0.35,
+    text: 'Neben jemandem sein, ohne etwas zu lösen.' },
+
+  { id: 'verbundenheit', de: 'Verbundenheit', ar: 'ترابط',
+    family: 'Verbindung', zone: 'meso', bodyRegion: 'chest',
+    creature: 'Laternenfische in Formation', motion: 'synchrones Gleiten', intensity: 0.4,
+    text: 'Wenn mehrere Körper dasselbe spüren.' },
+
+  // ── Mitternachtszone · Schwere ─────────────────────────────────────
+  { id: 'einsamkeit', de: 'Einsamkeit', ar: 'وحدة',
+    family: 'Schwere', zone: 'bathy', bodyRegion: 'chest',
+    creature: 'einzelne Silhouette', motion: 'langsame Entfernung', intensity: 0.6,
+    text: 'Wer hier gesehen werden will, muss sein eigenes Licht machen.' },
+
+  { id: 'trauer', de: 'Trauer', ar: 'حزن',
+    family: 'Schwere', zone: 'bathy', bodyRegion: 'chest',
+    creature: 'schwere Qualle', motion: 'sinkendes Gewicht', intensity: 0.7,
+    text: 'Das Loslassen, das Zeit braucht.' },
+
+  { id: 'schmerz', de: 'Schmerz', ar: 'ألم',
+    family: 'Schwere', zone: 'bathy', bodyRegion: 'chest',
+    creature: 'sich zusammenziehende Qualle', motion: 'Kontraktion', intensity: 0.75,
+    text: 'Der Körper, der etwas nicht vergessen kann.' },
+
+  { id: 'schreck', de: 'Schreck', ar: 'ذعر',
+    family: 'Schwere', zone: 'bathy', bodyRegion: 'face_neck',
+    creature: 'auseinanderschnellender Schwarm', motion: 'plötzliche Explosion', intensity: 0.85,
+    text: 'Eine Sekunde, die den Körper zuerst erreicht.' },
+
+  { id: 'angst', de: 'Angst', ar: 'خوف',
+    family: 'Schwere', zone: 'bathy', bodyRegion: 'abdomen',
+    creature: 'unruhiger Verband', motion: 'Auseinanderstreuen', intensity: 0.75,
+    text: 'Bereit zur Flucht, auch wenn nichts verfolgt.' },
+
+  { id: 'wut', de: 'Wut', ar: 'غضب',
+    family: 'Schwere', zone: 'bathy', bodyRegion: 'abdomen',
+    creature: 'gestaute Energie', motion: 'scharfe Richtungswechsel', intensity: 0.8,
+    text: 'Energie ohne Ausweg.' },
+
+  // ── Tiefsee-Ebene · Loslassen ─────────────────────────────────────
+  { id: 'ehrfurcht', de: 'Ehrfurcht', ar: 'خشوع',
+    family: 'Loslassen', zone: 'abysso', bodyRegion: 'abdomen',
+    creature: 'große ruhige Bewegung', motion: 'weites Innehalten', intensity: 0.4,
+    text: 'Leben, das die Sonne nie gebraucht hat.' },
+
+  { id: 'staunen', de: 'Staunen', ar: 'دهشة',
+    family: 'Loslassen', zone: 'abysso', bodyRegion: 'face_neck',
+    creature: 'Dumbo-Oktopus', motion: 'schwebende Bewegung', intensity: 0.35,
+    text: 'Wenn das Unbekannte keinen Namen mehr braucht.',
+    sea: 'Dumbo-Oktopusse wurden noch in über 7.000 m Tiefe beobachtet – der tiefste bekannte Oktopus.' },
+
+  { id: 'demut', de: 'Demut', ar: 'تواضع',
+    family: 'Loslassen', zone: 'abysso', bodyRegion: 'abdomen',
+    creature: 'langsame Bodenströmung', motion: 'sinkendes Ego', intensity: 0.3,
+    text: 'Kleiner werden, ohne zu verschwinden.' },
+
+  { id: 'dankbarkeit', de: 'Dankbarkeit', ar: 'امتنان',
+    family: 'Loslassen', zone: 'abysso', bodyRegion: 'chest',
+    creature: 'Tiefsee-Seegurke', motion: 'ruhige Bodenberührung', intensity: 0.25,
+    text: 'Für das, was ohne Forderung gegeben wurde.' },
+
+  { id: 'vertrauen', de: 'Vertrauen', ar: 'ثقة',
+    family: 'Loslassen', zone: 'abysso', bodyRegion: 'chest',
+    creature: 'ruhiger Verband', motion: 'gemeinsames Tragen', intensity: 0.35,
+    text: 'Nicht allein sinken.' },
+
+  // ── Hadal · Fundament ─────────────────────────────────────────────
+  { id: 'trost', de: 'Trost', ar: 'عزاء',
+    family: 'Fundament', zone: 'roots', bodyRegion: 'abdomen',
+    creature: 'Wurzeln', motion: 'halten', intensity: 0.2,
+    text: 'Was bleibt, hält.',
+    sea: 'Selbst im Challenger-Tief, bei über 1.000 bar, leben Flohkrebse und Foraminiferen.' },
 ];

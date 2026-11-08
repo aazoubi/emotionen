@@ -280,7 +280,8 @@
   $$('[data-reveal]').forEach((n) => io.observe(n));
 
   /* ── Main loop ─────────────────────────────────────────── */
-  let needsDraw = true, lastY = 0, lastT = performance.now(), lastTreeDepth = -1, tilt = 0, lastZone = '';
+  let needsDraw = true, lastY = 0, lastT = performance.now(), lastTreeDepth = -1, tilt = 0, flowTilt = 0, lastZone = '';
+  const ff = window.FlowField;
   function frame(t) {
     const dt = Math.min(64, t - lastT); lastT = t;
     const y = window.__getScrollY ? window.__getScrollY() : scrollY;
@@ -290,6 +291,7 @@
       curDepth = depth;
       lamp.k = clamp((depth - 600) / 700);
       updateLamp();
+      if (ff) ff.update(depth);
       Ocean3D.draw({ t, dt: reduced ? 0 : dt, depth, lampX: lamp.x, lampY: lamp.y, lampK: lamp.k, scrollDelta: reduced ? 0 : dY, reduced });
       updateHud(depth, idx);
       hud.fill.style.transform = `scaleY(${clamp(y / Math.max(1, docH - vh)).toFixed(4)})`;
@@ -305,7 +307,10 @@
         if (root.dataset.section !== sec) root.dataset.section = sec;
       }
       if (!reduced) {
-        tilt += (clamp(dY * 0.05, -2.5, 2.5) - tilt) * 0.06;     // the current leans the tree a little
+        // organic tilt: scroll velocity + slow flow-field sway
+        const flowComponent = ff ? ff.getSwayAngle(1, t) * 1.6 : 0;
+        flowTilt += (flowComponent - flowTilt) * 0.012;
+        tilt += (clamp(dY * 0.05, -2.5, 2.5) + flowTilt - tilt) * 0.06;
         treeSvg.style.transform = `rotate(${tilt.toFixed(3)}deg)`;
         for (const p of parallax) {
           const off = p.center - (y + vh / 2);
@@ -322,42 +327,70 @@
   applyMotion();
   measure();
 
-  /* Body epilogue interactions */
+  /* Body epilogue interactions — bidirectional: region↔emotion↔tree */
   const tree = (window.OCEAN_DATA && window.OCEAN_DATA.emotionTree) || [];
   const regionLabel = $('#body-region-label');
   const regionList = $('#body-emotions');
   const accessibleList = $('#body-list-items');
+
+  const regionNames = { face_neck: 'Gesicht / Nacken', chest: 'Brust', abdomen: 'Bauch' };
+
   function renderRegion(region) {
-    if (regionLabel) regionLabel.textContent = region === 'face_neck' ? 'Gesicht / Nacken' : region === 'chest' ? 'Brust' : 'Bauch';
+    if (regionLabel) regionLabel.textContent = regionNames[region] || region;
     if (regionList) {
       regionList.innerHTML = '';
       tree.filter((e) => e.bodyRegion === region).forEach((e) => {
         const li = document.createElement('li');
-        li.innerHTML = '<strong></strong><span></span><p></p>';
-        li.querySelector('strong').textContent = e.de + ' · ' + e.ar;
-        li.querySelector('span').textContent = e.family + ' · ' + e.motion;
-        li.querySelector('p').textContent = e.text;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'body-emo-btn';
+        btn.setAttribute('aria-label', `${e.de} – auf dem Baum zeigen`);
+        const strong = document.createElement('strong');
+        strong.textContent = e.de + ' · ' + e.ar;
+        const sub = document.createElement('span');
+        sub.textContent = e.family + ' · ' + e.motion;
+        const em = document.createElement('span');
+        em.className = 'emo-text';
+        em.textContent = e.text;
+        btn.append(strong, sub, em);
+        // Click: highlight the zone label on the tree
+        btn.addEventListener('click', () => {
+          if (window.GlassTree && GlassTree.highlight) GlassTree.highlight(e.id);
+        });
+        li.appendChild(btn);
         regionList.appendChild(li);
       });
     }
     $$('.body-region').forEach((r) => r.classList.toggle('is-active', r.dataset.region === region));
   }
+
   $$('.body-region').forEach((r) => {
     const activate = () => renderRegion(r.dataset.region);
     r.addEventListener('click', activate);
     r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
   });
+
   if (accessibleList) {
-    tree.forEach((e) => {
-      const li = document.createElement('li');
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = e.de + ' – ' + e.ar;
-      btn.addEventListener('click', () => renderRegion(e.bodyRegion));
-      li.appendChild(btn);
-      accessibleList.appendChild(li);
+    ['face_neck', 'chest', 'abdomen'].forEach((region) => {
+      const hdr = document.createElement('li');
+      hdr.style.cssText = 'list-style:none; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-mute); padding:10px 10px 4px; pointer-events:none;';
+      hdr.textContent = regionNames[region];
+      accessibleList.appendChild(hdr);
+      tree.filter((e) => e.bodyRegion === region).forEach((e) => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = e.de + ' – ' + e.ar;
+        btn.addEventListener('click', () => {
+          renderRegion(e.bodyRegion);
+          if (window.GlassTree && GlassTree.highlight) GlassTree.highlight(e.id);
+        });
+        li.appendChild(btn);
+        accessibleList.appendChild(li);
+      });
     });
   }
+
   renderRegion('chest');
 
   /* subtle magnetic pull on the one primary action (GSAP-demo feel, vanilla) */

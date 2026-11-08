@@ -82,7 +82,7 @@
     return `M${f(s.x - nx)} ${f(s.y - ny)}Q${f(s.cx - nx)} ${f(s.cy - ny)} ${f(s.x2 - nx)} ${f(s.y2 - ny)}`;
   };
 
-  const state = { leaves: [], rootMasks: [], labels: [] };
+  const state = { leaves: [], rootMasks: [], labels: [], flowLines: [] };
 
   function drawTubes(group, list) {
     const body = el('g', { class: 'tree-body' });
@@ -113,6 +113,21 @@
     const gLabels = document.getElementById('labels');
 
     drawTubes(gBr, segs);
+
+    // inner flow lines: medial axis of main trunk + branches (w1 > 8)
+    // creates the feeling of living sap / inner movement
+    const gFlow = document.getElementById('flow-lines');
+    segs.filter((s) => s.w1 > 8).forEach((s, i) => {
+      const p = el('path', {
+        d: curve(s, 0),
+        class: 'flow-line',
+        'stroke-width': f(Math.max(0.4, s.w1 * 0.028)),
+        pathLength: 1,
+        'stroke-dashoffset': (i * 0.07 % 0.32).toFixed(3),
+      });
+      gFlow.appendChild(p);
+      state.flowLines.push({ node: p, s, idx: i });
+    });
 
     // roots: same material, revealed through a growing stroke mask
     const mask = el('mask', { id: 'rootMask', maskUnits: 'userSpaceOnUse', x: -200, y: 0, width: 1200, height: 1100 });
@@ -221,5 +236,20 @@
     });
   }
 
-  window.GlassTree = { build, update, layout };
+  // Temporarily highlight a label by emotion id (for body-epilog bidirection)
+  function highlight(id) {
+    const emo = window.OCEAN_DATA && window.OCEAN_DATA.emotionTree
+      ? window.OCEAN_DATA.emotionTree.find((e) => e.id === id)
+      : null;
+    if (!emo) return;
+    const label = state.labels.find((l) => l.zone === emo.zone);
+    if (!label) return;
+    label.node.dataset.state = 'on';
+    label.node.setAttribute('tabindex', 0);
+    label.node.setAttribute('aria-hidden', 'false');
+    label.node.classList.add('label--highlighted');
+    setTimeout(() => label.node.classList.remove('label--highlighted'), 2200);
+  }
+
+  window.GlassTree = { build, update, layout, highlight };
 })();
