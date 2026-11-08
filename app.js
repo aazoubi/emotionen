@@ -141,7 +141,7 @@
     const t = document.getElementById(a.getAttribute('href').slice(1));
     if (!t) return;
     e.preventDefault();
-    t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    if (window.__scrollTo) window.__scrollTo(t); else t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
     history.replaceState(null, '', a.getAttribute('href'));
   });
 
@@ -153,7 +153,8 @@
     treeSvg.setAttribute('viewBox', vw < 860 ? '-80 60 960 960' : '0 0 800 1000');
     GlassTree.layout(vw < 860);
     docH = document.documentElement.scrollHeight;
-    sections.forEach((s) => { const r = s.el.getBoundingClientRect(); s.top = r.top + scrollY; s.h = r.height; });
+    const sy = window.__getScrollY ? window.__getScrollY() : scrollY;
+    sections.forEach((s) => { const r = s.el.getBoundingClientRect(); s.top = r.top + sy; s.h = r.height; });
     resetParallax();
     parallax.forEach((p) => { const r = p.el.getBoundingClientRect(); p.center = r.top + scrollY + r.height / 2; });
     stageRect = stage.getBoundingClientRect();
@@ -279,10 +280,11 @@
   $$('[data-reveal]').forEach((n) => io.observe(n));
 
   /* ── Main loop ─────────────────────────────────────────── */
-  let needsDraw = true, lastY = scrollY, lastT = performance.now(), lastTreeDepth = -1, tilt = 0, lastZone = '';
+  let needsDraw = true, lastY = 0, lastT = performance.now(), lastTreeDepth = -1, tilt = 0, lastZone = '';
   function frame(t) {
     const dt = Math.min(64, t - lastT); lastT = t;
-    const y = scrollY, dY = y - lastY; lastY = y;
+    const y = window.__getScrollY ? window.__getScrollY() : scrollY;
+    const dY = y - lastY; lastY = y;
     if (dY !== 0 || needsDraw || !reduced) {
       const { depth, idx } = depthAt(y);
       curDepth = depth;
@@ -319,5 +321,20 @@
   addEventListener('load', measure);
   applyMotion();
   measure();
+
+  /* subtle magnetic pull on the one primary action (GSAP-demo feel, vanilla) */
+  if (finePointer) {
+    $$('.hero__dive').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        if (reduced) return;
+        const r = btn.getBoundingClientRect();
+        const x = e.clientX - (r.left + r.width / 2);
+        const y = e.clientY - (r.top + r.height / 2);
+        btn.style.transform = `translate(${(x * 0.18).toFixed(1)}px, ${(y * 0.18).toFixed(1)}px)`;
+      });
+      btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+    });
+  }
+
   requestAnimationFrame(frame);
 })();
