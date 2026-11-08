@@ -322,6 +322,30 @@
   </main>
   </div></div><!-- /smooth-content /smooth-wrapper -->
 
+  <section class="body-epilogue" id="koerper" aria-labelledby="koerper-title">
+    <div class="body-epilogue__copy" data-reveal>
+      <p class="eyebrow">Epilog · Der Mensch aus dem Meer</p>
+      <h2 id="koerper-title">Derselbe Organismus, im Körper.</h2>
+      <p>Der Baum bleibt als feines verzweigtes System sichtbar. Die Meereswesen verteilen sich nach ihrer Emotion: Gesicht und Nacken, Brust, Bauch.</p>
+    </div>
+    <div class="body-stage" aria-label="Körperregionen">
+      <svg viewBox="0 0 320 640" class="body-svg" role="img" aria-label="Neutrale menschliche Silhouette">
+        <path class="body-outline" d="M160 34 C132 34 118 52 118 74 C118 92 128 104 140 112 L132 150 C118 170 104 210 104 260 C104 330 112 400 124 470 L116 560 C116 592 136 612 160 612 C184 612 204 592 204 560 L196 470 C208 400 216 330 216 260 C216 210 202 170 188 150 L180 112 C192 104 202 92 202 74 C202 52 188 34 160 34 Z" />
+        <g class="body-region" data-region="face_neck" tabindex="0" role="button" aria-label="Gesicht und Nacken"><circle cx="160" cy="74" r="46" /><text x="160" y="78" text-anchor="middle">Gesicht / Nacken</text></g>
+        <g class="body-region" data-region="chest" tabindex="0" role="button" aria-label="Brust"><rect x="118" y="150" width="84" height="120" rx="24" /><text x="160" y="214" text-anchor="middle">Brust</text></g>
+        <g class="body-region" data-region="abdomen" tabindex="0" role="button" aria-label="Bauch"><rect x="124" y="282" width="72" height="150" rx="24" /><text x="160" y="360" text-anchor="middle">Bauch</text></g>
+      </svg>
+      <aside class="body-detail" id="body-detail" aria-live="polite">
+        <p class="body-detail__region" id="body-region-label">Region wählen</p>
+        <ul id="body-emotions" class="body-emotions"></ul>
+      </aside>
+    </div>
+    <details class="body-list" id="body-list">
+      <summary>Zugängliche Listenansicht</summary>
+      <ul id="body-list-items"></ul>
+    </details>
+  </section>
+
   <dialog class="modal" id="modal" aria-labelledby="modal-title">
     <form method="dialog" class="modal__inner">
       <p class="modal__meta" id="modal-meta"></p>

@@ -356,3 +356,24 @@ h1 em, h2 em { font-style: italic; }
   [data-section='grund'] .tree-stage { opacity: 0.32; transition: opacity 1.2s; }
 }
 @media (max-width: 860px) and (max-height: 500px) { .gauge__readouts { display: none; } }
+
+/* ── Body epilogue ───────────────────────────────────────── */
+.body-epilogue { position: relative; z-index: 4; padding: 24vh clamp(20px, 6vw, 96px) 16vh; }
+.body-epilogue__copy { max-width: 620px; margin-left: clamp(0px, 9vw, 150px); }
+.body-epilogue h2 { font: 300 clamp(34px, 4vw, 52px)/1.08 var(--serif); margin: 0 0 16px; }
+.body-stage { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: start; margin-top: 40px; max-width: 760px; margin-left: clamp(0px, 9vw, 150px); }
+.body-svg { width: min(280px, 42vw); height: auto; }
+.body-outline { fill: rgba(236,248,252,0.04); stroke: var(--specimen); stroke-width: 1; }
+.body-region { cursor: pointer; fill: rgba(108,195,181,0.08); stroke: var(--line); stroke-width: 1; transition: fill .3s, stroke .3s; }
+.body-region text { font: 400 11px var(--sans); fill: var(--ink-soft); pointer-events: none; }
+.body-region:hover, .body-region:focus-visible, .body-region.is-active { fill: rgba(108,195,181,0.22); stroke: var(--accent); }
+.body-detail { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; min-height: 180px; }
+.body-detail__region { margin: 0 0 12px; font: 500 13px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.body-emotions { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.body-emotions li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.body-emotions strong { display: block; font: 300 20px/1.2 var(--serif); }
+.body-emotions span { font-size: 12px; color: var(--ink-mute); }
+.body-list { margin-top: 24px; max-width: 760px; margin-left: clamp(0px, 9vw, 150px); }
+.body-list summary { cursor: pointer; color: var(--accent); }
+.body-list ul { list-style: none; padding: 0; display: grid; gap: 8px; margin-top: 12px; }
+@media (max-width: 860px) { .body-stage { grid-template-columns: 1fr; } .body-svg { margin: 0 auto; } }

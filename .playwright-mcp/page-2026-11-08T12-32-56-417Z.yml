@@ -1,0 +1,250 @@
+- generic [active] [ref=f1e1]:
+  - link "Zum Inhalt springen" [ref=f1e2] [cursor=pointer]:
+    - /url: "#sonne"
+  - generic:
+    - group "Der Baum – das Gefühl der aktuellen Tiefe ist anklickbar":
+      - generic:
+        - generic:
+          - button [aria-hidden]:
+            - generic: Leichtigkeit
+            - generic: خفّة
+          - button [aria-hidden]:
+            - generic: Stille
+            - generic: صمت
+          - button [aria-hidden]:
+            - generic: Einsamkeit
+            - generic: وحدة
+          - button [aria-hidden]:
+            - generic: Ehrfurcht
+            - generic: خشوع
+          - button [aria-hidden]:
+            - generic: Trost
+            - generic: عزاء
+  - complementary "Tiefenmesser" [ref=f1e4]:
+    - generic [ref=f1e5]: 0m
+    - generic [ref=f1e6]: Oberfläche
+    - generic [ref=f1e7]:
+      - generic [ref=f1e8]:
+        - term [ref=f1e9]: Licht
+        - definition [ref=f1e10]: 100 %
+      - generic [ref=f1e11]:
+        - term [ref=f1e12]: Druck
+        - definition [ref=f1e13]: 1 bar
+      - generic [ref=f1e14]:
+        - term [ref=f1e15]: Temp.
+        - definition [ref=f1e16]: ≈ 22 °C
+  - navigation "Tiefenzonen" [ref=f1e18]:
+    - list [ref=f1e19]:
+      - listitem [ref=f1e20]:
+        - link [ref=f1e21] [cursor=pointer]:
+          - /url: "#oberflaeche"
+      - listitem [ref=f1e23]:
+        - link [ref=f1e24] [cursor=pointer]:
+          - /url: "#sonne"
+      - listitem [ref=f1e26]:
+        - link [ref=f1e27] [cursor=pointer]:
+          - /url: "#daemmerung"
+      - listitem [ref=f1e29]:
+        - link [ref=f1e30] [cursor=pointer]:
+          - /url: "#mitternacht"
+      - listitem [ref=f1e32]:
+        - link [ref=f1e33] [cursor=pointer]:
+          - /url: "#abgrund"
+      - listitem [ref=f1e35]:
+        - link [ref=f1e36] [cursor=pointer]:
+          - /url: "#graben"
+      - listitem [ref=f1e38]:
+        - link [ref=f1e39] [cursor=pointer]:
+          - /url: "#grund"
+  - button "Bewegung reduzieren" [ref=f1e41] [cursor=pointer]
+  - main [ref=f1e46]:
+    - generic:
+      - generic:
+        - paragraph: Eine Reise über 10.935 Meter
+        - heading "Der Baum" [level=1]:
+          - generic: Der
+          - emphasis: Baum
+        - paragraph: Was bleibt, wenn das Licht geht?
+        - paragraph: ماذا يبقى حين يرحل الضوء؟
+      - link "Abtauchen" [ref=f1e47] [cursor=pointer]:
+        - /url: "#sonne"
+    - generic:
+      - article:
+        - paragraph: Epipelagial · 0 – 200 m
+        - heading "Leicht." [level=2]:
+          - emphasis:
+            - generic [aria-hidden]: L
+            - generic [aria-hidden]: e
+            - generic [aria-hidden]: i
+            - generic [aria-hidden]: c
+            - generic [aria-hidden]: h
+            - generic [aria-hidden]: t
+            - generic [aria-hidden]: .
+        - paragraph: Alles trägt hier. Das Licht, das Wasser, du selbst.
+        - paragraph:
+          - strong: ≈ 10 m
+          - text: Danach ist das meiste Rot verschluckt. Die Welt wird blau.
+        - button "Über die Sonnenzone" [ref=f1e50] [cursor=pointer]
+      - generic:
+        - button "Sardinenschwarm – Fakt öffnen" [ref=f1e51] [cursor=pointer]
+        - generic: Sardinen · 0–100 m
+      - generic:
+        - button "Grüne Meeresschildkröte – Fakt öffnen" [ref=f1e145] [cursor=pointer]
+        - generic: Grüne Meeresschildkröte · 0–50 m
+      - generic [aria-hidden]:
+        - button [ref=f1e154] [cursor=pointer]
+        - generic: Korallenriff · 0–50 m
+    - generic:
+      - article:
+        - paragraph: Mesopelagial · 200 – 1.000 m
+        - heading "Stille." [level=2]:
+          - emphasis:
+            - generic [aria-hidden]: S
+            - generic [aria-hidden]: t
+            - generic [aria-hidden]: i
+            - generic [aria-hidden]: l
+            - generic [aria-hidden]: l
+            - generic [aria-hidden]: e
+            - generic [aria-hidden]: .
+        - paragraph: Das Licht wird zur Erinnerung. Die Blätter lassen los.
+        - paragraph:
+          - strong: ≈ 1 %
+          - text: So viel Sonnenlicht erreicht noch 200 m Tiefe.
+        - button "Über die Dämmerzone" [ref=f1e155] [cursor=pointer]
+      - generic:
+        - button "Pottwal – Fakt öffnen" [ref=f1e156] [cursor=pointer]
+        - generic: Pottwal · taucht bis 2.000 m
+      - generic:
+        - button "Staatsqualle – Fakt öffnen" [ref=f1e161] [cursor=pointer]
+        - generic: Staatsqualle
+      - generic:
+        - button "Laternenfische – Fakt öffnen" [ref=f1e189] [cursor=pointer]
+        - generic: Laternenfische · 300–1.500 m
+    - generic:
+      - article:
+        - paragraph: Bathypelagial · 1.000 – 4.000 m
+        - heading "Allein." [level=2]:
+          - emphasis:
+            - generic [aria-hidden]: A
+            - generic [aria-hidden]: l
+            - generic [aria-hidden]: l
+            - generic [aria-hidden]: e
+            - generic [aria-hidden]: i
+            - generic [aria-hidden]: "n"
+            - generic [aria-hidden]: .
+        - paragraph: Kein Sonnenstrahl mehr. Nur das Licht, das Lebewesen selbst machen – und die Lampe, mit der wir hinsehen.
+        - paragraph:
+          - strong: ≈ 76 %
+          - text: der beobachteten Tiere der Wassersäule können selbst leuchten.
+        - button "Über die Mitternachtszone" [ref=f1e236] [cursor=pointer]
+      - generic:
+        - button "Tiefsee-Anglerfisch – Fakt öffnen" [ref=f1e237] [cursor=pointer]
+        - generic: Tiefsee-Anglerfisch · 1.000–4.000 m
+      - generic:
+        - button "Atolla-Qualle – Fakt öffnen" [ref=f1e245] [cursor=pointer]
+        - generic: Atolla-Qualle · 1.000–4.000 m
+      - generic:
+        - button "Kammqualle – Fakt öffnen" [ref=f1e285] [cursor=pointer]
+        - generic: Kammqualle · 200–3.000 m
+      - generic:
+        - button "Vampirtintenfisch – Fakt öffnen" [ref=f1e297] [cursor=pointer]
+        - generic: Vampirtintenfisch · 600–1.200 m
+    - generic:
+      - article:
+        - paragraph: Abyssopelagial · 4.000 – 6.000 m
+        - heading "Ehrfurcht." [level=2]:
+          - emphasis:
+            - generic [aria-hidden]: E
+            - generic [aria-hidden]: h
+            - generic [aria-hidden]: r
+            - generic [aria-hidden]: f
+            - generic [aria-hidden]: u
+            - generic [aria-hidden]: r
+            - generic [aria-hidden]: c
+            - generic [aria-hidden]: h
+            - generic [aria-hidden]: t
+            - generic [aria-hidden]: .
+        - paragraph: Leben, das die Sonne nie gebraucht hat.
+        - paragraph:
+          - strong: ≈ 500 kg
+          - text: lasten bei 5.000 m auf jedem Quadratzentimeter.
+        - button "Über die Tiefsee-Ebene" [ref=f1e307] [cursor=pointer]
+      - generic:
+        - button "Tiefsee-Seegurke – Fakt öffnen" [ref=f1e308] [cursor=pointer]
+        - generic: Tiefsee-Seegurke · 4.000–9.000 m
+      - generic:
+        - button "Dumbo-Oktopus – Fakt öffnen" [ref=f1e317] [cursor=pointer]
+        - generic: Dumbo-Oktopus · bis 7.000 m
+      - generic:
+        - button "Schwarzer Raucher – Fakt öffnen" [ref=f1e323] [cursor=pointer]:
+          - generic: Schwarzer Raucher · bis 400 °C
+        - button "Riesenröhrenwurm – Fakt öffnen" [ref=f1e324] [cursor=pointer]:
+          - generic: Riesenröhrenwurm
+    - generic:
+      - article:
+        - paragraph: Hadal · 6.000 – 10.935 m
+        - heading "Trost." [level=2]:
+          - emphasis:
+            - generic [aria-hidden]: T
+            - generic [aria-hidden]: r
+            - generic [aria-hidden]: o
+            - generic [aria-hidden]: s
+            - generic [aria-hidden]: t
+            - generic [aria-hidden]: .
+        - paragraph: Der Baum hat alles losgelassen. Was bleibt, sind seine Wurzeln.
+        - paragraph:
+          - strong: "> 1.000 bar"
+          - text: im Challenger-Tief. Und trotzdem Leben.
+        - button "Über den Graben" [ref=f1e325] [cursor=pointer]
+      - generic:
+        - button "Mariana-Scheibenbauch – Fakt öffnen" [ref=f1e326] [cursor=pointer]
+        - generic: Mariana-Scheibenbauch · bis 8.000 m
+      - generic:
+        - button "Tiefsee-Flohkrebs – Fakt öffnen" [ref=f1e331] [cursor=pointer]
+        - generic: Flohkrebs · bis 10.900 m
+    - generic:
+      - generic:
+        - paragraph: Challenger-Tief · 10.935 m
+        - heading "Hier unten fällt nichts mehr. Was bleibt, hält." [level=2]:
+          - text: Hier unten fällt nichts mehr.
+          - emphasis: Was bleibt, hält.
+        - paragraph: هنا في الأعماق لا يسقط شيء. وما يبقى… يثبت.
+        - link "↑ zurück zur Oberfläche" [ref=f1e335] [cursor=pointer]:
+          - /url: "#oberflaeche"
+        - paragraph: Inspiriert von „شجرة المشاعر“ von Amin Sabry. Tiefen gerundet; Druck und Temperatur sind reale Näherungswerte.
+  - region [ref=f1e336]:
+    - generic [ref=f1e337]:
+      - paragraph [ref=f1e338]: Epilog · Der Mensch aus dem Meer
+      - heading "Derselbe Organismus, im Körper." [level=2] [ref=f1e339]
+      - paragraph [ref=f1e340]: "Der Baum bleibt als feines verzweigtes System sichtbar. Die Meereswesen verteilen sich nach ihrer Emotion: Gesicht und Nacken, Brust, Bauch."
+    - generic "Körperregionen" [ref=f1e341]:
+      - img "Neutrale menschliche Silhouette" [ref=f1e342]:
+        - button "Gesicht und Nacken" [ref=f1e344] [cursor=pointer]:
+          - generic: Gesicht / Nacken
+        - button "Brust" [ref=f1e346] [cursor=pointer]
+        - button "Bauch" [ref=f1e348] [cursor=pointer]
+      - complementary [ref=f1e350]:
+        - paragraph [ref=f1e351]: Brust
+        - list [ref=f1e352]:
+          - listitem [ref=f1e353]:
+            - strong [ref=f1e354]: Stille · صمت
+            - text: Verinnerlichung · langsame Atmung
+            - paragraph [ref=f1e355]: Nicht leer – leise.
+          - listitem [ref=f1e356]:
+            - strong [ref=f1e357]: Sehnsucht · حنين
+            - text: Verbindung · langes Ziehen
+            - paragraph [ref=f1e358]: Eine Linie zum Ort, der nicht mehr da ist.
+          - listitem [ref=f1e359]:
+            - strong [ref=f1e360]: Einsamkeit · وحدة
+            - text: Schwere · langsame Entfernung
+            - paragraph [ref=f1e361]: Wer hier gesehen werden will, muss sein eigenes Licht machen.
+          - listitem [ref=f1e362]:
+            - strong [ref=f1e363]: Trauer · حزن
+            - text: Schwere · sinkendes Gewicht
+            - paragraph [ref=f1e364]: Das Loslassen, das Zeit braucht.
+          - listitem [ref=f1e365]:
+            - strong [ref=f1e366]: Vertrauen · ثقة
+            - text: Loslassen · gemeinsames Tragen
+            - paragraph [ref=f1e367]: Nicht allein sinken.
+    - group [ref=f1e368]:
+      - generic "Zugängliche Listenansicht" [ref=f1e369] [cursor=pointer]

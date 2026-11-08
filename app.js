@@ -261,10 +261,10 @@
     const vars = `${edge}|${leaf}|${a.toFixed(2)}`;
     if (vars === lastTree) return;
     lastTree = vars;
-    stage.style.setProperty('--edge', `rgba(${edge}, ${(0.7 * a + 0.1).toFixed(3)})`);
-    stage.style.setProperty('--body', `rgba(${edge}, ${(0.06 * a + 0.015).toFixed(3)})`);
-    stage.style.setProperty('--leaf', `rgba(${leaf}, ${(0.5 * a + 0.06).toFixed(3)})`);
-    stage.style.setProperty('--leaf-edge', `rgba(${leaf}, ${(0.85 * a + 0.12).toFixed(3)})`);
+    stage.style.setProperty('--edge', `rgba(${edge}, ${(0.82 * a + 0.16).toFixed(3)})`);
+    stage.style.setProperty('--body', `rgba(${edge}, ${(0.16 * a + 0.04).toFixed(3)})`);
+    stage.style.setProperty('--leaf', `rgba(${leaf}, ${(0.62 * a + 0.1).toFixed(3)})`);
+    stage.style.setProperty('--leaf-edge', `rgba(${leaf}, ${(0.9 * a + 0.16).toFixed(3)})`);
   }
 
   /* ── Ocean (Three.js WebGL) ────────────────────────────── */
@@ -321,6 +321,44 @@
   addEventListener('load', measure);
   applyMotion();
   measure();
+
+  /* Body epilogue interactions */
+  const tree = (window.OCEAN_DATA && window.OCEAN_DATA.emotionTree) || [];
+  const regionLabel = $('#body-region-label');
+  const regionList = $('#body-emotions');
+  const accessibleList = $('#body-list-items');
+  function renderRegion(region) {
+    if (regionLabel) regionLabel.textContent = region === 'face_neck' ? 'Gesicht / Nacken' : region === 'chest' ? 'Brust' : 'Bauch';
+    if (regionList) {
+      regionList.innerHTML = '';
+      tree.filter((e) => e.bodyRegion === region).forEach((e) => {
+        const li = document.createElement('li');
+        li.innerHTML = '<strong></strong><span></span><p></p>';
+        li.querySelector('strong').textContent = e.de + ' · ' + e.ar;
+        li.querySelector('span').textContent = e.family + ' · ' + e.motion;
+        li.querySelector('p').textContent = e.text;
+        regionList.appendChild(li);
+      });
+    }
+    $$('.body-region').forEach((r) => r.classList.toggle('is-active', r.dataset.region === region));
+  }
+  $$('.body-region').forEach((r) => {
+    const activate = () => renderRegion(r.dataset.region);
+    r.addEventListener('click', activate);
+    r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+  });
+  if (accessibleList) {
+    tree.forEach((e) => {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = e.de + ' – ' + e.ar;
+      btn.addEventListener('click', () => renderRegion(e.bodyRegion));
+      li.appendChild(btn);
+      accessibleList.appendChild(li);
+    });
+  }
+  renderRegion('chest');
 
   /* subtle magnetic pull on the one primary action (GSAP-demo feel, vanilla) */
   if (finePointer) {
