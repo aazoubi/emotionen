@@ -1,17 +1,16 @@
-/* Three.js WebGL tree — replaces SVG branch geometry with lit glass TubeGeometry.
-   Labels, leaves, and flow-lines stay in tree.js / SVG for accessibility.
-   Coordinate system: SVG space (0–800 x, 0–1000 y, y-down) matched via camera setup
-   and renderer viewport clipped to the tree-stage's visible SVG area. */
+/* Three.js tree — a living, translucent organism instead of drawn lines.
+   Same deterministic growth as tree.js (labels, leaves and emotion branches stay aligned),
+   plus: real depth (z), tapered limbs with grown-together forks, bark grain, sap moving
+   through the core, fine twigs, and real leaves that let light through.
+   Coordinate system: SVG viewBox space (y down), renderer clipped to the tree stage. */
 window.Tree3D = (function () {
   'use strict';
   if (typeof THREE === 'undefined') {
     return { init: function () {}, update: function () {}, resize: function () {} };
   }
-
   var T = THREE;
   var clamp = function (v, a, b) { return Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, v)); };
 
-  /* ── deterministic branch generator — same seed as tree.js ── */
   function mulberry32(a) {
     return function () {
       a |= 0; a = (a + 0x6d2b79f5) | 0;
@@ -20,19 +19,22 @@ window.Tree3D = (function () {
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
-  var rand = mulberry32(20240611);
+  var rand = mulberry32(20240611);           // identical sequence to tree.js
   var R = function (a, b) { return a + rand() * (b - a); };
+  var randZ = mulberry32(777);               // separate stream for depth: keeps 2D in sync
+  var RZ = function (a, b) { return a + randZ() * (b - a); };
   var BASE = { x: 400, y: 640 };
   var MAX_LVL = 7, ROOT_LVL = 5;
   var segs = [], roots = [];
 
-  function grow(x, y, ang, len, w, lvl) {
+  function grow(x, y, z, ang, len, w, lvl, d0) {
     var x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+    var z2 = z + (lvl > 0 ? RZ(-0.55, 0.55) * len : 0);
     var bend = R(-0.28, 0.28) * len;
     var cx = (x + x2) / 2 + Math.cos(ang + Math.PI / 2) * bend;
     var cy = (y + y2) / 2 + Math.sin(ang + Math.PI / 2) * bend;
     var w2 = lvl === MAX_LVL ? 0.6 : w * 0.7;
-    segs.push({ x: x, y: y, cx: cx, cy: cy, x2: x2, y2: y2, w1: w, w2: w2, lvl: lvl });
+    segs.push({ x: x, y: y, z: z, cx: cx, cy: cy, cz: (z + z2) / 2 + RZ(-0.1, 0.1) * len, x2: x2, y2: y2, z2: z2, w1: w, w2: w2, lvl: lvl, d0: d0, len: len });
     if (lvl === MAX_LVL) return;
     var n = lvl < 1 ? 2 : rand() < 0.32 ? 3 : 2;
     var spread = lvl < 2 ? 0.55 : R(0.35, 0.62);
@@ -40,34 +42,29 @@ window.Tree3D = (function () {
       var a = ang + (n === 2 ? (i ? spread : -spread) : (i - 1) * spread) + R(-0.12, 0.12);
       a = a * 0.86 + (-Math.PI / 2) * 0.14;
       a = Math.min(Math.max(a, -Math.PI + 0.12), -0.12);
-      grow(x2, y2, a, len * R(0.72, 0.82), w2, lvl + 1);
+      grow(x2, y2, z2, a, len * R(0.72, 0.82), w2, lvl + 1, d0 + len);
     }
   }
-
-  function rootGrow(x, y, ang, len, w, lvl) {
-    var x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+  function rootGrow(x, y, z, ang, len, w, lvl, d0) {
+    var x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len, z2 = z + RZ(-0.5, 0.5) * len;
     var bend = R(-0.35, 0.35) * len;
     var cx = (x + x2) / 2 + Math.cos(ang + Math.PI / 2) * bend;
     var cy = (y + y2) / 2 + Math.sin(ang + Math.PI / 2) * bend;
     var w2 = lvl === ROOT_LVL ? 0.6 : Math.max(1.2, w * 0.68);
-    roots.push({ x: x, y: y, cx: cx, cy: cy, x2: x2, y2: y2, w1: w, w2: w2, lvl: lvl });
+    roots.push({ x: x, y: y, z: z, cx: cx, cy: cy, cz: (z + z2) / 2, x2: x2, y2: y2, z2: z2, w1: w, w2: w2, lvl: lvl, d0: d0, len: len });
     if (lvl === ROOT_LVL) return;
     var n = rand() < 0.45 ? 2 : 1;
     for (var i = 0; i < n; i++) {
       var a = ang + (n === 2 ? (i ? 0.5 : -0.5) : R(-0.3, 0.3)) + R(-0.15, 0.15);
       a = a * 0.8 + (Math.PI / 2) * 0.2;
       a = Math.min(Math.max(a, 0.15), Math.PI - 0.15);
-      rootGrow(x2, y2, a, len * R(0.78, 0.9), w2, lvl + 1);
+      rootGrow(x2, y2, z2, a, len * R(0.78, 0.9), w2, lvl + 1, d0 + len);
     }
   }
-
   function generateTree() {
-    grow(BASE.x, BASE.y, -Math.PI / 2 + 0.03, 175, 34, 0);
+    grow(BASE.x, BASE.y, 0, -Math.PI / 2 + 0.03, 175, 34, 0, 0);
     var minY = Infinity, maxDX = 0;
-    segs.forEach(function (s) {
-      minY = Math.min(minY, s.y2, s.cy);
-      maxDX = Math.max(maxDX, Math.abs(s.x2 - BASE.x), Math.abs(s.cx - BASE.x));
-    });
+    segs.forEach(function (s) { minY = Math.min(minY, s.y2, s.cy); maxDX = Math.max(maxDX, Math.abs(s.x2 - BASE.x), Math.abs(s.cx - BASE.x)); });
     var k = Math.min(1, (BASE.y - 70) / (BASE.y - minY), 330 / maxDX);
     var sc = function (x, y) { return [BASE.x + (x - BASE.x) * k, BASE.y + (y - BASE.y) * k]; };
     segs.forEach(function (s) {
@@ -75,163 +72,297 @@ window.Tree3D = (function () {
       r = sc(s.x, s.y); s.x = r[0]; s.y = r[1];
       r = sc(s.cx, s.cy); s.cx = r[0]; s.cy = r[1];
       r = sc(s.x2, s.y2); s.x2 = r[0]; s.y2 = r[1];
+      s.z *= k; s.cz *= k; s.z2 *= k; s.len *= k; s.d0 *= k;
     });
     [-1.15, -0.45, 0.1, 0.6, 1.2].forEach(function (a, i) {
-      rootGrow(BASE.x + (i - 2) * 6, BASE.y - 4, Math.PI / 2 + a, R(62, 78), 16 - Math.abs(i - 2) * 2, 0);
+      rootGrow(BASE.x + (i - 2) * 6, BASE.y - 4, 0, Math.PI / 2 + a, R(62, 78), 16 - Math.abs(i - 2) * 2, 0, 0);
     });
   }
 
-  /* ── geometry utilities ──────────────────────────────────── */
-  function mergeGeos(geos) {
+  /* ── Shaders ─────────────────────────────────────────────── */
+  var NOISE = [
+    'float h3(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,37.719))) * 43758.5453); }',
+    'float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);',
+    ' return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),',
+    '  mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }'
+  ].join('\n');
+
+  var WOOD_V = [
+    'attribute float aDist, aW;',
+    'uniform float uTime, uSway;',
+    'varying vec3 vN, vW; varying vec2 vUv; varying float vDist, vWd;',
+    'void main(){',
+    '  vec3 p = position;',
+    // thinner wood moves more and later: a soft, mass-dependent sway from the shared current
+    '  float flex = pow(clamp(1. - aW / 34., 0., 1.), 2.2) * (640. - p.y) / 640.;',
+    '  p.x += uSway * flex * 14.; p.z += sin(uTime * .6 + p.y * .01) * flex * 4.;',
+    '  vN = normal; vUv = uv; vDist = aDist; vWd = aW;',
+    '  vec4 wp = modelMatrix * vec4(p, 1.); vW = wp.xyz;',
+    '  gl_Position = projectionMatrix * viewMatrix * wp;',
+    '}'
+  ].join('\n');
+  var WOOD_F = [
+    'uniform vec3 uTint, uPale, uDeep; uniform float uSun, uLampK, uLampR, uTime, uOpacity, uSap; uniform vec2 uLamp;',
+    'varying vec3 vN, vW; varying vec2 vUv; varying float vDist, vWd;',
+    NOISE,
+    'void main(){',
+    '  vec3 n = normalize(vN); if (n.z < 0.) n = -n;',
+    '  float fres = pow(1. - n.z, 1.8);',
+    // bark: long grain running with the limb, finer on thin wood
+    '  float g = vn(vec3(vUv.y * 22., vDist * .045, 0.)) * .6 + vn(vec3(vUv.y * 60., vDist * .2, 3.)) * .4;',
+    '  float grain = .78 + .3 * g;',
+    '  vec3 L = normalize(vec3(.25, -1., .55));',
+    '  float wrap = (dot(n, L) + .5) / 1.5;',
+    '  vec2 dl = vW.xy - uLamp; float fall = uLampK * (1. - smoothstep(.15, 1., length(dl) / uLampR));',
+    '  vec3 Ll = normalize(vec3(-dl, uLampR * .7));',
+    '  vec3 light = uTint * uSun * (max(wrap, 0.) * .85 + .25) + vec3(1., .97, .92) * fall * (max(dot(n, Ll), 0.) * .9 + .2);',
+    '  vec3 body = mix(uDeep, uPale, fres * .8 + .2) * grain;',
+    '  vec3 c = body * light;',
+    '  vec3 H = normalize(L + vec3(0., 0., 1.)); c += pow(max(dot(n, H), 0.), 36.) * .35 * (uTint * uSun + fall);',
+    // sap: slow pulses travel from the roots outward through the translucent core
+    '  float sap = pow(.5 + .5 * sin(vDist * .022 - uTime * 1.1), 10.) * (1. - fres) * uSap;',
+    '  c += sap * vec3(.62, .86, .84) * (uSun * .5 + fall * .6 + .12);',
+    '  float a = (.42 + fres * .5 + (1. - grain) * .2) * uOpacity;',
+    '  gl_FragColor = vec4(c, a);',
+    '}'
+  ].join('\n');
+
+  var LEAF_V = [
+    'attribute float aOp, aId;',
+    'uniform float uTime;',
+    'varying vec3 vN, vW; varying vec2 vP; varying float vOp, vId;',
+    'void main(){',
+    '  vec3 p = position;',
+    '  p.z += sin(uTime * 2.1 + aId * 1.7) * 1.2 * (p.x / 18.);',            // flutter at the tip
+    '  vec4 lp = instanceMatrix * vec4(p, 1.);',
+    '  vN = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * normal);',
+    '  vP = position.xy; vOp = aOp; vId = aId;',
+    '  vec4 wp = modelMatrix * lp; vW = wp.xyz;',
+    '  gl_Position = projectionMatrix * viewMatrix * wp;',
+    '}'
+  ].join('\n');
+  var LEAF_F = [
+    'uniform vec3 uTint, uCol; uniform float uSun, uLampK, uLampR; uniform vec2 uLamp;',
+    'varying vec3 vN, vW; varying vec2 vP; varying float vOp, vId;',
+    NOISE,
+    'void main(){',
+    '  vec3 n = normalize(vN); float facing = n.z; if (n.z < 0.) n = -n;',
+    '  vec3 L = normalize(vec3(.25, -1., .55));',
+    '  float dif = max(dot(n, L), 0.);',
+    // veins: midrib and lateral veins, lighter where light passes through
+    '  float mid = 1. - smoothstep(0., .5, abs(vP.y));',
+    '  float lat = 1. - smoothstep(0., .35, abs(fract(vP.x * .28 - abs(vP.y) * .22) - .5) * 2.4);',
+    '  float hue = h3(vec3(vId, 1., 2.));',
+    '  vec3 base = uCol * (.82 + .3 * hue) * (.9 + .15 * vn(vec3(vP * .6, vId)));',
+    '  base = mix(base, base * 1.35 + .04, max(mid, lat * .45));',
+    '  float trans = (1. - dif) * .55;',                                    // light from above shines through
+    '  vec2 dl = vW.xy - uLamp; float fall = uLampK * (1. - smoothstep(.15, 1., length(dl) / uLampR));',
+    '  vec3 c = base * (uTint * uSun * (dif * .7 + .3 + trans) + fall * .9);',
+    '  c += pow(max(dot(n, normalize(L + vec3(0., 0., 1.))), 0.), 30.) * .18 * uSun;',
+    '  gl_FragColor = vec4(c, .92 * vOp);',
+    '}'
+  ].join('\n');
+
+  var TWIG_V = 'attribute float aT; varying float vT; varying vec3 vW; uniform float uSway, uTime; void main(){ vec3 p = position; p.x += uSway * 14. * (640. - p.y) / 640.; vT = aT; vec4 wp = modelMatrix * vec4(p, 1.); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }';
+  var TWIG_F = 'uniform vec3 uTint; uniform float uSun, uOpacity, uLampK, uLampR; uniform vec2 uLamp; varying float vT; varying vec3 vW; void main(){ float fall = uLampK * (1. - smoothstep(.15, 1., length(vW.xy - uLamp) / uLampR)); vec3 c = vec3(.78, .88, .9) * (uTint * uSun * .85 + fall + .05); gl_FragColor = vec4(c, (.55 - vT * .25) * uOpacity); }';
+
+  /* ── Geometry ──────────────────────────────────────────── */
+  // tapered tube along a quadratic curve, with distance-from-root and width per vertex
+  function taperTube(s, ts, rs) {
+    var c = new T.QuadraticBezierCurve3(new T.Vector3(s.x, s.y, s.z), new T.Vector3(s.cx, s.cy, s.cz), new T.Vector3(s.x2, s.y2, s.z2));
+    var g = new T.TubeGeometry(c, ts, Math.max(0.6, s.w1 / 2), rs, false);
+    var pos = g.attributes.position, uv = g.attributes.uv, n = pos.count;
+    var dist = new Float32Array(n), wid = new Float32Array(n), P = new T.Vector3(), V = new T.Vector3();
+    for (var i = 0; i < n; i++) {
+      var u = uv.getX(i);
+      c.getPoint(u, P);
+      var w = s.w1 + (s.w2 - s.w1) * Math.pow(u, 0.9);
+      var f = Math.max(0.6, w / 2) / Math.max(0.6, s.w1 / 2);
+      V.fromBufferAttribute(pos, i).sub(P).multiplyScalar(f).add(P);
+      pos.setXYZ(i, V.x, V.y, V.z);
+      dist[i] = s.d0 + u * s.len; wid[i] = w;
+    }
+    g.setAttribute('aDist', new T.BufferAttribute(dist, 1));
+    g.setAttribute('aW', new T.BufferAttribute(wid, 1));
+    g.computeVertexNormals();
+    return g;
+  }
+  // forks grow together: a soft sphere where a limb leaves its parent
+  function joint(s) {
+    var r = Math.max(0.6, s.w1 / 2) * 1.04;
+    var g = new T.SphereGeometry(r, 10, 8);
+    g.translate(s.x, s.y, s.z);
+    var n = g.attributes.position.count;
+    g.setAttribute('aDist', new T.BufferAttribute(new Float32Array(n).fill(s.d0), 1));
+    g.setAttribute('aW', new T.BufferAttribute(new Float32Array(n).fill(s.w1), 1));
+    return g;
+  }
+  function merge(geos) {
     if (!geos.length) return null;
-    var allPos = [], allNor = [], allUv = [], allIdx = [], base = 0;
+    var names = ['position', 'normal', 'uv', 'aDist', 'aW'], sizes = { position: 3, normal: 3, uv: 2, aDist: 1, aW: 1 };
+    var out = {}, idx = [], base = 0;
+    names.forEach(function (k) { out[k] = []; });
     geos.forEach(function (g) {
-      var p = g.attributes.position.array;
-      var n = g.attributes.normal ? g.attributes.normal.array : null;
-      var u = g.attributes.uv ? g.attributes.uv.array : null;
-      var idx = g.index ? g.index.array : null;
-      for (var i = 0; i < p.length; i++) allPos.push(p[i]);
-      if (n) for (var i = 0; i < n.length; i++) allNor.push(n[i]);
-      if (u) for (var i = 0; i < u.length; i++) allUv.push(u[i]);
-      if (idx) for (var i = 0; i < idx.length; i++) allIdx.push(idx[i] + base);
+      names.forEach(function (k) { var a = g.attributes[k]; if (a) for (var i = 0; i < a.array.length; i++) out[k].push(a.array[i]); });
+      if (g.index) for (var i = 0; i < g.index.array.length; i++) idx.push(g.index.array[i] + base);
       base += g.attributes.position.count;
+      g.dispose();
     });
     var m = new T.BufferGeometry();
-    m.setAttribute('position', new T.BufferAttribute(new Float32Array(allPos), 3));
-    if (allNor.length) m.setAttribute('normal', new T.BufferAttribute(new Float32Array(allNor), 3));
-    if (allUv.length) m.setAttribute('uv', new T.BufferAttribute(new Float32Array(allUv), 2));
-    if (allIdx.length) m.setIndex(new T.BufferAttribute(new Uint32Array(allIdx), 1));
+    names.forEach(function (k) { m.setAttribute(k, new T.BufferAttribute(new Float32Array(out[k]), sizes[k])); });
+    m.setIndex(new T.BufferAttribute(new Uint32Array(idx), 1));
     return m;
   }
 
-  function makeTube(seg, zOff, ts, rs) {
-    var c = new T.QuadraticBezierCurve3(
-      new T.Vector3(seg.x,  seg.y,  zOff),
-      new T.Vector3(seg.cx, seg.cy, zOff * 0.6),
-      new T.Vector3(seg.x2, seg.y2, zOff)
-    );
-    return new T.TubeGeometry(c, ts, Math.max(0.7, seg.w1 / 2), rs, false);
-  }
-
-  /* ── scene ───────────────────────────────────────────────── */
+  /* ── Scene ─────────────────────────────────────────────── */
   var renderer, scene, camera;
-  var pivotGroup, contentGroup, rootPivot, rootContent;
-  var trunkMat, branchMat, rootMats = [];
-  var W = 0, H = 0;
-  var vbX = 0, vbY = 0, vbW = 800, vbH = 1000;
-  var cachedVp = null;
+  var pivotGroup, rootPivot;
+  var woodMats = [], rootMats = [], twigMat, leafMesh, leafMat, leafOp, leafCount = 0, lastLeafVersion = -1;
+  var shared;
+  var W = 0, H = 0, vbX = 0, vbY = 0, vbW = 800, vbH = 1000, cachedVp = null;
 
-  function buildBranches() {
-    var thick = [], thin = [];
-    segs.forEach(function (s) {
-      /* thick trunk and primary branches: full TubeGeometry with more faces */
-      if (s.w1 > 7) thick.push(makeTube(s, 0, 10, 7));
-      /* fine secondary and tertiary branches: lighter geometry */
-      else if (s.w1 > 1.8) thin.push(makeTube(s, 0, 5, 5));
+  function woodMat(pale, deep, sap) {
+    var m = new T.ShaderMaterial({
+      uniforms: {
+        uTime: shared.uTime, uSun: shared.uSun, uTint: shared.uTint, uLamp: shared.uLamp, uLampK: shared.uLampK, uLampR: shared.uLampR, uSway: shared.uSway,
+        uPale: { value: new T.Color(pale[0], pale[1], pale[2]) }, uDeep: { value: new T.Color(deep[0], deep[1], deep[2]) },
+        uOpacity: { value: 1 }, uSap: { value: sap }
+      },
+      vertexShader: WOOD_V, fragmentShader: WOOD_F, transparent: true, side: T.DoubleSide, depthWrite: false
     });
-
-    if (thick.length) {
-      var m = mergeGeos(thick);
-      if (m) contentGroup.add(new T.Mesh(m, trunkMat));
-      thick.forEach(function (g) { g.dispose(); });
-    }
-    if (thin.length) {
-      var m = mergeGeos(thin);
-      if (m) contentGroup.add(new T.Mesh(m, branchMat));
-      thin.forEach(function (g) { g.dispose(); });
-    }
-  }
-
-  function buildRoots() {
-    var byLvl = {};
-    roots.forEach(function (s) { if (!byLvl[s.lvl]) byLvl[s.lvl] = []; byLvl[s.lvl].push(s); });
-    Object.keys(byLvl).sort(function (a, b) { return a - b; }).forEach(function (lvl) {
-      var geos = byLvl[lvl].map(function (s) { return makeTube(s, 0, 4, 5); });
-      var m = mergeGeos(geos);
-      if (m) {
-        var mat = trunkMat.clone();
-        mat.opacity = 0;
-        rootContent.add(new T.Mesh(m, mat));
-        rootMats.push({ mat: mat, lvl: parseInt(lvl, 10) });
-      }
-      geos.forEach(function (g) { g.dispose(); });
-    });
+    woodMats.push(m);
+    return m;
   }
 
   function buildScene() {
     scene = new T.Scene();
-
-    /* lighting: ambient ocean hue + sharp directional from upper-right */
-    scene.add(new T.AmbientLight(0xb8daf0, 1.6));
-    var sun = new T.DirectionalLight(0xddeeff, 2.4);
-    sun.position.set(300, 150, 200); scene.add(sun);
-    var rim = new T.DirectionalLight(0x88c8e8, 0.9);
-    rim.position.set(-100, 400, 100); scene.add(rim);
-
-    /* glass / ice material for trunk — slight self-emission gives inner life */
-    trunkMat = new T.MeshStandardMaterial({
-      color: new T.Color(0.78, 0.94, 0.98),
-      emissive: new T.Color(0.14, 0.42, 0.55),
-      emissiveIntensity: 0.12,
-      roughness: 0.08, metalness: 0.06,
-      transparent: true, opacity: 0.90, side: T.DoubleSide
-    });
-    branchMat = new T.MeshStandardMaterial({
-      color: new T.Color(0.86, 0.96, 1.0),
-      roughness: 0.05, metalness: 0.04,
-      transparent: true, opacity: 0.62, side: T.DoubleSide
-    });
-
-    /* pivot structure: rotation around BASE (400, 640) in SVG space */
+    shared = {
+      uTime: { value: 0 }, uSun: { value: 1 }, uTint: { value: new T.Vector3(1, 1, 1) },
+      uLamp: { value: new T.Vector2(0, 0) }, uLampK: { value: 0 }, uLampR: { value: 300 }, uSway: { value: 0 }
+    };
     pivotGroup = new T.Group(); pivotGroup.position.set(BASE.x, BASE.y, 0);
-    contentGroup = new T.Group(); contentGroup.position.set(-BASE.x, -BASE.y, 0);
-    pivotGroup.add(contentGroup); scene.add(pivotGroup);
-
+    var content = new T.Group(); content.position.set(-BASE.x, -BASE.y, 0);
+    pivotGroup.add(content); scene.add(pivotGroup);
     rootPivot = new T.Group(); rootPivot.position.set(BASE.x, BASE.y, 0);
-    rootContent = new T.Group(); rootContent.position.set(-BASE.x, -BASE.y, 0);
+    var rootContent = new T.Group(); rootContent.position.set(-BASE.x, -BASE.y, 0);
     rootPivot.add(rootContent); scene.add(rootPivot);
 
-    buildBranches();
-    buildRoots();
+    var trunkM = woodMat([0.86, 0.95, 0.97], [0.34, 0.47, 0.52], 1);
+    var limbM = woodMat([0.88, 0.96, 0.98], [0.42, 0.55, 0.6], 0.8);
+    var thick = [], thin = [], twigs = [];
+    segs.forEach(function (s) {
+      if (s.w1 > 7) { thick.push(taperTube(s, 14, 12)); if (s.lvl > 0) thick.push(joint(s)); }
+      else if (s.w1 > 1.6) { thin.push(taperTube(s, 6, 6)); if (s.w1 > 2.6) thin.push(joint(s)); }
+      else twigs.push(s);
+    });
+    var mt = merge(thick); if (mt) { var a = new T.Mesh(mt, trunkM); a.frustumCulled = false; a.renderOrder = 2; content.add(a); }
+    var mn = merge(thin); if (mn) { var b = new T.Mesh(mn, limbM); b.frustumCulled = false; b.renderOrder = 1; content.add(b); }
+
+    // finest twigs: real lines, so the crown ends in a haze of hierarchy, not stubs
+    var pos = [], at = [];
+    twigs.forEach(function (s) {
+      var c = new T.QuadraticBezierCurve3(new T.Vector3(s.x, s.y, s.z), new T.Vector3(s.cx, s.cy, s.cz), new T.Vector3(s.x2, s.y2, s.z2));
+      var pts = c.getPoints(4);
+      for (var i = 0; i < 4; i++) { pos.push(pts[i].x, pts[i].y, pts[i].z, pts[i + 1].x, pts[i + 1].y, pts[i + 1].z); at.push(i / 4, (i + 1) / 4); }
+    });
+    var tg = new T.BufferGeometry();
+    tg.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3));
+    tg.setAttribute('aT', new T.BufferAttribute(new Float32Array(at), 1));
+    twigMat = new T.ShaderMaterial({
+      uniforms: { uTint: shared.uTint, uSun: shared.uSun, uOpacity: { value: 1 }, uLamp: shared.uLamp, uLampK: shared.uLampK, uLampR: shared.uLampR, uSway: shared.uSway, uTime: shared.uTime },
+      vertexShader: TWIG_V, fragmentShader: TWIG_F, transparent: true, depthWrite: false
+    });
+    var tl = new T.LineSegments(tg, twigMat); tl.frustumCulled = false; content.add(tl);
+
+    // roots: one material per level so they can grow in with depth
+    var byLvl = {};
+    roots.forEach(function (s) { (byLvl[s.lvl] = byLvl[s.lvl] || []).push(s); });
+    Object.keys(byLvl).forEach(function (lvl) {
+      var geos = [];
+      byLvl[lvl].forEach(function (s) { geos.push(taperTube(s, 8, 8)); if (s.w1 > 3) geos.push(joint(s)); });
+      var m = woodMat([0.84, 0.92, 0.94], [0.3, 0.4, 0.44], 1);
+      m.uniforms.uOpacity.value = 0;
+      var mm = new T.Mesh(merge(geos), m); mm.frustumCulled = false; rootContent.add(mm);
+      rootMats.push({ mat: m, lvl: parseInt(lvl, 10) });
+    });
+    woodMats.splice(woodMats.indexOf(trunkM) + 2);   // trunk + limbs only; roots fade separately
+
+    buildLeaves(content);
   }
 
-  /* ── viewport: clip renderer to the visible SVG area ─────── */
+  function buildLeaves(content) {
+    var leaves = (window.GlassTree && GlassTree.leaves) ? GlassTree.leaves() : [];
+    leafCount = leaves.length;
+    if (!leafCount) return;
+    var s = new T.Shape();
+    s.moveTo(0, 0); s.bezierCurveTo(5, -6.2, 13, -6.2, 18, 0); s.bezierCurveTo(13, 6.2, 5, 6.2, 0, 0);
+    var g = new T.ShapeGeometry(s, 10);
+    var p = g.attributes.position;
+    for (var i = 0; i < p.count; i++) { var x = p.getX(i), y = p.getY(i); p.setZ(i, 0.9 * (y / 6) * (y / 6) * 3 - 0.012 * x * x); }   // cupped, arched blade
+    g.computeVertexNormals();
+    leafOp = new Float32Array(leafCount);
+    var ids = new Float32Array(leafCount);
+    for (var k = 0; k < leafCount; k++) ids[k] = k;
+    g.setAttribute('aOp', new T.InstancedBufferAttribute(leafOp, 1));
+    g.setAttribute('aId', new T.InstancedBufferAttribute(ids, 1));
+    leafMat = new T.ShaderMaterial({
+      uniforms: { uTime: shared.uTime, uTint: shared.uTint, uSun: shared.uSun, uLamp: shared.uLamp, uLampK: shared.uLampK, uLampR: shared.uLampR,
+        uCol: { value: new T.Color(0.36, 0.55, 0.3) } },
+      vertexShader: LEAF_V, fragmentShader: LEAF_F, transparent: true, side: T.DoubleSide, depthWrite: false
+    });
+    leafMesh = new T.InstancedMesh(g, leafMat, leafCount);
+    leafMesh.frustumCulled = false; leafMesh.renderOrder = 3;
+    var zr = mulberry32(31);
+    leaves.forEach(function (L) { L.z3 = (zr() - 0.5) * 120; L.tilt = (zr() - 0.5) * 2.2; L.roll = (zr() - 0.5) * 1.4; });
+    content.add(leafMesh);
+    window.__leaves3d = true;
+    document.documentElement.classList.add('has-leaves3d');
+  }
+
+  var M4 = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), P3 = new T.Vector3(), S3 = new T.Vector3();
+  function syncLeaves() {
+    if (!leafMesh) return;
+    var v = GlassTree.leafVersion();
+    if (v === lastLeafVersion) return;
+    lastLeafVersion = v;
+    var leaves = GlassTree.leaves();
+    for (var i = 0; i < leafCount; i++) {
+      var L = leaves[i];
+      if (L.px === undefined) continue;
+      P3.set(L.px, L.py, L.z3 + (L.fall || 0) * 60);
+      E.set(L.tilt + (L.fall || 0) * 3, L.roll, (L.rot * Math.PI) / 180); Q.setFromEuler(E);
+      S3.setScalar(L.sc * 1.05);
+      M4.compose(P3, Q, S3); leafMesh.setMatrixAt(i, M4);
+      leafOp[i] = L.op;
+    }
+    leafMesh.instanceMatrix.needsUpdate = true;
+    leafMesh.geometry.attributes.aOp.needsUpdate = true;
+  }
+
   function computeViewport() {
     var stage = document.getElementById('tree-stage');
     if (!stage) return null;
     var r = stage.getBoundingClientRect();
-    /* SVG preserveAspectRatio="xMidYMid meet" */
-    var svgAR = vbW / vbH, contAR = r.width / r.height;
-    var pw, ph, ox, oy;
-    if (contAR > svgAR) {
-      ph = r.height; pw = ph * svgAR; ox = (r.width - pw) / 2; oy = 0;
-    } else {
-      pw = r.width; ph = pw / svgAR; ox = 0; oy = (r.height - ph) / 2;
-    }
+    var svgAR = vbW / vbH, contAR = r.width / r.height, pw, ph, ox, oy;
+    if (contAR > svgAR) { ph = r.height; pw = ph * svgAR; ox = (r.width - pw) / 2; oy = 0; }
+    else { pw = r.width; ph = pw / svgAR; ox = 0; oy = (r.height - ph) / 2; }
     return { x: r.left + ox, y: r.top + oy, w: pw, h: ph };
   }
-
   function applyViewport(vp) {
     if (!vp || !renderer) return;
-    /* THREE measures y from canvas BOTTOM */
     var ty = H - (vp.y + vp.h);
     renderer.setViewport(vp.x, ty, vp.w, vp.h);
     renderer.setScissor(vp.x, ty, vp.w, vp.h);
     renderer.setScissorTest(true);
-    /* camera covers the SVG viewBox in world space; y-down because top < bottom */
-    camera.left = vbX; camera.right = vbX + vbW;
-    camera.top = vbY; camera.bottom = vbY + vbH;
+    camera.left = vbX; camera.right = vbX + vbW; camera.top = vbY; camera.bottom = vbY + vbH;
     camera.updateProjectionMatrix();
   }
 
-  /* ── public API ──────────────────────────────────────────── */
   function init(canvas) {
     renderer = new T.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'default' });
     renderer.setClearColor(0x000000, 0);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-    /* OrthographicCamera(left, right, top, bottom, near, far)
-       top=0, bottom=1000: SVG y=0 → NDC_y=1 (screen top); y=1000 → NDC_y=-1 (screen bottom) */
-    camera = new T.OrthographicCamera(0, 800, 0, 1000, -200, 200);
+    camera = new T.OrthographicCamera(0, 800, 0, 1000, -400, 400);
     generateTree();
     buildScene();
     document.documentElement.classList.add('has-tree3d');
@@ -240,51 +371,35 @@ window.Tree3D = (function () {
   function update(o) {
     if (!renderer) return;
     var depth = o.depth || 0, lampK = o.lampK || 0, tilt = o.tilt || 0;
-
-    /* opacity: fully visible until 5 000 m, then fades toward deep hadal */
-    var fade = clamp(1 - (depth - 5000) / 4500);
-    trunkMat.opacity = 0.90 * fade;
-    branchMat.opacity = 0.62 * fade;
-
-    /* self-emission mirrors ambient daylight: strong at surface, 0 below ~1 000 m */
-    var amb = clamp(1 - Math.log10(1 + depth) / 3.1);
-    trunkMat.emissiveIntensity = 0.12 * Math.max(amb, lampK * 0.6);
-
-    /* lamp warmth */
-    if (lampK > 0.02) {
-      trunkMat.color.setRGB(0.78 + lampK * 0.14, 0.94, 0.98);
-      trunkMat.opacity = Math.min(0.96, trunkMat.opacity + lampK * 0.08);
-    } else {
-      var t = clamp(depth / 2000);
-      trunkMat.color.setRGB(0.78 - t * 0.1, 0.94 - t * 0.06, 0.98);
+    shared.uTime.value = o.reduced ? 0 : (o.t || 0) / 1000;
+    shared.uSun.value = o.sun === undefined ? 1 : o.sun;
+    if (o.tint) shared.uTint.value.set(o.tint[0], o.tint[1], o.tint[2]);
+    shared.uSway.value = o.reduced ? 0 : (o.sway || 0);
+    if (!cachedVp) cachedVp = computeViewport();
+    var vp = cachedVp;
+    if (vp) {   // lamp into tree space
+      shared.uLamp.value.set(vbX + ((o.lampX - vp.x) / vp.w) * vbW, vbY + ((o.lampY - vp.y) / vp.h) * vbH);
+      shared.uLampR.value = (Math.min(W, H) * (W < 860 ? 0.62 : 0.42)) * (vbW / vp.w);
     }
-
-    /* root reveal: level 0 appears at ~3 600 m, deepens per level */
+    shared.uLampK.value = lampK;
+    var fade = clamp(1 - (depth - 5000) / 4500);
+    woodMats.forEach(function (m) { m.uniforms.uOpacity.value = Math.max(fade, lampK * 0.85 * fade + 0.0); });
+    if (twigMat) twigMat.uniforms.uOpacity.value = fade * clamp(1 - (depth - 2500) / 3000, 0.25, 1);
     var g = Math.max(1 / 6, clamp((depth - 3600) / (10400 - 3600)));
-    rootMats.forEach(function (r) {
-      r.mat.opacity = clamp(g * 6 - r.lvl) * 0.78 * fade;
-    });
-
-    /* rotation — tilt is in CSS degrees; THREE rotation.z is in radians.
-       Positive tilt = tree leans right (clockwise on screen). With the y-down
-       camera setup, rotation.z = +θ produces the same CW screen rotation as
-       CSS rotate(+θdeg) around the pivot. */
+    rootMats.forEach(function (r) { r.mat.uniforms.uOpacity.value = clamp(g * 6 - r.lvl) * fade; });
+    syncLeaves();
     if (pivotGroup) pivotGroup.rotation.z = tilt * Math.PI / 180;
     if (rootPivot) rootPivot.rotation.z = tilt * Math.PI / 180 * 0.4;
-
-    if (!cachedVp) cachedVp = computeViewport();
-    applyViewport(cachedVp);
+    applyViewport(vp);
     renderer.render(scene, camera);
   }
 
   function resize(w, h, dpr, narrow) {
-    W = w; H = h;
-    cachedVp = null;
+    W = w; H = h; cachedVp = null;
     if (!renderer) return;
     renderer.setPixelRatio(Math.min(dpr || 1, 1.75));
     renderer.setSize(w, h, false);
-    if (narrow) { vbX = -80; vbY = 60; vbW = 960; vbH = 960; }
-    else { vbX = 0; vbY = 0; vbW = 800; vbH = 1000; }
+    if (narrow) { vbX = -80; vbY = 60; vbW = 960; vbH = 960; } else { vbX = 0; vbY = 0; vbW = 800; vbH = 1000; }
   }
 
   return { init: init, update: update, resize: resize };

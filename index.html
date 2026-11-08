@@ -18,6 +18,7 @@
   <!-- fixed atmosphere -->
   <canvas id="ocean" aria-hidden="true"></canvas>
   <canvas id="tree3d" aria-hidden="true"></canvas>
+  <canvas id="creatures" aria-hidden="true"></canvas>
   <div class="caustics" aria-hidden="true"><div class="caustics__a"></div><div class="caustics__b"></div></div>
   <div class="grain" aria-hidden="true"></div>
 
@@ -123,7 +124,7 @@
         <button class="card__more" type="button" data-info="zone-meso">Über die Dämmerzone</button>
       </article>
 
-      <div class="creature" data-speed="-0.12" style="--top: 12%; --left: 40%;">
+      <div class="creature" data-speed="-0.12" style="--top: 12%; --left: 46%;">
         <button type="button" data-info="whale" aria-label="Pottwal – Fakt öffnen">
           <svg viewBox="0 0 520 180" class="art whale" aria-hidden="true">
             <path d="M20 70 C 20 40, 70 28, 150 30 C 250 34, 340 46, 410 70 C 440 80, 456 90, 470 86 L 506 56 C 510 72, 500 92, 486 102 C 500 112, 510 130, 504 146 L 468 112 C 440 112, 400 120, 340 124 C 260 130, 150 132, 80 120 C 40 112, 20 96, 20 70 Z" />
@@ -324,87 +325,79 @@
   </main>
 
   <section class="body-epilogue" id="koerper" aria-labelledby="koerper-title">
+    <!-- Pause + Aufstieg: nur Wasser, das wieder heller wird (Tiefe wird gescrollt, nicht gezeigt) -->
+    <div class="ascent" aria-hidden="true"></div>
     <div class="body-epilogue__copy" data-reveal>
       <p class="eyebrow">Epilog · Der Mensch aus dem Meer</p>
-      <h2 id="koerper-title">Derselbe Organismus, im Körper.</h2>
-      <p>Der Baum bleibt als feines verzweigtes System sichtbar. Die Meereswesen verteilen sich nach ihrer Emotion: Gesicht und Nacken, Brust, Bauch.</p>
-      <p class="arabic" lang="ar" dir="rtl">نفس الكائن الحي، في الجسد. الشجرة تبقى مرئية كنظام متفرّع رقيق.</p>
+      <h2 id="koerper-title">Derselbe Organismus,<br /><em>in dir.</em></h2>
+      <p>Was im Meer geschwommen ist, lebt auch im Körper – im Gesicht, in der Brust, im Bauch.</p>
+      <p class="arabic" lang="ar" dir="rtl">ما كان يسبح في البحر يعيش فيك أيضًا: في الوجه، في الصدر، في البطن.</p>
     </div>
-    <div class="body-stage" aria-label="Körperregionen">
-      <svg viewBox="0 0 320 660" class="body-svg" role="group" aria-label="Neutrale menschliche Silhouette mit drei Körperregionen">
-        <!-- Silhouette outline -->
-        <path class="body-outline" d="
-          M160 28
-          C140 28 124 36 118 50 C112 64 116 80 122 92
-          C110 98 104 108 106 120
-          C100 126 98 134 100 142
-          L92 160 C84 178 78 200 78 224
-          C78 252 84 278 94 300
-          L90 320 C82 342 80 364 84 388
-          L88 420 C80 448 78 480 84 510
-          L82 560 C80 590 94 614 118 622
-          L140 626 C148 630 156 632 160 632
-          C164 632 172 630 180 626
-          L202 622 C226 614 240 590 238 560
-          L236 510 C242 480 240 448 232 420
-          L236 388 C240 364 238 342 230 320
-          L226 300 C236 278 242 252 242 224
-          C242 200 236 178 228 160
-          L220 142 C222 134 220 126 214 120
-          C216 108 210 98 198 92
-          C204 80 208 64 202 50 C196 36 180 28 160 28 Z
-        " />
-        <!-- Tree vein overlay — nervous system / inner life flowing through the body -->
-        <g class="body-veins" aria-hidden="true">
-          <!-- spine = trunk -->
-          <path d="M160 120 L160 460" stroke-width="1.4"/>
-          <!-- shoulder branches -->
-          <path d="M160 158 L128 180"/>
-          <path d="M160 158 L192 180"/>
-          <!-- chest branches -->
-          <path d="M160 198 L136 230"/>
-          <path d="M160 198 L184 230"/>
-          <!-- solar plexus -->
-          <path d="M160 248 L142 275"/>
-          <path d="M160 248 L178 275"/>
-          <!-- abdomen -->
-          <path d="M160 310 L150 340"/>
-          <path d="M160 310 L170 340"/>
-          <path d="M160 370 L153 398"/>
-          <path d="M160 370 L167 398"/>
-          <!-- fine tips -->
-          <path d="M136 230 L126 250" stroke-width="0.6"/>
-          <path d="M184 230 L194 250" stroke-width="0.6"/>
-          <path d="M128 180 L118 200" stroke-width="0.6"/>
-          <path d="M192 180 L202 200" stroke-width="0.6"/>
-        </g>
-        <!-- Body regions — interactive -->
-        <g class="body-region" data-region="face_neck" tabindex="0" role="button" aria-label="Gesicht und Nacken – Wahrnehmung, Ausdruck">
-          <path d="M160 28 C140 28 122 38 118 54 C114 70 118 86 126 96 C108 104 102 118 106 132 L214 132 C218 118 212 104 194 96 C202 86 206 70 202 54 C198 38 180 28 160 28 Z" />
-        </g>
-        <g class="body-region" data-region="chest" tabindex="0" role="button" aria-label="Brust – Verbundenheit, Liebe, Sehnsucht">
-          <path d="M100 142 C90 160 84 184 84 212 C84 244 94 272 108 294 L212 294 C226 272 236 244 236 212 C236 184 230 160 220 142 Z" />
-        </g>
-        <g class="body-region" data-region="abdomen" tabindex="0" role="button" aria-label="Bauch – Angst, Wut, Ehrfurcht, Trost">
-          <path d="M108 304 C94 332 86 362 88 392 L232 392 C234 362 226 332 212 304 Z" />
-        </g>
-        <!-- Region labels (accessible, not visible) -->
-        <text class="body-region-text" data-for="face_neck" x="160" y="92" text-anchor="middle">Gesicht / Nacken</text>
-        <text class="body-region-text" data-for="chest" x="160" y="222" text-anchor="middle">Brust</text>
-        <text class="body-region-text" data-for="abdomen" x="160" y="352" text-anchor="middle">Bauch</text>
-      </svg>
+    <div class="body-stage">
+      <figure class="body-figure">
+        <svg viewBox="0 0 320 660" class="body-svg" role="group" aria-label="Durchscheinende menschliche Silhouette mit drei Regionen und den Wesen der Emotionen">
+          <path class="body-outline" d="
+            M160 28 C140 28 124 36 118 50 C112 64 116 80 122 92 C110 98 104 108 106 120 C100 126 98 134 100 142
+            L92 160 C84 178 78 200 78 224 C78 252 84 278 94 300 L90 320 C82 342 80 364 84 388 L88 420 C80 448 78 480 84 510
+            L82 560 C80 590 94 614 118 622 L140 626 C148 630 156 632 160 632 C164 632 172 630 180 626 L202 622
+            C226 614 240 590 238 560 L236 510 C242 480 240 448 232 420 L236 388 C240 364 238 342 230 320 L226 300
+            C236 278 242 252 242 224 C242 200 236 178 228 160 L220 142 C222 134 220 126 214 120 C216 108 210 98 198 92
+            C204 80 208 64 202 50 C196 36 180 28 160 28 Z" />
+          <!-- der Baum im Körper: Wurzeln unten, Krone im Kopf – Nervenbahnen als Äste -->
+          <g class="body-veins" aria-hidden="true">
+            <path class="vein-spine" d="M160 470 C158 400 162 330 160 260 C158 200 161 150 160 112" />
+            <g data-region="face_neck">
+              <path d="M160 112 C156 96 150 84 140 72" /><path d="M160 112 C164 96 170 84 180 72" />
+              <path d="M160 104 L160 58" /><path d="M140 72 L132 58" /><path d="M180 72 L188 58" /><path d="M160 58 L152 44" /><path d="M160 58 L168 44" />
+            </g>
+            <g data-region="chest">
+              <path d="M160 158 C146 166 134 174 122 182" /><path d="M160 158 C174 166 186 174 198 182" />
+              <path d="M160 198 C150 210 142 220 134 234" /><path d="M160 198 C170 210 178 220 186 234" />
+              <path d="M122 182 L110 206" /><path d="M198 182 L210 206" /><path d="M134 234 L124 256" /><path d="M186 234 L196 256" />
+            </g>
+            <g data-region="abdomen">
+              <path d="M160 300 C152 316 146 326 140 342" /><path d="M160 300 C168 316 174 326 180 342" />
+              <path d="M160 360 L150 386" /><path d="M160 360 L170 386" />
+              <path d="M160 470 C150 486 140 494 128 500" /><path d="M160 470 C170 486 180 494 192 500" /><path d="M160 470 L160 506" />
+            </g>
+          </g>
+          <g class="body-region" data-region="face_neck" tabindex="0" role="button" aria-label="Gesicht und Nacken – Wahrnehmung, Ausdruck, Sichtbarkeit">
+            <path d="M160 28 C140 28 122 38 118 54 C114 70 118 86 126 96 C108 104 102 118 106 132 L214 132 C218 118 212 104 194 96 C202 86 206 70 202 54 C198 38 180 28 160 28 Z" />
+          </g>
+          <g class="body-region" data-region="chest" tabindex="0" role="button" aria-label="Brust – Verbundenheit, Trauer, Liebe, Sehnsucht">
+            <path d="M100 142 C90 160 84 184 84 212 C84 244 94 272 108 294 L212 294 C226 272 236 244 236 212 C236 184 230 160 220 142 Z" />
+          </g>
+          <g class="body-region" data-region="abdomen" tabindex="0" role="button" aria-label="Bauch – existenzielle, körpernahe Gefühle">
+            <path d="M108 304 C94 332 86 362 88 392 L232 392 C234 362 226 332 212 304 Z" />
+          </g>
+          <!-- die Meereswesen, aus data.js verteilt -->
+          <g id="body-beings"></g>
+        </svg>
+        <figcaption class="body-note">Eine poetische Zuordnung, keine medizinische.</figcaption>
+      </figure>
       <aside class="body-detail" id="body-detail" aria-live="polite">
-        <p class="body-detail__region" id="body-region-label">Region wählen</p>
-        <ul id="body-emotions" class="body-emotions"></ul>
+        <p class="body-detail__region" id="body-region-label">Brust</p>
+        <div class="body-focus" id="body-focus"></div>
+        <ul id="body-emotions" class="body-chips" aria-label="Emotionen dieser Region"></ul>
       </aside>
     </div>
     <details class="body-list" id="body-list">
-      <summary>Zugängliche Listenansicht aller Emotionen</summary>
-      <ul id="body-list-items"></ul>
+      <summary>Alle Emotionen als Liste</summary>
+      <div id="body-list-items"></div>
     </details>
   </section>
 
   </div></div><!-- /smooth-content /smooth-wrapper -->
+
+  <div class="whisper" id="whisper" role="dialog" aria-modal="false" aria-labelledby="whisper-de" hidden>
+    <p class="whisper__name"><strong id="whisper-de"></strong> <span class="whisper__ar" id="whisper-ar" lang="ar" dir="rtl"></span></p>
+    <p class="whisper__meta" id="whisper-meta"></p>
+    <div class="whisper__more" id="whisper-more">
+      <p class="whisper__text" id="whisper-text"></p>
+      <p class="whisper__fact" id="whisper-fact"></p>
+      <button type="button" class="whisper__close" id="whisper-close">Schließen</button>
+    </div>
+  </div>
 
   <dialog class="modal" id="modal" aria-labelledby="modal-title">
     <form method="dialog" class="modal__inner">
@@ -428,6 +421,7 @@
   <script src="ocean3d.js"></script>
   <script src="tree.js"></script>
   <script src="tree3d.js"></script>
+  <script src="creatures3d.js"></script>
   <script src="app.js"></script>
   <script src="gsap-fx.js"></script>
 </body>

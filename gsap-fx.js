@@ -17,23 +17,7 @@
   window.__getScrollY = function() { return smoother.scrollTop(); };
   window.__scrollTo = function(el) { smoother.scrollTo(el, true); };
 
-  /* ── 2. Velocity Skew ──────────────────────────────────────── */
-  var skewCards = gsap.quickSetter('.card', 'skewY', 'deg');
-  var skewTree  = gsap.quickSetter('#tree-stage', 'skewY', 'deg');
-  var clamp3    = gsap.utils.clamp(-3, 3);
-  var clamp1    = gsap.utils.clamp(-1.2, 1.2);
-
-  ScrollTrigger.create({
-    onUpdate: function(self) {
-      var v = self.getVelocity();
-      skewCards(clamp3(v / -280));
-      skewTree(clamp1(v / -600));
-    },
-  });
-  ScrollTrigger.addEventListener('scrollEnd', function() {
-    gsap.to('.card',       { skewY: 0, duration: 0.9, ease: 'elastic.out(1, 0.4)', overwrite: true });
-    gsap.to('#tree-stage', { skewY: 0, duration: 0.7, ease: 'power3.out', overwrite: true });
-  });
+  /* Velocity skew removed: the surface stays still; motion belongs to tree, ocean and animals. */
 
   /* ── 3. SplitText on emotion words ────────────────────────── */
   document.querySelectorAll('.zone .card h2 em').forEach(function(em) {

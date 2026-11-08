@@ -48,22 +48,6 @@
     cx.beginPath(); cx.arc(r*.68, r*.55, r*.17, 0, Math.PI*2); cx.stroke();
   });
 
-  /* Streak sprite for hadal zone: horizontal glow bar */
-  const strkTex = mkTex(128, (cx, r) => {
-    const g = cx.createLinearGradient(0, r, r*2, r);
-    g.addColorStop(0,   'rgba(100,180,255,0)');
-    g.addColorStop(0.3, 'rgba(120,190,255,.7)');
-    g.addColorStop(0.5, 'rgba(140,205,255,1)');
-    g.addColorStop(0.7, 'rgba(120,190,255,.7)');
-    g.addColorStop(1,   'rgba(100,180,255,0)');
-    const h = cx.createLinearGradient(r, 0, r, r*2);
-    h.addColorStop(0,   'rgba(0,0,0,0)');
-    h.addColorStop(0.4, 'rgba(0,0,0,1)');
-    h.addColorStop(0.5, 'rgba(0,0,0,1)');
-    h.addColorStop(1,   'rgba(0,0,0,0)');
-    cx.fillStyle = g; cx.fillRect(0, r*.35, r*2, r*1.3);
-  });
-
   /* ── Shader sources ───────────────────────────────────────── */
   const BG_V = `varying vec2 vUv;
 void main(){ vUv=uv; gl_Position=vec4(position,1.0); }`;
@@ -107,17 +91,18 @@ void main(){
 
   /* ── Three.js scene ───────────────────────────────────────── */
   let renderer, scene, camera, bgMesh, bgU;
-  let ptsB, geoB, ptsS, geoS, ptsL, geoL, ptsK, geoK;
+  let ptsB, geoB, ptsS, geoS, ptsL, geoL;
   let W = 0, H = 0;
 
   /* ── Particle state ───────────────────────────────────────── */
-  const NB = 450, NS = 1300, NL = 650, NK = 50;  // bubble, snow, bio, streak
+  const NB = 360, NS = 1100, NL = 160;  // bubble, snow, bio (sparse: only animals really glow)
 
   function mkArr(n) {
     return { x:new Float32Array(n), y:new Float32Array(n), z:new Float32Array(n),
              vx:new Float32Array(n), vy:new Float32Array(n), ph:new Float32Array(n), fr:new Float32Array(n) };
   }
-  const B = mkArr(NB), S = mkArr(NS), L = mkArr(NL), K = mkArr(NK);
+  const B = mkArr(NB), S = mkArr(NS), L = mkArr(NL);
+  const FF = window.FlowField, fv = [0, 0];
 
   const rr = (a, b) => a + Math.random() * (b - a);
 
@@ -127,8 +112,6 @@ void main(){
     S.vx[i]=rr(-3e-5,3e-5); S.vy[i]=rr(3e-5,1.2e-4)*z; S.ph[i]=rr(0,6.28); S.fr[i]=rr(.2,.8); }
   function spL(i, y) { const z=rr(.3,1); L.x[i]=Math.random(); L.y[i]=y??Math.random(); L.z[i]=z;
     L.vx[i]=rr(-4e-5,4e-5); L.vy[i]=rr(-5e-5,5e-5); L.ph[i]=rr(0,6.28); L.fr[i]=rr(.3,1.2); }
-  function spK(i)    { const z=rr(.4,1); K.x[i]=Math.random(); K.y[i]=Math.random(); K.z[i]=z;
-    K.vx[i]=rr(2e-5,8e-5); K.vy[i]=rr(-2e-5,2e-5); K.ph[i]=rr(0,6.28); K.fr[i]=rr(.1,.5); }
 
   function mkGeo(n) {
     const g = new T.BufferGeometry();
@@ -173,12 +156,10 @@ void main(){
     [ptsB, geoB] = mkPts(NB, bubTex,  T.NormalBlending,   1);
     [ptsS, geoS] = mkPts(NS, snwTex,  T.NormalBlending,   2);
     [ptsL, geoL] = mkPts(NL, bioTex,  T.AdditiveBlending, 3);
-    [ptsK, geoK] = mkPts(NK, strkTex, T.AdditiveBlending, 4);
 
     for (let i=0;i<NB;i++) spB(i);
     for (let i=0;i<NS;i++) spS(i);
     for (let i=0;i<NL;i++) spL(i);
-    for (let i=0;i<NK;i++) spK(i);
   }
 
   /* ── draw ─────────────────────────────────────────────────── */
@@ -220,6 +201,8 @@ void main(){
       { const pos=geoS.attributes.position.array, aA=geoS.attributes.aA.array, aS=geoS.attributes.aS.array;
         const nearL = lampK > 0;
         for (let i=0;i<NS;i++) {
+          /* shared current: snow is carried by the same field as tree + creatures */
+          if (FF) { FF.sampleTo(S.x[i], S.y[i], t, fv); S.x[i] += fv[0]*2.2e-5*S.z[i]*dt; S.y[i] += fv[1]*1.2e-5*S.z[i]*dt; }
           S.x[i] += S.vx[i]*dt;
           S.y[i] += S.vy[i]*dt + scrollDelta*S.z[i]*1.8e-4/Math.max(H,1);
           if (S.x[i]<0) S.x[i]+=1; if (S.x[i]>1) S.x[i]-=1;
@@ -236,36 +219,24 @@ void main(){
 
       /* bioluminescent plankton — flash pulses */
       { const pos=geoL.attributes.position.array, aA=geoL.attributes.aA.array, aS=geoL.attributes.aS.array;
-        const vis = cl((depth - 600) / 1200);
+        /* real distribution: most bioluminescent animals live 200–4.000 m; the abyss and
+           trench grow emptier (pauses, not more effects) */
+        const vis = cl((depth - 500) / 900) * (depth < 4000 ? 1 : cl(1 - (depth - 4000) / 5000, .18, 1));
         for (let i=0;i<NL;i++) {
+          if (FF) { FF.sampleTo(L.x[i], L.y[i], t, fv); L.x[i] += fv[0]*1.6e-5*dt; L.y[i] += fv[1]*1e-5*dt; }
           L.x[i]+=L.vx[i]*dt; L.y[i]+=L.vy[i]*dt;
           if (L.x[i]<0) L.x[i]+=1; if (L.x[i]>1) L.x[i]-=1;
           if (L.y[i]<0) L.y[i]+=1; if (L.y[i]>1) L.y[i]-=1;
           pos[i*3]=L.x[i]*2-1; pos[i*3+1]=1-L.y[i]*2; pos[i*3+2]=0;
-          const fl = Math.pow(cl(Math.sin(t*.001*L.fr[i]+L.ph[i])), 8);
-          aA[i] = fl * L.z[i] * vis;
-          aS[i] = (10+L.z[i]*32)*sc;
+          const fl = Math.pow(cl(Math.sin(t*.0007*L.fr[i]+L.ph[i])), 14);
+          aA[i] = fl * L.z[i] * vis * .8;
+          aS[i] = (5+L.z[i]*15)*sc;
         }
         geoL.attributes.position.needsUpdate=true;
         geoL.attributes.aA.needsUpdate=true;
         geoL.attributes.aS.needsUpdate=true;
       }
 
-      /* hadal streaks — slow horizontal bioluminescent drift, >4000 m */
-      { const pos=geoK.attributes.position.array, aA=geoK.attributes.aA.array, aS=geoK.attributes.aS.array;
-        const vis = cl((depth - 4000) / 2000);
-        for (let i=0;i<NK;i++) {
-          K.x[i]+=K.vx[i]*dt;
-          if (K.x[i]>1.1) K.x[i]=-0.1;
-          pos[i*3]=K.x[i]*2-1; pos[i*3+1]=1-K.y[i]*2; pos[i*3+2]=0;
-          const pulse = .3 + .7*Math.pow(cl(Math.sin(t*.0004*K.fr[i]+K.ph[i])), 4);
-          aA[i] = pulse * K.z[i] * vis * .7;
-          aS[i] = (40+K.z[i]*80)*sc;
-        }
-        geoK.attributes.position.needsUpdate=true;
-        geoK.attributes.aA.needsUpdate=true;
-        geoK.attributes.aS.needsUpdate=true;
-      }
     }
 
     renderer.render(scene, camera);

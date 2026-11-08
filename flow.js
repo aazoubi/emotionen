@@ -30,6 +30,16 @@ window.FlowField = (function () {
     return { dx: dx, dy: dy };
   }
 
+  /* Allocation-free variant for per-particle use: writes [dx, dy] into out. */
+  function sampleTo(nx, ny, t, out) {
+    var s = t * 0.00014;
+    var a1 = nx * 1.7 + s * 2.3, b1 = ny * 2.0 + s * 1.5;
+    var a2 = nx * 4.1 + s * 3.6, b2 = ny * 5.3 + s * 2.8;
+    out[0] = Math.sin(a1 + Math.cos(b1 * 1.4)) * Math.cos(b1 + Math.sin(a1 * 1.3)) + Math.sin(a2 + b2) * 0.28;
+    out[1] = Math.cos(a1 * 1.3 + Math.sin(b1)) * Math.sin(b1 * 1.5 + a1 * 0.7) + Math.cos(a2 - b2 * 0.9) * 0.28 + (_depth / 10935 - 0.25) * 0.4;
+    return out;
+  }
+
   /* ── Branch sway ──────────────────────────────────────────
      Returns an angle offset (small float) for a given branch level.
      Trunk (lvl 0) barely moves; tips (lvl 6+) are most responsive.
@@ -45,5 +55,5 @@ window.FlowField = (function () {
   /* ── State update (call once per frame) ──────────────────── */
   function update(depth) { _depth = depth; }
 
-  return { sample: sample, getSwayAngle: getSwayAngle, update: update };
+  return { sample: sample, sampleTo: sampleTo, getSwayAngle: getSwayAngle, update: update };
 })();

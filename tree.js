@@ -26,38 +26,38 @@
 
   const segs = [], tips = [], roots = [], rootTips = [];
 
-  function grow(x, y, ang, len, w, lvl) {
+  function grow(x, y, ang, len, w, lvl, parent = -1) {
     const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
     const bend = R(-0.28, 0.28) * len;
     const cx = (x + x2) / 2 + Math.cos(ang + Math.PI / 2) * bend;
     const cy = (y + y2) / 2 + Math.sin(ang + Math.PI / 2) * bend;
     const w2 = lvl === MAX_LVL ? 0.6 : w * 0.7;
-    segs.push({ x, y, cx, cy, x2, y2, w1: w, w2, lvl, ang });
-    if (lvl === MAX_LVL) { tips.push({ x: x2, y: y2 }); return; }
+    const me = segs.push({ x, y, cx, cy, x2, y2, w1: w, w2, lvl, ang, parent }) - 1;
+    if (lvl === MAX_LVL) { tips.push({ x: x2, y: y2, seg: me }); return; }
     const n = lvl < 1 ? 2 : rand() < 0.32 ? 3 : 2;
     const spread = lvl < 2 ? 0.55 : R(0.35, 0.62);
     for (let i = 0; i < n; i++) {
       let a = ang + (n === 2 ? (i ? spread : -spread) : (i - 1) * spread) + R(-0.12, 0.12);
       a = a * 0.86 + (-Math.PI / 2) * 0.14;
       a = clamp(a, -Math.PI + 0.12, -0.12);
-      grow(x2, y2, a, len * R(0.72, 0.82), w2, lvl + 1);
+      grow(x2, y2, a, len * R(0.72, 0.82), w2, lvl + 1, me);
     }
   }
 
-  function root(x, y, ang, len, w, lvl) {
+  function root(x, y, ang, len, w, lvl, parent = -1) {
     const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
     const bend = R(-0.35, 0.35) * len;
     const cx = (x + x2) / 2 + Math.cos(ang + Math.PI / 2) * bend;
     const cy = (y + y2) / 2 + Math.sin(ang + Math.PI / 2) * bend;
     const w2 = lvl === ROOT_LVL ? 0.6 : Math.max(1.2, w * 0.68);
-    roots.push({ x, y, cx, cy, x2, y2, w1: w, w2, lvl, ang });
-    if (lvl === ROOT_LVL) { rootTips.push({ x: x2, y: y2 }); return; }
+    const me = roots.push({ x, y, cx, cy, x2, y2, w1: w, w2, lvl, ang, parent }) - 1;
+    if (lvl === ROOT_LVL) { rootTips.push({ x: x2, y: y2, seg: me }); return; }
     const n = rand() < 0.45 ? 2 : 1;
     for (let i = 0; i < n; i++) {
       let a = ang + (n === 2 ? (i ? 0.5 : -0.5) : R(-0.3, 0.3)) + R(-0.15, 0.15);
       a = a * 0.8 + (Math.PI / 2) * 0.2;
       a = clamp(a, 0.15, Math.PI - 0.15);
-      root(x2, y2, a, len * R(0.78, 0.9), w2, lvl + 1);
+      root(x2, y2, a, len * R(0.78, 0.9), w2, lvl + 1, me);
     }
   }
 
@@ -83,6 +83,7 @@
   };
 
   const state = { leaves: [], rootMasks: [], labels: [], flowLines: [] };
+  let leafVersion = 0;
 
   function drawTubes(group, list) {
     const body = el('g', { class: 'tree-body' });
@@ -160,12 +161,11 @@
     /* one emotion per zone, each at its own place on the tree */
     const byY = tips.slice().sort((a, b) => a.y - b.y);
     const near = (list, x, y) => list.reduce((b, p) => (Math.hypot(p.x - x, p.y - y) < Math.hypot(b.x - x, b.y - y) ? p : b));
-    const trunkTop = segs[0];
     const anchors = {
       epi: near(byY.slice(0, 12), BASE.x + 40, 0),
       meso: near(tips, BASE.x - 230, 200),
       bathy: near(tips, BASE.x + 190, 230),
-      abysso: { x: (trunkTop.x + trunkTop.x2) / 2 + 12, y: (trunkTop.y + trunkTop.y2) / 2 },
+      abysso: near(tips, BASE.x - 190, 380),
       // a root end that has grown by ~7.000 m, so 'Trost' is present for most of the hadal zone
       roots: roots.filter((r) => r.lvl === 2).map((r) => ({ x: r.x2, y: r.y2 })).sort((a, b) => b.y - a.y)[0]
     };
@@ -173,7 +173,7 @@
       const emo = data.emotions[zone];
       const pt = anchors[zone];
       if (!emo || !pt) return;
-      const right = zone === 'abysso' ? true : pt.x >= BASE.x;
+      const right = zone === 'abysso' || pt.x >= BASE.x;   // words open into the crown, never off the stage
       const dx = right ? 14 : -14;
       const g = el('g', {
         class: `label label--${zone}`, transform: `translate(${f(pt.x)} ${f(pt.y)})`,
@@ -204,8 +204,12 @@
       if (q === L.last) return;
       L.last = q;
       const e = reduced ? 0 : q * q;
-      L.node.setAttribute('transform', `translate(${f(L.x + L.dx * e)} ${f(L.y + L.dy * e)}) rotate(${f(L.a + L.spin * e)}) scale(${f(L.sc)})`);
-      L.node.setAttribute('opacity', f(1 - Math.pow(q, 1.4)));
+      // shared state: the 3D layer draws real leaves from these values
+      L.px = L.x + L.dx * e; L.py = L.y + L.dy * e; L.rot = L.a + L.spin * e; L.op = 1 - Math.pow(q, 1.4); L.fall = q;
+      leafVersion++;
+      if (window.__leaves3d) return;
+      L.node.setAttribute('transform', `translate(${f(L.px)} ${f(L.py)}) rotate(${f(L.rot)}) scale(${f(L.sc)})`);
+      L.node.setAttribute('opacity', f(L.op));
     });
 
     // roots: first stubs visible, then grow from 3.600 m to the trench floor
@@ -236,6 +240,56 @@
     });
   }
 
+  /* ── Emotional families as real branches ──────────────────
+     Each family owns one primary limb (lvl 2); each emotion of that family owns one
+     tip inside it. Highlight = the living path from trunk (or root) to that tip. */
+  const FAMILY_ORDER = ['Verinnerlichung', 'Schwere', 'Öffnung', 'Verbindung', 'Loslassen'];
+  let hlGroup = null, hlPath = null;
+  const pathCache = {};
+  function descTips(list, tipList, segIdx) {
+    return tipList.filter((t) => { let i = t.seg; while (i >= 0) { if (i === segIdx) return true; i = list[i].parent; } return false; });
+  }
+  function chainD(list, tipSeg) {
+    const parts = []; let i = tipSeg;
+    while (i >= 0) { parts.push(curve(list[i])); i = list[i].parent; }
+    return parts.reverse().join('');
+  }
+  function branchPath(id) {
+    if (pathCache[id]) return pathCache[id];
+    const all = (window.OCEAN_DATA && window.OCEAN_DATA.emotionTree) || [];
+    const emo = all.find((e) => e.id === id);
+    if (!emo) return null;
+    const fam = all.filter((e) => e.family === emo.family);
+    const k = fam.indexOf(emo);
+    let d;
+    if (emo.family === 'Fundament') {
+      const tipsR = rootTips.slice().sort((a, b) => b.y - a.y);
+      d = chainD(roots, tipsR[k % tipsR.length].seg);
+    } else {
+      const limbs = segs.map((s, i) => ({ s, i })).filter((o) => o.s.lvl === 2).sort((a, b) => a.s.x2 - b.s.x2);
+      const fi = Math.max(0, FAMILY_ORDER.indexOf(emo.family));
+      const limb = limbs[Math.round((fi / (FAMILY_ORDER.length - 1)) * (limbs.length - 1))];
+      const own = descTips(segs, tips, limb.i).sort((a, b) => a.x - b.x);
+      const tip = own[Math.round(((k + 0.5) / fam.length) * (own.length - 1))] || own[0];
+      d = chainD(segs, tip.seg);
+    }
+    return (pathCache[id] = d);
+  }
+  function showBranch(id) {
+    const d = branchPath(id);
+    if (!d) return;
+    if (!hlGroup) {
+      hlGroup = el('g', { class: 'branch-hl', 'aria-hidden': 'true' });
+      hlPath = el('path', { pathLength: 1 });
+      hlGroup.appendChild(hlPath);
+      document.getElementById('tree-sway').insertBefore(hlGroup, document.getElementById('labels'));
+    }
+    hlPath.setAttribute('d', d);
+    hlGroup.classList.remove('is-on'); void hlGroup.getBBox; // restart draw-in
+    requestAnimationFrame(() => hlGroup.classList.add('is-on'));
+  }
+  function clearBranch() { if (hlGroup) hlGroup.classList.remove('is-on'); }
+
   // Temporarily highlight a label by emotion id (for body-epilog bidirection)
   function highlight(id) {
     const emo = window.OCEAN_DATA && window.OCEAN_DATA.emotionTree
@@ -251,5 +305,5 @@
     setTimeout(() => label.node.classList.remove('label--highlighted'), 2200);
   }
 
-  window.GlassTree = { build, update, layout, highlight };
+  window.GlassTree = { build, update, layout, highlight, showBranch, clearBranch, leaves: () => state.leaves, leafVersion: () => leafVersion };
 })();
