@@ -116,6 +116,16 @@ window.OCEAN_DATA = {
       body: 'Riftia pachyptila wird über 2 m lang und hat weder Mund noch Darm. Bakterien in seinem Körper wandeln Schwefelwasserstoff aus den Quellen in Nahrung um. Die rote Farbe der Federn stammt von Hämoglobin.',
       stats: [['Länge', 'bis über 2 m'], ['Energie', 'Chemosynthese']]
     },
+    ctenophore: {
+      meta: 'Mitternachtszone', title: 'Kammqualle (Rippenqualle)', ar: 'قنديل الأمشاط',
+      body: 'Ctenophoren sind keine echten Quallen – sie gehören zu einem der ältesten Tierstämme der Erde. Ihre Ruderplättchen brechen Licht in schimmernde Regenbogenfarben. Bei Gefahr senden viele Arten pulsierende blaue Lichtblitze aus. Kein Gehirn – aber ein komplexes diffuses Nervensystem.',
+      stats: [['Tiefe', '0 – ~3.000 m'], ['Besonderheit', 'einer der ältesten biolumineszenten Tierstämme']]
+    },
+    seacucumber: {
+      meta: 'Tiefsee-Ebene', title: 'Tiefsee-Seegurke', ar: 'خيار البحر',
+      body: 'Holothurien dominieren den Tiefsee-Boden – in manchen Abyssalzonen stellen sie bis zu 90 % der Bodenfauna. Einige Arten können schwimmen. Manche stoßen bei Bedrohung ihre Eingeweide aus und regenerieren sie danach vollständig. Ihre Ausscheidungen sind ein wesentlicher Bestandteil des Tiefsee-Nährstoffkreislaufs.',
+      stats: [['Tiefe', '4.000 – 9.000 m'], ['Anteil Bodenfauna', 'bis 90 % in manchen Zonen']]
+    },
     snailfish: {
       meta: 'Hadal', title: 'Mariana-Scheibenbauch', ar: 'سمكة الحلزون',
       body: 'Pseudoliparis swirei lebt in rund 7.000 – 8.000 m Tiefe im Marianengraben. Sein Körper ist gallertartig, sein Skelett teils unverknöchert. Unterhalb von etwa 8.200 – 8.400 m scheint für Fische eine physiologische Grenze zu liegen.',

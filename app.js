@@ -159,7 +159,9 @@
     stageRect = stage.getBoundingClientRect();
     lamp.tx = lamp.x = stageRect.left + stageRect.width / 2;
     lamp.ty = lamp.y = vh * 0.5;
-    sizeCanvas();
+    W = innerWidth; H = innerHeight;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    Ocean3D.resize(W, H, devicePixelRatio || 1);
     needsDraw = true;
   }
   function depthAt(y) {
@@ -264,103 +266,11 @@
     stage.style.setProperty('--leaf-edge', `rgba(${leaf}, ${(0.85 * a + 0.12).toFixed(3)})`);
   }
 
-  /* ── Ocean canvas ──────────────────────────────────────── */
-  const cv = $('#ocean'), ctx = cv.getContext('2d', { alpha: false });
+  /* ── Ocean (Three.js WebGL) ────────────────────────────── */
+  const cv = $('#ocean');
   let W = 0, H = 0;
-  const parts = [];
   let curDepth = 0;
-  function sizeCanvas() {
-    const dpr = Math.min(devicePixelRatio || 1, 1.75);
-    W = innerWidth; H = innerHeight;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    cv.style.width = W + 'px'; cv.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const target = Math.round(clamp((W * H) / 9000, 40, 160));
-    while (parts.length < target) parts.push(spawn(Math.random() * H));
-    parts.length = target;
-  }
-  function sprite(rgb) {
-    const c = document.createElement('canvas'); c.width = c.height = 32;
-    const g = c.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
-    gr.addColorStop(0, `rgba(${rgb},1)`); gr.addColorStop(0.3, `rgba(${rgb},0.35)`); gr.addColorStop(1, `rgba(${rgb},0)`);
-    g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return c;
-  }
-  const SPR = [sprite('120,210,255'), sprite('110,230,200')];    // dinoflagellate blue / blue-green
-  function spawn(y) {
-    const d = curDepth;
-    const wB = clamp(1 - d / 260) * 1.2, wS = clamp(d / 120), wL = clamp((d - 700) / 1600) * 0.3;
-    const r = Math.random() * (wB + wS + wL + 0.0001);
-    const type = r < wB ? 0 : r < wB + wS ? 1 : 2;
-    const z = 0.3 + Math.random() * 0.7;
-    return {
-      type, z, x: Math.random() * (W || innerWidth), y,
-      r: type === 0 ? 1.5 + z * 4 : type === 1 ? 0.5 + z * 1.4 : 2 + z * 4,
-      vy: type === 0 ? -(18 + Math.random() * 40) * z : type === 1 ? (3 + Math.random() * 8) * z : (Math.random() - 0.5) * 4,
-      vx: (Math.random() - 0.5) * 4, ph: Math.random() * 6.28, f: 0.3 + Math.random() * 1.2,
-      spr: SPR[Math.random() < 0.7 ? 0 : 1]
-    };
-  }
-  function drawOcean(t, dt, scrollDelta) {
-    const d = curDepth;
-    const top = stopAt(STOPS, Math.max(0, d - 40)).map(Math.round), bot = stopAt(STOPS, d + Math.max(120, d * 0.35)).map(Math.round);
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, `rgb(${top})`); g.addColorStop(1, `rgb(${bot})`);
-    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-    // sun shafts, gone by ~250 m
-    const ra = clamp(1 - d / 250);
-    if (ra > 0) {
-      ctx.globalCompositeOperation = 'lighter';
-      for (let i = 0; i < 6; i++) {
-        const x0 = W * (0.05 + i * 0.17) + Math.sin(t * 0.00012 + i * 1.7) * 40;
-        const w = 30 + (i % 3) * 26;
-        const lg = ctx.createLinearGradient(0, 0, 0, H);
-        lg.addColorStop(0, `rgba(190,235,245,${0.08 * ra})`); lg.addColorStop(1, 'rgba(190,235,245,0)');
-        ctx.fillStyle = lg;
-        ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0 + w, 0); ctx.lineTo(x0 + w + H * 0.32, H); ctx.lineTo(x0 + H * 0.2, H); ctx.closePath(); ctx.fill();
-      }
-    }
-    // ROV lamp: light scattered by the water itself (backscatter), very faint
-    const lr = Math.min(W, H) * (W < 860 ? 0.62 : 0.42);
-    if (lamp.k > 0) {
-      ctx.globalCompositeOperation = 'lighter';
-      const rg = ctx.createRadialGradient(lamp.x, lamp.y, 0, lamp.x, lamp.y, lr);
-      rg.addColorStop(0, `rgba(170,190,200,${0.07 * lamp.k})`); rg.addColorStop(1, 'rgba(170,190,200,0)');
-      ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
-    }
-
-    const sec = dt / 1000;
-    for (let i = 0; i < parts.length; i++) {
-      let p = parts[i];
-      if (!reduced) {
-        p.y += p.vy * sec - scrollDelta * p.z * 0.35;
-        p.x += p.vx * sec + (p.type === 0 ? Math.sin(t * 0.003 + p.ph) * 0.3 : 0);
-      }
-      if (p.y < -40) p = parts[i] = spawn(H + 30);
-      else if (p.y > H + 40) p = parts[i] = spawn(-30);
-      if (p.x < -40) p.x = W + 30; else if (p.x > W + 40) p.x = -30;
-
-      if (p.type === 0) {                       // bubbles
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.globalAlpha = 0.5 * p.z * clamp(1 - d / 300, 0.15, 1);
-        ctx.strokeStyle = 'rgb(225,245,250)'; ctx.lineWidth = 0.9;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.stroke();
-      } else if (p.type === 1) {                // marine snow – lit by sun above, by the lamp below
-        const near = lamp.k > 0 ? clamp(1 - Math.hypot(p.x - lamp.x, p.y - lamp.y) / lr) : 0;
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.globalAlpha = (0.15 + p.z * 0.35) * Math.max(clamp(1 - d / 1500, 0.12, 1), near * lamp.k);
-        ctx.fillStyle = 'rgb(200,214,222)';
-        ctx.fillRect(p.x, p.y, p.r, p.r);
-      } else {                                  // bioluminescent plankton – brief flashes only
-        const fl = reduced ? 0.5 : Math.pow(clamp(Math.sin(t * 0.001 * p.f + p.ph)), 8);
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.globalAlpha = fl * p.z * clamp((d - 600) / 1200);
-        ctx.drawImage(p.spr, p.x - p.r * 2, p.y - p.r * 2, p.r * 4, p.r * 4);
-      }
-    }
-    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-  }
+  Ocean3D.init(cv);
 
   const caustics = $('.caustics');
 
@@ -378,7 +288,7 @@
       curDepth = depth;
       lamp.k = clamp((depth - 600) / 700);
       updateLamp();
-      drawOcean(t, reduced ? 0 : dt, reduced ? 0 : dY);
+      Ocean3D.draw({ t, dt: reduced ? 0 : dt, depth, lampX: lamp.x, lampY: lamp.y, lampK: lamp.k, scrollDelta: reduced ? 0 : dY, reduced });
       updateHud(depth, idx);
       hud.fill.style.transform = `scaleY(${clamp(y / Math.max(1, docH - vh)).toFixed(4)})`;
 

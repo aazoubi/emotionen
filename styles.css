@@ -205,10 +205,19 @@ h1 em, h2 em { font-style: italic; }
 }
 .creature:hover .plate, .creature:focus-within .plate { color: var(--ink); }
 
-/* bioluminescence: tiny, blue, only on animals that have it */
-.bio { fill: var(--bio); stroke: none !important; }
+/* bioluminescence: tiny, blue, only on animals that really have it.
+   Glow via CSS filter — per AGENTS.md erlaubt als echtes Phänomen, sparsam. */
+.bio {
+  fill: var(--bio); stroke: none !important;
+  filter: drop-shadow(0 0 3px #7fb8ff) drop-shadow(0 0 10px rgba(127,184,255,.48));
+}
 .bio--blue { fill: var(--bio); }
-.bio--halo { fill: var(--bio); opacity: 0.18; }
+.bio--halo {
+  fill: var(--bio); opacity: 0.22;
+  filter: drop-shadow(0 0 14px rgba(127,184,255,.55));
+}
+.reduced .bio,
+.reduced .bio--halo { filter: none; }
 .bio--chain { animation: chain 2.6s ease-in-out infinite; }
 .bio--alarm { animation: alarm 1.8s linear infinite; }
 @keyframes chain { 0%, 100% { opacity: 0.25; } 30% { opacity: 1; } }

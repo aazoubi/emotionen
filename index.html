@@ -166,6 +166,27 @@
         <button type="button" data-info="atolla" aria-label="Atolla-Qualle – Fakt öffnen"><svg viewBox="0 0 200 200" class="art atolla" aria-hidden="true"></svg></button>
         <span class="plate">Atolla-Qualle · 1.000–4.000 m</span>
       </div>
+      <!-- Kammqualle — Ctenophore, eigene Biolumineszenz -->
+      <div class="creature" data-speed="0.14" style="--top: 50%; --left: 74%;">
+        <button type="button" data-info="ctenophore" aria-label="Kammqualle – Fakt öffnen">
+          <svg viewBox="0 0 120 220" class="art cteno" aria-hidden="true" style="width:clamp(70px,7vw,110px)">
+            <ellipse cx="60" cy="90" rx="30" ry="58" />
+            <path class="detail" d="M34 56 C 20 44, 16 60, 30 68 M86 56 C 100 44, 104 60, 90 68" />
+            <path class="detail" d="M31 72 L 10 90 M89 72 L 110 90" />
+            <!-- comb rows — 8 lines of iridescent cilia -->
+            <path class="detail" d="M38 48 L 40 142 M46 44 L 48 146 M54 42 L 55 148 M62 42 L 63 148 M70 42 L 71 148 M78 44 L 79 146 M82 48 L 84 142" stroke-opacity="0.4" />
+            <path d="M60 148 C 54 162, 50 180, 52 200 C 56 196, 60 194, 64 200 C 66 180, 62 162, 60 148 Z" />
+            <!-- bioluminescent edge dots -->
+            <circle class="bio bio--blue" cx="30" cy="68" r="2" />
+            <circle class="bio bio--blue" cx="90" cy="68" r="2" />
+            <circle class="bio bio--blue" cx="38" cy="48" r="1.5" />
+            <circle class="bio bio--blue" cx="82" cy="48" r="1.5" />
+            <circle class="bio bio--halo" cx="60" cy="90" r="28" />
+          </svg>
+        </button>
+        <span class="plate">Kammqualle · 200–3.000 m</span>
+      </div>
+
       <div class="creature" data-speed="-0.35" style="--top: 80%; --left: 62%;">
         <button type="button" data-info="vampire" aria-label="Vampirtintenfisch – Fakt öffnen">
           <svg viewBox="0 0 200 240" class="art vampire" aria-hidden="true">
@@ -190,6 +211,24 @@
         <p class="fact"><strong>≈ 500 kg</strong> lasten bei 5.000 m auf jedem Quadratzentimeter.</p>
         <button class="card__more" type="button" data-info="zone-abysso">Über die Tiefsee-Ebene</button>
       </article>
+
+      <!-- Tiefsee-Seegurke — bewegt sich am Boden, biolumineszent -->
+      <div class="creature" data-speed="0.06" style="--top: 55%; --left: 4%;">
+        <button type="button" data-info="seacucumber" aria-label="Tiefsee-Seegurke – Fakt öffnen">
+          <svg viewBox="0 0 240 100" class="art holothurian" aria-hidden="true" style="width:clamp(140px,16vw,220px)">
+            <path d="M20 50 C 20 28, 50 18, 90 20 C 150 24, 200 32, 220 50 C 200 68, 150 76, 90 80 C 50 82, 20 72, 20 50 Z" />
+            <path class="detail" d="M22 50 C 60 38, 160 38, 218 50 M22 50 C 60 62, 160 62, 218 50" stroke-opacity="0.4" />
+            <!-- tentacles at front -->
+            <path class="detail" d="M20 50 C 8 38, 2 32, 6 24 M20 50 C 6 48, -2 44, -2 36 M20 50 C 8 62, 2 68, 6 76" />
+            <!-- tube feet -->
+            <path class="detail" d="M60 80 L 56 92 M80 82 L 76 94 M100 82 L 98 94 M120 80 L 118 92 M140 78 L 140 90 M160 76 L 162 88 M180 72 L 184 84" stroke-opacity="0.5" />
+            <circle class="bio" cx="6" cy="24" r="2.2" />
+            <circle class="bio bio--blue" cx="-2" cy="36" r="1.8" />
+            <circle class="bio" cx="6" cy="76" r="2.2" />
+          </svg>
+        </button>
+        <span class="plate">Tiefsee-Seegurke · 4.000–9.000 m</span>
+      </div>
 
       <div class="creature" data-speed="-0.25" style="--top: 18%; --left: 60%;">
         <button type="button" data-info="dumbo" aria-label="Dumbo-Oktopus – Fakt öffnen">
@@ -291,7 +330,9 @@
     </form>
   </dialog>
 
+  <script src="three.min.js"></script>
   <script src="data.js"></script>
+  <script src="ocean3d.js"></script>
   <script src="tree.js"></script>
   <script src="app.js"></script>
 </body>
