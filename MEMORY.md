@@ -1,7 +1,7 @@
 # MEMORY.md — Arbeitsstand & Übergabe
 
 > Projektgedächtnis für die nächste Session (Claude Code). Zuerst lesen, nach jeder Session aktualisieren.
-> Stand: 2026-11-10 · Branch: `redesign/kinematisch` (von `main`; `main` unverändert)
+> Stand: 2026-11-10 (GLB-Baum) · Branch: `redesign/kinematisch` (von `main`; `main` unverändert)
 
 ## Wo wir stehen
 Ahmad wollte eine komplette UI/UX-Überarbeitung mit „echten Animationen“. Erledigt und committet (c1fd460):
@@ -20,30 +20,18 @@ Ahmad wollte eine komplette UI/UX-Überarbeitung mit „echten Animationen“. E
 - **Finale**: Schlusssatz steht beim Ankommen da (vorher erst nach langem Schwarz).
 - **Baum `tree3d.js`** (Übergangslösung): Holz statt Glasröhren (FrontSide, depthWrite), Fasern statt Ringe, Zweige als Röhren statt 1px-Linien, Kaustiken nahe Oberfläche, Wasserbewegung im Vertex-Shader (`water()`: Dünung läuft Stamm→Spitzen, Querströmung, Flattern; Amplitude `0.28+0.72·e^(-d/90)`, Frequenz sinkt mit Tiefe), Licht/Farbe aus Tiefe berechnet (vorher wurden `sun/tint/sway` nie von `app.js` übergeben → überall Oberflächenlicht).
 
-## Ahmads Urteil & Entscheidung
-- Neue UI gefällt (keine Einwände). **Baum-Grafik: „billig / schrecklich“.** Prozedurale Röhren reichen nicht.
-- Entscheidung: **fertiges 3D-Modell (.glb)** statt prozeduralem Baum.
-  - Favorit: Sketchfab „Realistic HD Blue Jacaranda“ (e-on PlantCatalog, CC BY → Credit im Abspann, 4,1 m, ~2.676 Blätter, 40 % Auflösung)
-    https://sketchfab.com/3d-models/realistic-hd-blue-jacaranda-1240-53ba0aa99d6640dcada46353543e7274
-  - Alternative: Poly Haven „Searsia lucida“ (CC0, 842K Tris → erst in Blender dezimieren) https://polyhaven.com/a/searsia_lucida
-- Ahmad lädt herunter (Netz aus dem Agenten gesperrt): `assets/baum.glb` + aus three.js **r160**: `examples/jsm/loaders/GLTFLoader.js`, `examples/jsm/utils/BufferGeometryUtils.js` nach `assets/`.
-- Ausnahme von „keine neuen Abhängigkeiten“ für den GLTFLoader ist mit Ahmad abgestimmt.
-
-## Nächste Schritte (in dieser Reihenfolge)
-1. Prüfen, ob `assets/baum.glb` + Loader da sind. Sonst Ahmad daran erinnern, nicht weiterbauen.
-2. `three.min.js` ist der globale Legacy-Build (r160, kein ESM). Loader-Dateien zu Globals umbauen
-   (`import … from 'three'` → `THREE.*`, `export` → `THREE.GLTFLoader = …`) oder Seite auf `<script type="module">` + Importmap umstellen (größerer Eingriff, vorher fragen).
-3. In `tree3d.js` neuen Pfad `buildFromGLB()`; prozeduralen Baum als Fallback behalten, falls Laden fehlschlägt.
-   - Modell normieren: Basis auf `BASE {x:400,y:640}`, Höhe ≈ 570 Einheiten (Krone bis y≈70), y-Achse kippen (Szene ist SVG-Raum, y nach unten).
-   - Materialien per `onBeforeCompile` patchen: `water()`-Displacement einfügen (Distanz ≈ Höhe über Basis / uDmax; Rinde schwer, Blätter leicht), Tiefenlicht/Tint/Kaustik aus vorhandenen Uniforms (`shared.*`).
-   - Blattverlust pro Zone: Blatt-Material per Instanz/Vertex-Zufall `discard` ab Schwellwert, der mit der Tiefe steigt (Leichtigkeit voll → Trost kahl). Ggf. fallende Blätter weiter über `GlassTree.leaves()` (bisheriges 2D-System).
-   - Wurzeln: Modell hat vermutlich keine → bestehende prozedurale Wurzeln (rootMats) behalten.
-   - Label-Punkte (`tree.js`, SVG) sitzen an Astspitzen des alten Skeletts → für das Modell neu platzieren oder Punkt per Projektion aus 3D-Position setzen.
-4. Credit „Blue Jacaranda – e-on software / PlantCatalog, CC BY 4.0“ in `.credit` im Finale.
-5. Verifizieren (s. unten), dann Bericht ≤ 15 Zeilen an Ahmad.
+## Echter Baum (GLB) – erledigt 2026-11-10, nicht committet
+- Ahmads Urteil zum prozeduralen Baum: „billig / schrecklich“ → ersetzt durch **Poly Haven „Jacaranda Tree“ (Rico Cilliers, CC0)**, Credit in `.credit` im Finale.
+- `assets/baum.glb` (6,8 MB): aus 1k-glTF (199 MB, 3,7 Mio. Vertices) mit gltf-transform reduziert (weld → meshopt-simplify: Stamm 15 %, Äste 5 %, Blätter 3,5 %; nur Diffuse-Texturen 512 px; quantisiert). Skript lag im Scratchpad (`optimize.mjs`), Werkzeuge nur lokal, keine Laufzeit-Abhängigkeit.
+- `assets/gltf-loader.global.js`: three r160 GLTFLoader + BufferGeometryUtils automatisch zu Globals umgebaut (`THREE.GLTFLoader`); Originale `assets/GLTFLoader.js`, `assets/BufferGeometryUtils.js` liegen daneben.
+- `tree3d.js` → `loadGLB()/buildFromGLB()`: Geometrie in Baumraum gebacken (y kippen, Fuß auf BASE, Winding-Fix, int16→float vor dem Backen!). Eigener Shader `GLB_V/GLB_F`: gleiches `water()`, Tiefenlicht, Kaustik, Lampe; Blatt-Alpha aus Luminanz (Textur auf Schwarz); Blattverlust pro Cluster mit gleichem Gesetz wie `tree.js` (40–1.100 m, log) → ab Mitternachtszone kahl.
+- Prozeduraler Baum = Fallback (Ladefehler oder > 6 s). Prozedurale Blätter erscheinen nur noch während sie fallen (nicht bei Reduced Motion). Wurzeln prozedural, Farbe an Rinde angeglichen.
 
 ## Offene Punkte / bekannt
-- Label-Punkte am Baum folgen der Shader-Sway nicht (klein, nach GLB-Umbau neu lösen).
+- Label-Punkte (SVG) sitzen noch am alten Skelett, nicht am GLB-Modell; folgen der Sway nicht.
+- Fallende Blätter (prozedurale Ovale) sehen anders aus als die Fiederblätter des Modells.
+- 390 px Hero: „Abtauchen“ überlappt arabische Unterzeile (schon vor GLB so).
+- GLB 6,8 MB: ggf. Blätter weiter ausdünnen / Meshopt-Kompression (bräuchte Decoder).
 - Emotions-Wesen (Freude, Scham, Wut …) existieren weiter für den Körper-Epilog; nur ihre Schilder sind versteckt. Nicht löschen: `data.js`-Modell hängt am Epilog.
 - Tree-Labels-Text (`.label__de/.label__ar`) ist in `redesign.css` ausgeblendet, weil das Kapitelwort dasselbe sagt.
 - `AGENTS.md`-TODO „Kernemotion eintragen“ ist weiter offen (Ahmad).

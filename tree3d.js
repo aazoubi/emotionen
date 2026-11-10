@@ -206,6 +206,136 @@ window.Tree3D = (function () {
     '}'
   ].join('\n');
 
+  /* ── Real tree (glTF): Jacaranda by Rico Cilliers / Poly Haven, CC0 ─────────
+     Geometry is baked into tree space (SVG coords, y down). Same water(), same light model
+     as the procedural wood, but with photographed bark/leaf textures. Leaf textures sit on
+     black: alpha comes from luminance, so the simplified leaf geometry still reads as leaflets.
+     Leaves are shed per cluster with the same depth law as tree.js (log-uniform 40–1.100 m). */
+  var GLB_V = [
+    SWAY,
+    'uniform vec2 uBase; uniform float uPartW;',
+    'varying vec3 vN, vW, vP; varying vec2 vUv; varying float vDist;',
+    'void main(){',
+    '  float d = length(position.xy - uBase) * 1.08;',
+    '  float w = uPartW > 20. ? max(3., uPartW - d * .11) : uPartW;',   // trunk tapers: stiff below, supple above
+    '  vec3 p = water(position, d, w);',
+    '  vN = normalize(mat3(modelMatrix) * normal); vUv = uv; vDist = d; vP = position;',
+    '  vec4 wp = modelMatrix * vec4(p, 1.); vW = wp.xyz;',
+    '  gl_Position = projectionMatrix * viewMatrix * wp;',
+    '}'
+  ].join('\n');
+  var GLB_F = [
+    'uniform sampler2D uMap; uniform vec3 uTint; uniform float uSun, uAmb, uLampK, uLampR, uTime, uOpacity, uCaus, uDmax, uDepth, uLeaf; uniform vec2 uLamp;',
+    'varying vec3 vN, vW, vP; varying vec2 vUv; varying float vDist;',
+    NOISE, CAUSTIC,
+    'void main(){',
+    '  vec4 tx = texture2D(uMap, vUv);',
+    '  vec3 base = tx.rgb;',
+    '  if (uLeaf > .5) {',
+    '    float a = smoothstep(.05, .13, max(base.r, max(base.g, base.b)));',
+    '    float h = h3(floor(vP / 26.) + 3.);',                                   // one cluster = one twig
+    '    float th = exp(mix(log(40.), log(1100.), h));',
+    '    float q = clamp((uDepth - th) / (th * .35 + 60.), 0., 1.);',
+    '    float erode = vn(vP * .22) * .85 + .1;',                               // leaflets go in patches, not all at once
+    '    if (a < .5 || (1. - pow(q, 1.4)) < erode) discard;',
+    '    base *= mix(1., .82, q);',                                            // the last leaves dull before they go
+    '  }',
+    '  float lum = dot(base, vec3(.299, .587, .114));',
+    '  base = mix(vec3(lum), base, .72) * (uLeaf > .5 ? 1.85 : 2.4);   // photographed albedo is dark; lift to read under water',                              // stone & deep-sea tones: muted, never warm surfaces
+    '  vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;',
+    '  float fres = pow(1. - abs(n.z), 2.4);',
+    '  vec3 L = normalize(vec3(.28, -1., .5));',
+    '  float wrap = clamp((dot(n, L) + .4) / 1.4, 0., 1.);',
+    '  float occ = mix(.7, 1., smoothstep(0., .8, vDist / uDmax));',
+    '  vec2 dl = vW.xy - uLamp; float fall = uLampK * (1. - smoothstep(.12, 1., length(dl) / uLampR));',
+    '  float lam = max(dot(n, normalize(vec3(-dl, uLampR * .6))), 0.);',
+    '  vec3 sun = uTint * uSun;',
+    '  float trans = uLeaf * (1. - wrap) * .45;',                               // light through thin leaves
+    '  vec3 c = base * (sun * (wrap * .95 + .2 + trans) * occ + uAmb * vec3(.55, .68, .86) + vec3(1., .96, .9) * fall * (lam * .95 + .2));',
+    '  float top = clamp(-n.y * .8 + .45, 0., 1.);',
+    '  float ca = caustic(vec2(vP.x * .016 + vP.z * .01, vP.y * .012 + vP.z * .016) * 6.28, uTime * .5);',
+    '  c += base * min(ca, 1.) * top * uCaus * sun * 1.1;',
+    '  c += pow(max(dot(n, normalize(L + vec3(0., 0., 1.))), 0.), 42.) * .18 * (sun + fall) * (1. - uLeaf * .6);',   // wet sheen
+    '  c += fres * vec3(.8, .84, .84) * (.1 * uSun + .2 * fall + uAmb * .3) * (1. - uLeaf);',
+    '  gl_FragColor = vec4(c, uOpacity);',
+    '}'
+  ].join('\n');
+
+  var procMeshes = [], glbReady = false;
+  function loadGLB(content) {
+    if (!T.GLTFLoader) { showProcedural(); return; }
+    var fallback = setTimeout(showProcedural, 6000);   // slow network: show the drawn tree meanwhile
+    new T.GLTFLoader().load('assets/baum.glb', function (gltf) {
+      clearTimeout(fallback);
+      try { buildFromGLB(gltf, content); } catch (e) { console.warn('[baum] GLB', e); showProcedural(); }
+    }, undefined, function (e) { clearTimeout(fallback); console.warn('[baum] GLB nicht geladen, prozeduraler Baum', e); showProcedural(); });
+  }
+  function showProcedural() {
+    if (glbReady) return;
+    procMeshes.forEach(function (m) { m.visible = true; });
+  }
+
+  function buildFromGLB(gltf, content) {
+    gltf.scene.updateMatrixWorld(true);
+    var parts = [];
+    gltf.scene.traverse(function (o) { if (o.isMesh) parts.push(o); });
+    if (!parts.length) throw new Error('leer');
+    // measure: whole tree for scale, trunk for the foot
+    var box = new T.Box3(), foot = new T.Box3();
+    parts.forEach(function (m) {
+      var b = new T.Box3().setFromObject(m); box.union(b);
+      if (/trunk/i.test(m.material.name)) foot.union(b);
+    });
+    if (foot.isEmpty()) foot.copy(box);
+    var fc = foot.getCenter(new T.Vector3());
+    var k = Math.min((BASE.y - 112) / (box.max.y - box.min.y), 660 / (box.max.x - box.min.x));
+    // model (y up, metres) → tree space (y down, SVG units); trunk foot on BASE
+    var M = new T.Matrix4().makeScale(k, -k, k);
+    M.premultiply(new T.Matrix4().makeTranslation(BASE.x, BASE.y, 0));
+    M.multiply(new T.Matrix4().makeTranslation(-fc.x, -box.min.y, -fc.z));
+    var dmax = 1;
+    parts.forEach(function (m) {
+      var g = m.geometry.clone();
+      ['position', 'normal', 'uv'].forEach(function (an) {   // quantized (int16/int8) → float, or the bake would clamp to [-1, 1]
+        var at = g.attributes[an];
+        if (!at || at.array instanceof Float32Array) return;
+        var f = new Float32Array(at.count * at.itemSize);
+        var get = [at.getX, at.getY, at.getZ, at.getW];   // these denormalize in r160
+        for (var i = 0; i < at.count; i++) for (var c = 0; c < at.itemSize; c++) f[i * at.itemSize + c] = get[c].call(at, i);
+        g.setAttribute(an, new T.BufferAttribute(f, at.itemSize));
+      });
+      g.applyMatrix4(new T.Matrix4().multiplyMatrices(M, m.matrixWorld));
+      if (g.index) {   // y-flip mirrors the winding: restore it so FrontSide stays the outside
+        var ix = g.index.array;
+        for (var i = 0; i < ix.length; i += 3) { var t = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t; }
+      }
+      ['color', 'color_1', 'tangent'].forEach(function (a) { if (g.attributes[a]) g.deleteAttribute(a); });
+      g.computeBoundingSphere();
+      var pos = g.attributes.position;
+      for (var j = 0; j < pos.count; j += 7) dmax = Math.max(dmax, Math.hypot(pos.getX(j) - BASE.x, pos.getY(j) - BASE.y) * 1.08);
+      var name = m.material.name || '', leaf = /leaf|leaves/i.test(name), trunk = /trunk/i.test(name);
+      var map = m.material.map;
+      if (map) { map.colorSpace = T.NoColorSpace; map.anisotropy = 4; map.needsUpdate = true; }
+      var mat = new T.ShaderMaterial({
+        uniforms: {
+          uTime: shared.uTime, uSun: shared.uSun, uAmb: shared.uAmb, uTint: shared.uTint, uLamp: shared.uLamp, uLampK: shared.uLampK, uLampR: shared.uLampR, uSway: shared.uSway,
+          uSurge: shared.uSurge, uFreq: shared.uFreq, uDmax: shared.uDmax, uCaus: shared.uCaus, uBase: shared.uBase, uDepth: shared.uDepth,
+          uMap: { value: map }, uLeaf: { value: leaf ? 1 : 0 }, uPartW: { value: trunk ? 34 : leaf ? 0.8 : 3 }, uOpacity: { value: 1 }
+        },
+        vertexShader: GLB_V, fragmentShader: GLB_F,
+        transparent: true, depthWrite: true, side: leaf ? T.DoubleSide : T.FrontSide
+      });
+      var mesh = new T.Mesh(g, mat);
+      mesh.frustumCulled = false; mesh.renderOrder = trunk ? 2 : leaf ? 3 : 1;
+      content.add(mesh);
+      woodMats.push(mat);
+    });
+    shared.uDmax.value = dmax;
+    glbReady = true;
+    procMeshes.forEach(function (m) { m.visible = false; });
+    document.documentElement.classList.add('has-glb-tree');
+  }
+
   /* ── Geometry ──────────────────────────────────────────── */
   // tapered tube along a quadratic curve, with distance-from-root and width per vertex
   function taperTube(s, ts, rs) {
@@ -281,7 +411,7 @@ window.Tree3D = (function () {
       uTime: { value: 0 }, uSun: { value: 1 }, uTint: { value: new T.Vector3(1, 1, 1) },
       uLamp: { value: new T.Vector2(0, 0) }, uLampK: { value: 0 }, uLampR: { value: 300 }, uSway: { value: 0 },
       uAmb: { value: 0.2 }, uSurge: { value: 1 }, uFreq: { value: 0.9 }, uCaus: { value: 1 },
-      uDmax: { value: segs.reduce(function (m, q) { return Math.max(m, q.d0 + q.len); }, 1) }, uBase: { value: new T.Vector2(BASE.x, BASE.y) }
+      uDmax: { value: segs.reduce(function (m, q) { return Math.max(m, q.d0 + q.len); }, 1) }, uDepth: { value: 0 }, uBase: { value: new T.Vector2(BASE.x, BASE.y) }
     };
     pivotGroup = new T.Group(); pivotGroup.position.set(BASE.x, BASE.y, 0);
     var content = new T.Group(); content.position.set(-BASE.x, -BASE.y, 0);
@@ -298,13 +428,13 @@ window.Tree3D = (function () {
       else if (s.w1 > 1.6) { thin.push(taperTube(s, 6, 6)); if (s.w1 > 2.6) thin.push(joint(s)); }
       else twigs.push(s);
     });
-    var mt = merge(thick); if (mt) { var a = new T.Mesh(mt, trunkM); a.frustumCulled = false; a.renderOrder = 2; content.add(a); }
-    var mn = merge(thin); if (mn) { var b = new T.Mesh(mn, limbM); b.frustumCulled = false; b.renderOrder = 1; content.add(b); }
+    var mt = merge(thick); if (mt) { var a = new T.Mesh(mt, trunkM); a.frustumCulled = false; a.renderOrder = 2; content.add(a); procMeshes.push(a); }
+    var mn = merge(thin); if (mn) { var b = new T.Mesh(mn, limbM); b.frustumCulled = false; b.renderOrder = 1; content.add(b); procMeshes.push(b); }
 
     // finest twigs: real tapered wood, so the crown ends in fine branching, not lines
     var twigM = woodMat([0.93, 0.93, 0.9], [0.42, 0.45, 0.46], 0.2);
     var tgeo = twigs.map(function (s) { var q = Object.assign({}, s, { w1: Math.max(1.1, s.w1), w2: 0.45 }); return taperTube(q, 4, 4); });
-    var mtw = merge(tgeo); if (mtw) { var tw = new T.Mesh(mtw, twigM); tw.frustumCulled = false; tw.renderOrder = 0; content.add(tw); }
+    var mtw = merge(tgeo); if (mtw) { var tw = new T.Mesh(mtw, twigM); tw.frustumCulled = false; tw.renderOrder = 0; content.add(tw); procMeshes.push(tw); }
 
     // roots: one material per level so they can grow in with depth
     var byLvl = {};
@@ -312,7 +442,7 @@ window.Tree3D = (function () {
     Object.keys(byLvl).forEach(function (lvl) {
       var geos = [];
       byLvl[lvl].forEach(function (s) { geos.push(taperTube(s, 8, 8)); if (s.w1 > 3) geos.push(joint(s)); });
-      var m = woodMat([0.86, 0.85, 0.8], [0.26, 0.27, 0.27], 0.6);
+      var m = woodMat([0.6, 0.58, 0.55], [0.18, 0.18, 0.18], 0.35);   // stone-grey bark, matches the real trunk
       m.uniforms.uOpacity.value = 0;
       var mm = new T.Mesh(merge(geos), m); mm.frustumCulled = false; rootContent.add(mm);
       rootMats.push({ mat: m, lvl: parseInt(lvl, 10) });
@@ -320,6 +450,9 @@ window.Tree3D = (function () {
     woodMats.splice(woodMats.indexOf(trunkM) + 3);   // trunk, limbs, twigs; roots fade separately
 
     buildLeaves(content);
+    // the real tree replaces trunk, limbs, twigs and resting leaves once it has loaded
+    procMeshes.forEach(function (m) { m.visible = false; });
+    loadGLB(content);
   }
 
   function buildLeaves(content) {
@@ -353,11 +486,12 @@ window.Tree3D = (function () {
   }
 
   var M4 = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), P3 = new T.Vector3(), S3 = new T.Vector3();
-  function syncLeaves() {
+  var leafMode = '';
+  function syncLeaves(reduced) {
     if (!leafMesh) return;
-    var v = GlassTree.leafVersion();
-    if (v === lastLeafVersion) return;
-    lastLeafVersion = v;
+    var v = GlassTree.leafVersion(), mode = (glbReady ? 'g' : 'p') + (reduced ? 'r' : '');
+    if (v === lastLeafVersion && mode === leafMode) return;
+    lastLeafVersion = v; leafMode = mode;
     var leaves = GlassTree.leaves();
     for (var i = 0; i < leafCount; i++) {
       var L = leaves[i];
@@ -366,7 +500,8 @@ window.Tree3D = (function () {
       E.set(L.tilt + (L.fall || 0) * 3, L.roll, (L.rot * Math.PI) / 180); Q.setFromEuler(E);
       S3.setScalar(L.sc * 1.05);
       M4.compose(P3, Q, S3); leafMesh.setMatrixAt(i, M4);
-      leafOp[i] = L.op;
+      // with the real tree, these leaves only exist while they fall (the crown sheds its own)
+      leafOp[i] = !glbReady ? L.op : (reduced || !(L.fall > 0.01) ? 0 : L.op);
     }
     leafMesh.instanceMatrix.needsUpdate = true;
     leafMesh.geometry.attributes.aOp.needsUpdate = true;
@@ -426,7 +561,8 @@ window.Tree3D = (function () {
     woodMats.forEach(function (m) { m.uniforms.uOpacity.value = Math.max(fade, lampK * 0.85 * fade + 0.0); });
     var g = Math.max(1 / 6, clamp((depth - 3600) / (10400 - 3600)));
     rootMats.forEach(function (r) { r.mat.uniforms.uOpacity.value = clamp(g * 6 - r.lvl) * fade; });
-    syncLeaves();
+    shared.uDepth.value = depth;
+    syncLeaves(o.reduced);
     if (pivotGroup) {
       pivotGroup.rotation.z = tilt * Math.PI / 180 * 0.5;
       // the current turns the whole crown a little: depth between limbs becomes visible
