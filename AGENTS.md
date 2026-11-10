@@ -1,6 +1,7 @@
 # AGENTS.md — tiefsee-baum
 
 Übergeordnet: `~/Development/harness/AGENTS.md`. Dies hier ist die Projekt-Init: gilt für jede Session.
+**Zuerst lesen:** `MEMORY.md` – aktueller Arbeitsstand, Entscheidungen und nächste Schritte. Nach jeder Session aktualisieren.
 
 **Projekt:** "Der Baum — eine Reise in die Tiefe". Scrollytelling, Baum versinkt vom Wasserspiegel bis ins Challenger-Tief (10.935 m).
 **Stack (fix):** Vanilla HTML/CSS/JS, kein Build, kein Framework, keine neuen Abhängigkeiten.
