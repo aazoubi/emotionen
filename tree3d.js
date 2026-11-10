@@ -87,54 +87,96 @@ window.Tree3D = (function () {
     '  mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }'
   ].join('\n');
 
+  /* Water moves the tree: a long swell travels from the trunk to the tips (like kelp or a
+     sea fan), a slower cross-current pushes in depth, fine wood flutters. Wave motion decays
+     with depth (uSurge ~ e^(-d/90)), so the tree calms as it sinks; a slow deep current stays. */
+  var SWAY = [
+    'uniform float uTime, uSurge, uFreq, uDmax, uSway;',
+    'vec3 water(vec3 p, float d, float w){',
+    '  float k = clamp(d / uDmax, 0., 1.);',
+    '  float bend = pow(k, 1.65);',
+    '  float flex = 1. + 1.4 * pow(clamp(1. - w / 30., 0., 1.), 3.);',
+    '  float t = uTime * uFreq;',
+    '  float swell = sin(t - d * .0065) + .38 * sin(t * 1.71 - d * .012 + 1.3);',
+    '  float cross = sin(t * .77 - d * .009 + p.x * .008 + 2.1);',
+    '  vec3 o = vec3(swell * 26., 0., cross * 20.) * bend * flex * uSurge;',
+    '  o.x += uSway * 10. * bend;',
+    '  float fine = pow(clamp(1. - w / 3.5, 0., 1.), 2.);',
+    '  o.x += sin(uTime * 2.4 + d * .06 + p.x * .05) * fine * 2.4 * (.35 + uSurge);',
+    '  o.z += cos(uTime * 2.0 + d * .05) * fine * 1.8 * (.35 + uSurge);',
+    '  o.y += abs(o.x) * .1 * k;',
+    '  return p + o;',
+    '}'
+  ].join('\n');
+
   var WOOD_V = [
     'attribute float aDist, aW;',
-    'uniform float uTime, uSway;',
-    'varying vec3 vN, vW; varying vec2 vUv; varying float vDist, vWd;',
+    SWAY,
+    'varying vec3 vN, vW, vP; varying vec2 vUv; varying float vDist, vWd;',
     'void main(){',
-    '  vec3 p = position;',
-    // thinner wood moves more and later: a soft, mass-dependent sway from the shared current
-    '  float flex = pow(clamp(1. - aW / 34., 0., 1.), 2.2) * (640. - p.y) / 640.;',
-    '  p.x += uSway * flex * 14.; p.z += sin(uTime * .6 + p.y * .01) * flex * 4.;',
-    '  vN = normal; vUv = uv; vDist = aDist; vWd = aW;',
+    '  vec3 p = water(position, aDist, aW);',
+    // normal follows the bend approximately (finite difference along the limb is overkill here)
+    '  vN = normalize(mat3(modelMatrix) * normal); vUv = uv; vDist = aDist; vWd = aW; vP = position;',
     '  vec4 wp = modelMatrix * vec4(p, 1.); vW = wp.xyz;',
     '  gl_Position = projectionMatrix * viewMatrix * wp;',
     '}'
   ].join('\n');
+  var CAUSTIC = [
+    // real refracted surface light: a moving net of bright lines, only near the surface
+    'float caustic(vec2 p, float t){',
+    '  vec2 i = p; float c = 1.; float inten = .006;',
+    '  for (int n = 0; n < 3; n++) { float tt = t * (1. - (3.5 / float(n + 1)));',
+    '    i = p + vec2(cos(tt - i.x) + sin(tt + i.y), sin(tt - i.y) + cos(tt + i.x));',
+    '    c += 1. / length(vec2(p.x / (sin(i.x + tt) / inten), p.y / (cos(i.y + tt) / inten))); }',
+    '  c /= 3.; c = clamp(1.17 - pow(c, 1.4), 0., 1.); return pow(c, 7.);',
+    '}'
+  ].join('\n');
   var WOOD_F = [
-    'uniform vec3 uTint, uPale, uDeep; uniform float uSun, uLampK, uLampR, uTime, uOpacity, uSap; uniform vec2 uLamp;',
-    'varying vec3 vN, vW; varying vec2 vUv; varying float vDist, vWd;',
-    NOISE,
+    'uniform vec3 uTint, uPale, uDeep; uniform float uSun, uAmb, uLampK, uLampR, uTime, uOpacity, uSap, uCaus, uDmax; uniform vec2 uLamp;',
+    'varying vec3 vN, vW, vP; varying vec2 vUv; varying float vDist, vWd;',
+    NOISE, CAUSTIC,
     'void main(){',
-    '  vec3 n = normalize(vN); if (n.z < 0.) n = -n;',
-    '  float fres = pow(1. - n.z, 1.8);',
-    // bark: long grain running with the limb, finer on thin wood
-    '  float g = vn(vec3(vUv.y * 22., vDist * .045, 0.)) * .6 + vn(vec3(vUv.y * 60., vDist * .2, 3.)) * .4;',
-    '  float grain = .78 + .3 * g;',
-    '  vec3 L = normalize(vec3(.25, -1., .55));',
-    '  float wrap = (dot(n, L) + .5) / 1.5;',
-    '  vec2 dl = vW.xy - uLamp; float fall = uLampK * (1. - smoothstep(.15, 1., length(dl) / uLampR));',
-    '  vec3 Ll = normalize(vec3(-dl, uLampR * .7));',
-    '  vec3 light = uTint * uSun * (max(wrap, 0.) * .85 + .25) + vec3(1., .97, .92) * fall * (max(dot(n, Ll), 0.) * .9 + .2);',
-    '  vec3 body = mix(uDeep, uPale, fres * .8 + .2) * grain;',
-    '  vec3 c = body * light;',
-    '  vec3 H = normalize(L + vec3(0., 0., 1.)); c += pow(max(dot(n, H), 0.), 36.) * .35 * (uTint * uSun + fall);',
-    // sap: slow pulses travel from the roots outward through the translucent core
-    '  float sap = pow(.5 + .5 * sin(vDist * .022 - uTime * 1.1), 10.) * (1. - fres) * uSap;',
-    '  c += sap * vec3(.62, .86, .84) * (uSun * .5 + fall * .6 + .12);',
-    '  float a = (.42 + fres * .5 + (1. - grain) * .2) * uOpacity;',
+    '  vec3 n = normalize(vN);',
+    '  float fres = pow(1. - abs(n.z), 2.4);',
+    // wood fibres run along the limb (no rings): coarse streaks + fine fibre + rare knots
+    '  float ang = vUv.y * 6.28318;',
+    '  vec3 q = vec3(cos(ang) * 2.2, sin(ang) * 2.2, vDist * .028);',
+    '  float fib = vn(q) * .55 + vn(q * vec3(3.4, 3.4, 4.)) * .3 + vn(q * vec3(9., 9., 12.)) * .15;',
+    '  float knot = smoothstep(.82, .95, vn(vec3(cos(ang) * 1.4, sin(ang) * 1.4, vDist * .012 + 7.)));',
+    '  float grain = .8 + .3 * fib - knot * .18;',
+    '  vec3 L = normalize(vec3(.28, -1., .5));',                        // light from the surface (y points down)
+    '  float wrap = clamp((dot(n, L) + .4) / 1.4, 0., 1.);',
+    '  float occ = mix(.62, 1., smoothstep(0., .7, vDist / uDmax));',  // inner wood sits in the crown's shade
+    '  vec2 dl = vW.xy - uLamp; float fall = uLampK * (1. - smoothstep(.12, 1., length(dl) / uLampR));',
+    '  vec3 Ll = normalize(vec3(-dl, uLampR * .6));',
+    '  float lam = max(dot(n, Ll), 0.);',
+    '  vec3 body = mix(uDeep, uPale, wrap * .75 + .25) * grain;',
+    '  vec3 sun = uTint * uSun;',
+    '  vec3 c = body * (sun * (wrap * .95 + .18) * occ + uAmb * vec3(.55, .68, .86) + vec3(1., .96, .9) * fall * (lam * .95 + .18));',
+    '  float top = clamp(-n.y * .8 + .45, 0., 1.);',
+    '  float ca = caustic(vec2(vP.x * .016 + vP.z * .01, vP.y * .012 + vP.z * .016) * 6.28, uTime * .5);',
+    '  c += min(ca, 1.) * top * uCaus * sun * .55;',
+    '  vec3 H = normalize(L + vec3(0., 0., 1.));',
+    '  c += pow(max(dot(n, H), 0.), 42.) * .32 * (sun + fall);',            // wet sheen
+    '  c += fres * uPale * (.22 * uSun + .3 * fall + uAmb * .45);',           // light passing the thin rim
+    '  float sap = pow(.5 + .5 * sin(vDist * .02 - uTime * 1.0), 12.) * (1. - fres) * uSap;',
+    '  c += sap * vec3(.6, .84, .82) * (uSun * .35 + fall * .5 + uAmb * .6);',
+    '  float a = mix(.97, .62, fres) * uOpacity;',
     '  gl_FragColor = vec4(c, a);',
     '}'
   ].join('\n');
 
   var LEAF_V = [
     'attribute float aOp, aId;',
-    'uniform float uTime;',
+    SWAY,
+    'uniform vec2 uBase;',
     'varying vec3 vN, vW; varying vec2 vP; varying float vOp, vId;',
     'void main(){',
     '  vec3 p = position;',
-    '  p.z += sin(uTime * 2.1 + aId * 1.7) * 1.2 * (p.x / 18.);',            // flutter at the tip
+    '  p.z += sin(uTime * 2.6 + aId * 1.7) * 2.2 * (p.x / 18.) * (.4 + uSurge);',   // blade flutters from the stalk
     '  vec4 lp = instanceMatrix * vec4(p, 1.);',
+    '  float d = length(lp.xy - uBase) * 1.12;',
+    '  lp.xyz = water(lp.xyz, d, .8);',
     '  vN = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * normal);',
     '  vP = position.xy; vOp = aOp; vId = aId;',
     '  vec4 wp = modelMatrix * lp; vW = wp.xyz;',
@@ -142,7 +184,7 @@ window.Tree3D = (function () {
     '}'
   ].join('\n');
   var LEAF_F = [
-    'uniform vec3 uTint, uCol; uniform float uSun, uLampK, uLampR; uniform vec2 uLamp;',
+    'uniform vec3 uTint, uCol; uniform float uSun, uAmb, uLampK, uLampR; uniform vec2 uLamp;',
     'varying vec3 vN, vW; varying vec2 vP; varying float vOp, vId;',
     NOISE,
     'void main(){',
@@ -152,19 +194,17 @@ window.Tree3D = (function () {
     // veins: midrib and lateral veins, lighter where light passes through
     '  float mid = 1. - smoothstep(0., .5, abs(vP.y));',
     '  float lat = 1. - smoothstep(0., .35, abs(fract(vP.x * .28 - abs(vP.y) * .22) - .5) * 2.4);',
-    '  float hue = h3(vec3(vId, 1., 2.));',
-    '  vec3 base = uCol * (.82 + .3 * hue) * (.9 + .15 * vn(vec3(vP * .6, vId)));',
+    '  float hue = h3(vec3(vId, 1., 2.)), hue2 = h3(vec3(vId, 5., 9.));',
+    '  vec3 base = mix(uCol, vec3(.52, .58, .3), hue * .55) * (.78 + .3 * hue2) * (.9 + .15 * vn(vec3(vP * .6, vId)));',
+    '  base = mix(base, vec3(.36, .44, .38), smoothstep(.75, 1., hue2) * .5);',
     '  base = mix(base, base * 1.35 + .04, max(mid, lat * .45));',
     '  float trans = (1. - dif) * .55;',                                    // light from above shines through
     '  vec2 dl = vW.xy - uLamp; float fall = uLampK * (1. - smoothstep(.15, 1., length(dl) / uLampR));',
-    '  vec3 c = base * (uTint * uSun * (dif * .7 + .3 + trans) + fall * .9);',
+    '  vec3 c = base * (uTint * uSun * (dif * .7 + .28 + trans) + uAmb * vec3(.5, .62, .8) + fall * .9);',
     '  c += pow(max(dot(n, normalize(L + vec3(0., 0., 1.))), 0.), 30.) * .18 * uSun;',
     '  gl_FragColor = vec4(c, .92 * vOp);',
     '}'
   ].join('\n');
-
-  var TWIG_V = 'attribute float aT; varying float vT; varying vec3 vW; uniform float uSway, uTime; void main(){ vec3 p = position; p.x += uSway * 14. * (640. - p.y) / 640.; vT = aT; vec4 wp = modelMatrix * vec4(p, 1.); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }';
-  var TWIG_F = 'uniform vec3 uTint; uniform float uSun, uOpacity, uLampK, uLampR; uniform vec2 uLamp; varying float vT; varying vec3 vW; void main(){ float fall = uLampK * (1. - smoothstep(.15, 1., length(vW.xy - uLamp) / uLampR)); vec3 c = vec3(.78, .88, .9) * (uTint * uSun * .85 + fall + .05); gl_FragColor = vec4(c, (.55 - vT * .25) * uOpacity); }';
 
   /* ── Geometry ──────────────────────────────────────────── */
   // tapered tube along a quadratic curve, with distance-from-root and width per vertex
@@ -189,8 +229,8 @@ window.Tree3D = (function () {
   }
   // forks grow together: a soft sphere where a limb leaves its parent
   function joint(s) {
-    var r = Math.max(0.6, s.w1 / 2) * 1.04;
-    var g = new T.SphereGeometry(r, 10, 8);
+    var r = Math.max(0.6, s.w1 / 2) * 1.03;   // a slight node, like grown wood
+    var g = new T.SphereGeometry(r, 14, 10);
     g.translate(s.x, s.y, s.z);
     var n = g.attributes.position.count;
     g.setAttribute('aDist', new T.BufferAttribute(new Float32Array(n).fill(s.d0), 1));
@@ -217,18 +257,19 @@ window.Tree3D = (function () {
   /* ── Scene ─────────────────────────────────────────────── */
   var renderer, scene, camera;
   var pivotGroup, rootPivot;
-  var woodMats = [], rootMats = [], twigMat, leafMesh, leafMat, leafOp, leafCount = 0, lastLeafVersion = -1;
+  var woodMats = [], rootMats = [], leafMesh, leafMat, leafOp, leafCount = 0, lastLeafVersion = -1;
   var shared;
   var W = 0, H = 0, vbX = 0, vbY = 0, vbW = 800, vbH = 1000, cachedVp = null;
 
   function woodMat(pale, deep, sap) {
     var m = new T.ShaderMaterial({
       uniforms: {
-        uTime: shared.uTime, uSun: shared.uSun, uTint: shared.uTint, uLamp: shared.uLamp, uLampK: shared.uLampK, uLampR: shared.uLampR, uSway: shared.uSway,
+        uTime: shared.uTime, uSun: shared.uSun, uAmb: shared.uAmb, uTint: shared.uTint, uLamp: shared.uLamp, uLampK: shared.uLampK, uLampR: shared.uLampR, uSway: shared.uSway,
+        uSurge: shared.uSurge, uFreq: shared.uFreq, uDmax: shared.uDmax, uCaus: shared.uCaus,
         uPale: { value: new T.Color(pale[0], pale[1], pale[2]) }, uDeep: { value: new T.Color(deep[0], deep[1], deep[2]) },
         uOpacity: { value: 1 }, uSap: { value: sap }
       },
-      vertexShader: WOOD_V, fragmentShader: WOOD_F, transparent: true, side: T.DoubleSide, depthWrite: false
+      vertexShader: WOOD_V, fragmentShader: WOOD_F, transparent: true, side: T.FrontSide, depthWrite: true
     });
     woodMats.push(m);
     return m;
@@ -238,7 +279,9 @@ window.Tree3D = (function () {
     scene = new T.Scene();
     shared = {
       uTime: { value: 0 }, uSun: { value: 1 }, uTint: { value: new T.Vector3(1, 1, 1) },
-      uLamp: { value: new T.Vector2(0, 0) }, uLampK: { value: 0 }, uLampR: { value: 300 }, uSway: { value: 0 }
+      uLamp: { value: new T.Vector2(0, 0) }, uLampK: { value: 0 }, uLampR: { value: 300 }, uSway: { value: 0 },
+      uAmb: { value: 0.2 }, uSurge: { value: 1 }, uFreq: { value: 0.9 }, uCaus: { value: 1 },
+      uDmax: { value: segs.reduce(function (m, q) { return Math.max(m, q.d0 + q.len); }, 1) }, uBase: { value: new T.Vector2(BASE.x, BASE.y) }
     };
     pivotGroup = new T.Group(); pivotGroup.position.set(BASE.x, BASE.y, 0);
     var content = new T.Group(); content.position.set(-BASE.x, -BASE.y, 0);
@@ -247,8 +290,8 @@ window.Tree3D = (function () {
     var rootContent = new T.Group(); rootContent.position.set(-BASE.x, -BASE.y, 0);
     rootPivot.add(rootContent); scene.add(rootPivot);
 
-    var trunkM = woodMat([0.86, 0.95, 0.97], [0.34, 0.47, 0.52], 1);
-    var limbM = woodMat([0.88, 0.96, 0.98], [0.42, 0.55, 0.6], 0.8);
+    var trunkM = woodMat([0.9, 0.9, 0.86], [0.3, 0.33, 0.34], 0.55);
+    var limbM = woodMat([0.92, 0.92, 0.88], [0.36, 0.39, 0.4], 0.45);
     var thick = [], thin = [], twigs = [];
     segs.forEach(function (s) {
       if (s.w1 > 7) { thick.push(taperTube(s, 14, 12)); if (s.lvl > 0) thick.push(joint(s)); }
@@ -258,21 +301,10 @@ window.Tree3D = (function () {
     var mt = merge(thick); if (mt) { var a = new T.Mesh(mt, trunkM); a.frustumCulled = false; a.renderOrder = 2; content.add(a); }
     var mn = merge(thin); if (mn) { var b = new T.Mesh(mn, limbM); b.frustumCulled = false; b.renderOrder = 1; content.add(b); }
 
-    // finest twigs: real lines, so the crown ends in a haze of hierarchy, not stubs
-    var pos = [], at = [];
-    twigs.forEach(function (s) {
-      var c = new T.QuadraticBezierCurve3(new T.Vector3(s.x, s.y, s.z), new T.Vector3(s.cx, s.cy, s.cz), new T.Vector3(s.x2, s.y2, s.z2));
-      var pts = c.getPoints(4);
-      for (var i = 0; i < 4; i++) { pos.push(pts[i].x, pts[i].y, pts[i].z, pts[i + 1].x, pts[i + 1].y, pts[i + 1].z); at.push(i / 4, (i + 1) / 4); }
-    });
-    var tg = new T.BufferGeometry();
-    tg.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3));
-    tg.setAttribute('aT', new T.BufferAttribute(new Float32Array(at), 1));
-    twigMat = new T.ShaderMaterial({
-      uniforms: { uTint: shared.uTint, uSun: shared.uSun, uOpacity: { value: 1 }, uLamp: shared.uLamp, uLampK: shared.uLampK, uLampR: shared.uLampR, uSway: shared.uSway, uTime: shared.uTime },
-      vertexShader: TWIG_V, fragmentShader: TWIG_F, transparent: true, depthWrite: false
-    });
-    var tl = new T.LineSegments(tg, twigMat); tl.frustumCulled = false; content.add(tl);
+    // finest twigs: real tapered wood, so the crown ends in fine branching, not lines
+    var twigM = woodMat([0.93, 0.93, 0.9], [0.42, 0.45, 0.46], 0.2);
+    var tgeo = twigs.map(function (s) { var q = Object.assign({}, s, { w1: Math.max(1.1, s.w1), w2: 0.45 }); return taperTube(q, 4, 4); });
+    var mtw = merge(tgeo); if (mtw) { var tw = new T.Mesh(mtw, twigM); tw.frustumCulled = false; tw.renderOrder = 0; content.add(tw); }
 
     // roots: one material per level so they can grow in with depth
     var byLvl = {};
@@ -280,12 +312,12 @@ window.Tree3D = (function () {
     Object.keys(byLvl).forEach(function (lvl) {
       var geos = [];
       byLvl[lvl].forEach(function (s) { geos.push(taperTube(s, 8, 8)); if (s.w1 > 3) geos.push(joint(s)); });
-      var m = woodMat([0.84, 0.92, 0.94], [0.3, 0.4, 0.44], 1);
+      var m = woodMat([0.86, 0.85, 0.8], [0.26, 0.27, 0.27], 0.6);
       m.uniforms.uOpacity.value = 0;
       var mm = new T.Mesh(merge(geos), m); mm.frustumCulled = false; rootContent.add(mm);
       rootMats.push({ mat: m, lvl: parseInt(lvl, 10) });
     });
-    woodMats.splice(woodMats.indexOf(trunkM) + 2);   // trunk + limbs only; roots fade separately
+    woodMats.splice(woodMats.indexOf(trunkM) + 3);   // trunk, limbs, twigs; roots fade separately
 
     buildLeaves(content);
   }
@@ -295,7 +327,7 @@ window.Tree3D = (function () {
     leafCount = leaves.length;
     if (!leafCount) return;
     var s = new T.Shape();
-    s.moveTo(0, 0); s.bezierCurveTo(5, -6.2, 13, -6.2, 18, 0); s.bezierCurveTo(13, 6.2, 5, 6.2, 0, 0);
+    s.moveTo(0, 0); s.lineTo(2.2, -0.35); s.bezierCurveTo(4, -6.6, 11.5, -6.4, 18.5, 0); s.bezierCurveTo(11.5, 5.8, 4, 6.2, 2.2, 0.35); s.lineTo(0, 0);
     var g = new T.ShapeGeometry(s, 10);
     var p = g.attributes.position;
     for (var i = 0; i < p.count; i++) { var x = p.getX(i), y = p.getY(i); p.setZ(i, 0.9 * (y / 6) * (y / 6) * 3 - 0.012 * x * x); }   // cupped, arched blade
@@ -306,8 +338,9 @@ window.Tree3D = (function () {
     g.setAttribute('aOp', new T.InstancedBufferAttribute(leafOp, 1));
     g.setAttribute('aId', new T.InstancedBufferAttribute(ids, 1));
     leafMat = new T.ShaderMaterial({
-      uniforms: { uTime: shared.uTime, uTint: shared.uTint, uSun: shared.uSun, uLamp: shared.uLamp, uLampK: shared.uLampK, uLampR: shared.uLampR,
-        uCol: { value: new T.Color(0.36, 0.55, 0.3) } },
+      uniforms: { uTime: shared.uTime, uTint: shared.uTint, uSun: shared.uSun, uAmb: shared.uAmb, uLamp: shared.uLamp, uLampK: shared.uLampK, uLampR: shared.uLampR,
+        uSurge: shared.uSurge, uFreq: shared.uFreq, uDmax: shared.uDmax, uSway: shared.uSway, uBase: shared.uBase,
+        uCol: { value: new T.Color(0.33, 0.47, 0.29) } },
       vertexShader: LEAF_V, fragmentShader: LEAF_F, transparent: true, side: T.DoubleSide, depthWrite: false
     });
     leafMesh = new T.InstancedMesh(g, leafMat, leafCount);
@@ -372,9 +405,16 @@ window.Tree3D = (function () {
     if (!renderer) return;
     var depth = o.depth || 0, lampK = o.lampK || 0, tilt = o.tilt || 0;
     shared.uTime.value = o.reduced ? 0 : (o.t || 0) / 1000;
-    shared.uSun.value = o.sun === undefined ? 1 : o.sun;
-    if (o.tint) shared.uTint.value.set(o.tint[0], o.tint[1], o.tint[2]);
-    shared.uSway.value = o.reduced ? 0 : (o.sway || 0);
+    // sunlight: 1 % left at 200 m; red is absorbed first, blue last
+    var sun = Math.exp(-depth * Math.log(100) / 200);
+    var dd = Math.min(depth, 260), tr = Math.exp(-0.3 * dd), tg = Math.exp(-0.06 * dd), tb = Math.exp(-0.02 * dd), tm = Math.max(tr, tg, tb);
+    shared.uSun.value = o.sun === undefined ? 0.36 + 0.64 * Math.sqrt(sun) : o.sun;   // perceived, not linear
+    shared.uTint.value.set(0.55 + 0.45 * tr / tm, 0.64 + 0.36 * tg / tm, 0.74 + 0.26 * tb / tm);   // muted: stone & deep-sea tones, never neon
+    shared.uAmb.value = 0.17 + 0.13 * clamp(1 - depth / 6000);     // a remembered light, so the tree never vanishes
+    shared.uCaus.value = Math.exp(-depth / 35);                   // caustics only near the surface
+    shared.uSurge.value = o.reduced ? 0 : 0.28 + 0.72 * Math.exp(-depth / 90);  // wave motion decays with depth
+    shared.uFreq.value = 0.55 + 0.45 * Math.exp(-depth / 150);    // and slows
+    shared.uSway.value = o.reduced ? 0 : clamp(tilt / 2.5, -1, 1) * 0.6;
     if (!cachedVp) cachedVp = computeViewport();
     var vp = cachedVp;
     if (vp) {   // lamp into tree space
@@ -384,11 +424,14 @@ window.Tree3D = (function () {
     shared.uLampK.value = lampK;
     var fade = clamp(1 - (depth - 5000) / 4500);
     woodMats.forEach(function (m) { m.uniforms.uOpacity.value = Math.max(fade, lampK * 0.85 * fade + 0.0); });
-    if (twigMat) twigMat.uniforms.uOpacity.value = fade * clamp(1 - (depth - 2500) / 3000, 0.25, 1);
     var g = Math.max(1 / 6, clamp((depth - 3600) / (10400 - 3600)));
     rootMats.forEach(function (r) { r.mat.uniforms.uOpacity.value = clamp(g * 6 - r.lvl) * fade; });
     syncLeaves();
-    if (pivotGroup) pivotGroup.rotation.z = tilt * Math.PI / 180;
+    if (pivotGroup) {
+      pivotGroup.rotation.z = tilt * Math.PI / 180 * 0.5;
+      // the current turns the whole crown a little: depth between limbs becomes visible
+      pivotGroup.rotation.y = o.reduced ? 0 : Math.sin(shared.uTime.value * 0.11) * 0.16 * (0.4 + shared.uSurge.value);
+    }
     if (rootPivot) rootPivot.rotation.z = tilt * Math.PI / 180 * 0.4;
     applyViewport(vp);
     renderer.render(scene, camera);
