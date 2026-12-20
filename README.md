@@ -9,3 +9,9 @@ python3 -m http.server 8765
 ```
 
 Dann http://localhost:8765 öffnen. Regeln & Dateien: siehe `AGENTS.md`. Foto-Variante: Branch `variant/fotos`.
+
+<!-- profile:begin (automatisch gepflegt von profile-sync, nicht von Hand ändern) -->
+---
+
+Built by [Ahmad Al Zoubi](https://profile.zoubicloud.com) · Platform, backend and cloud architect · [LinkedIn](https://linkedin.com/in/ahmad-al-zoubi-ai) · [GitHub](https://github.com/aazoubi)
+<!-- profile:end -->
