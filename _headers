@@ -1,0 +1,14 @@
+# Cloudflare Pages. @SKRIPT@ ersetzt werkzeug/bauen.sh durch den Hash des einen Inline-Skripts in index.html.
+# Ohne eigene Angabe liefert Pages "public, max-age=0, must-revalidate". Mehrere passende Regeln würden
+# Cache-Control aneinanderhängen, darum steht es nur bei den Dateien mit Prüfsumme im Pfad.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' '@SKRIPT@'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/a/*
+  Cache-Control: public, max-age=31536000, immutable
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

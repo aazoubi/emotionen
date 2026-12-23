@@ -32,7 +32,7 @@ function fertig(gl, q) {
 /** Wirft, wenn WebGL2 oder Gleitkomma-Ziele fehlen: dann zeigt die Seite ihre Standbilder. */
 export function wasser(canvas, { zeilen = 256, dprMax = 2, bereit = () => {} } = {}) {
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, powerPreference: "high-performance" });
-  if (!gl || !gl.getExtension("EXT_color_buffer_float")) throw new Error("WebGL2 mit Gleitkomma-Zielen fehlt");
+  if (!gl || !gl.getExtension("EXT_color_buffer_float")) throw new Error("WebGL2 with float targets is missing");
   const N = BREITE * zeilen;
   const [fluss, divergenz, druck, gleich, lage, anfang, grund, tropfen] = [[VOLL_VS, FLUSS_FS], [VOLL_VS, DIVERGENZ_FS], [VOLL_VS, DRUCK_FS], [VOLL_VS, GLEICH_FS], [VOLL_VS, LAGE_FS], [VOLL_VS, ANFANG_FS], [VOLL_VS, GRUND_FS], [TROPFEN_VS, TROPFEN_FS]]
     .map(([v, f]) => programm(gl, v, f)).map((q) => fertig(gl, q));
@@ -53,7 +53,7 @@ export function wasser(canvas, { zeilen = 256, dprMax = 2, bereit = () => {} } =
     gl.bindFramebuffer(gl.FRAMEBUFFER, f);
     texturen.forEach((t, i) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, t, 0));
     gl.drawBuffers(texturen.map((_, i) => gl.COLOR_ATTACHMENT0 + i));
-    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error("Gleitkomma-Ziel nicht beschreibbar");
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error("float target is not writable");
     return { f, t: texturen };
   };
   let [her, hin] = [0, 1].map(() => ziel(textur(BREITE, zeilen, gl.RGBA32F, gl.NEAREST), textur(BREITE, zeilen, gl.RGBA32F, gl.NEAREST), textur(BREITE, zeilen, gl.RGBA16F, gl.NEAREST)));

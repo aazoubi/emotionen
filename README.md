@@ -1,4 +1,6 @@
-# Der Baum, eine Reise in die Tiefe
+# What stays when the light goes?
+
+https://emotion.zoubicloud.com, nur auf Englisch. Code, Kommentare und Notizen bleiben deutsch.
 
 Ein Ozean aus einem einzigen Schwarm von 65.536 Tropfen (Telefon 36.864). Man taucht von der Wasserlinie bis ins
 Challenger-Tief (10.935 m), und dieselben Tropfen sind nacheinander Dünung, Baum, Sardinen, Qualle, Pottwal,
@@ -8,14 +10,14 @@ Gefühle werden nicht abgebildet, sie sind Zustände des Wassers: Jedes der 24 G
 sich das Wasser bewegt. Hand und Zeiger verdrängen das Wasser wirklich (kleine Strömungsrechnung), in der Dunkelheit
 leuchtet Plankton auf Berührung, wer stillhält, beruhigt es.
 
-Der Gedanke, Gefühle als Baum zu erzählen, stammt von „شجرة المشاعر“ von Amin Sabry.
+Der Gedanke, Gefühle als Baum zu erzählen, stammt von Amin Sabrys „Shajarat al-Masha’ir“ (The Tree of Feelings).
 
 ```bash
 python3 -m http.server 8765
 ```
 
 Dann http://localhost:8765 öffnen. Kein Build, keine Abhängigkeiten, keine Anfragen nach außen.
-Ein Gefühl lässt sich direkt verlinken, zum Beispiel `/#trauer`.
+Ein Gefühl lässt sich direkt verlinken, zum Beispiel `/#grief`.
 
 Nach einer Änderung an `data.js` die Texte in die Seite schreiben (Node, sonst nichts):
 
@@ -25,11 +27,21 @@ node werkzeug/inhalt.mjs
 
 `node werkzeug/inhalt.mjs --pruefen` ändert nichts und meldet Abweichungen, auch bei Tiefen, Druck und Temperatur.
 
+## Veröffentlichen
+
+```bash
+werkzeug/bauen.sh
+```
+
+legt genau die öffentlichen Dateien nach `dist/` (nicht versioniert), gedacht für Cloudflare Pages. Skripte, Stil, Schrift und
+Bilder liegen dort unter `a/<Prüfsumme>/` und dürfen ein Jahr im Cache bleiben, alles andere wird bei jedem Aufruf geprüft.
+Regeln für Cache, CSP und die übrigen Kopfzeilen: `_headers`.
+
 ## Herkunft und Lizenzen
 
 - Alle Formen (Baum, Tiere, Mensch, Raucher) sind im Browser gerechnet, `js/formen.js`. Keine fremden Modelle, Fotos oder Texturen.
-- `bilder/*.webp`: eigene Aufnahmen dieser Seite, sie erscheinen nur ohne WebGL2 oder JavaScript.
+- `bilder/*.webp`, `preview.jpg`: eigene Aufnahmen dieser Seite; die Bilder erscheinen nur ohne WebGL2 oder JavaScript.
+- `icon.svg`, `apple-touch-icon.png`: eigene Zeichnung.
 - Rosarivo, © 2011 UGR Design (Pablo Ugerman), SIL Open Font License 1.1, `schrift/OFL-Rosarivo.txt`.
-- Amiri, © 2010–2022 The Amiri Project Authors, SIL Open Font License 1.1, `schrift/OFL-Amiri.txt`. Auf die arabischen Grundzeichen gekürzt.
 
 Regeln und Dateien: `AGENTS.md`. Stand und Entscheidungen: `MEMORY.md`.

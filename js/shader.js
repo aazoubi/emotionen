@@ -7,8 +7,8 @@
 
 export const BREITE = 256; // Tropfen je Zeile der Lagetexturen
 /** Reihenfolge der Zustände in gefuehl(), Schlüssel wie in data.js */
-export const GEFUEHLE = ["leichtigkeit", "neugier", "freude", "heiterkeit", "begeisterung", "stille", "scham", "melancholie", "sehnsucht", "liebe", "mitgefuehl", "verbundenheit",
-  "einsamkeit", "trauer", "schmerz", "schreck", "angst", "wut", "ehrfurcht", "staunen", "demut", "dankbarkeit", "vertrauen", "trost"];
+export const GEFUEHLE = ["lightness", "curiosity", "joy", "playfulness", "excitement", "stillness", "shame", "melancholy", "longing", "love", "compassion", "belonging",
+  "loneliness", "grief", "pain", "shock", "anxiety", "anger", "awe", "wonder", "humility", "gratitude", "trust", "comfort"];
 /** Bewegungsart einer Form */
 export const ART = { baum: 1, schwarm: 2, qualle: 3, wal: 4, spirale: 5, angler: 6, raucher: 7, wurzeln: 8, koerper: 9 };
 

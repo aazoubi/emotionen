@@ -1,14 +1,25 @@
 <!doctype html>
-<html lang="de" class="still">
+<html lang="en" class="still">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Der Baum, eine Reise in die Tiefe</title>
-  <meta name="description" content="Ein Ozean aus Tropfen, von der Wasserlinie bis 10.935 m. Jedes Gefühl ist hier eine Art, wie sich das Wasser bewegt.">
+  <title>What stays when the light goes? An ocean of 24 feelings</title>
+  <meta name="description" content="An ocean made of a single swarm of drops, from the waterline down to 10,935 m. Every feeling is a way the water moves.">
+  <link rel="canonical" href="https://emotion.zoubicloud.com/">
   <meta name="theme-color" content="#0a3246">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23dfe9e8' d='M0 0h64v31H0z'/%3E%3Cpath fill='%230a3246' d='M0 31h64v33H0z'/%3E%3Cpath d='M32 31V15m0 9-9-8m9 4 8-9' fill='none' stroke='%230a3246' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M32 31v17m0-9-8 10m8-6 9 12' fill='none' stroke='%23dfe9e8' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://emotion.zoubicloud.com/">
+  <meta property="og:title" content="What stays when the light goes?">
+  <meta property="og:description" content="An ocean made of a single swarm of drops. Every feeling is a way the water moves.">
+  <meta property="og:image" content="https://emotion.zoubicloud.com/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A tree made of drops stands at the waterline of a calm sea, its reflection below.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="schrift/rosarivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="schrift/amiri.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Ohne WebGL2 oder JavaScript bleibt die Klasse "still": Standbilder und einfacher Lesefluss -->
   <script>if (window.WebGL2RenderingContext) document.documentElement.className = "wasser hell";</script>
   <link rel="stylesheet" href="ozean.css">
@@ -18,230 +29,227 @@
   <script type="module" src="js/seite.js"></script>
 </head>
 <body>
-  <a class="sprung" href="#sonne">Zum Inhalt</a>
-  <canvas id="wasser" aria-hidden="true"></canvas>
+  <a class="sprung" href="#sunlight">Skip to content</a>
+  <canvas id="water" aria-hidden="true"></canvas>
 
-  <header id="kopf">
-    <button type="button" class="messer" popovertarget="tiefen">
-      <span class="nur-vorlesen">Tiefen öffnen. Jetzt: </span><span id="t-meter">Wasserlinie</span>
-      <span id="t-werte">100 % Licht, 1 bar, 22 °C</span>
+  <header id="top">
+    <button type="button" class="messer" popovertarget="depths">
+      <span class="nur-vorlesen">Open the depths. Now at: </span><span id="depth">Waterline</span>
+      <span id="readings">100% light, 1 bar, 22 °C</span>
     </button>
     <div class="kopf-rechts">
-      <a href="#frage">Gefühle</a>
-      <button type="button" id="anhalten" hidden>Wasser anhalten</button>
+      <a href="#question">Feelings</a>
+      <button type="button" id="pause" hidden>Pause the water</button>
     </div>
   </header>
 
-  <nav popover id="tiefen" class="blatt" aria-label="Tiefen">
-    <button type="button" class="blatt-zu" popovertarget="tiefen" popovertargetaction="hide">Schließen</button>
+  <nav popover id="depths" class="blatt" aria-label="Depths">
+    <button type="button" class="blatt-zu" popovertarget="depths" popovertargetaction="hide">Close</button>
     <ol>
-      <li><a href="#oberflaeche">Wasserlinie<span>0 m</span></a></li>
-      <li><a href="#sonne">Sonnenzone<span>bis 200 m</span></a></li>
-      <li><a href="#daemmerung">Dämmerzone<span>bis 1.000 m</span></a></li>
-      <li><a href="#mitternacht">Mitternachtszone<span>bis 4.000 m</span></a></li>
-      <li><a href="#abgrund">Tiefsee-Ebene<span>bis 6.000 m</span></a></li>
-      <li><a href="#graben">Hadal<span>bis 10.935 m</span></a></li>
-      <li><a href="#grund">Challenger-Tief<span>10.935 m</span></a></li>
-      <li><a href="#koerper">Wieder oben, in dir</a></li>
+      <li><a href="#surface">Waterline<span>0 m</span></a></li>
+      <li><a href="#sunlight">Sunlight zone<span>to 200 m</span></a></li>
+      <li><a href="#twilight">Twilight zone<span>to 1,000 m</span></a></li>
+      <li><a href="#midnight">Midnight zone<span>to 4,000 m</span></a></li>
+      <li><a href="#abyss">Abyssal plain<span>to 6,000 m</span></a></li>
+      <li><a href="#trench">Hadal zone<span>to 10,935 m</span></a></li>
+      <li><a href="#floor">Challenger Deep<span>10,935 m</span></a></li>
+      <li><a href="#body">Back up, in you</a></li>
     </ol>
-    <button type="button" class="wie-link" popovertarget="gefuehle">Alle 24 Gefühle als Text</button>
+    <button type="button" class="wie-link" popovertarget="feelings">All 24 feelings as text</button>
   </nav>
 
   <main>
-    <section id="oberflaeche" data-von="0" data-bis="30">
+    <section id="surface" data-von="0" data-bis="30">
       <div class="auftakt">
-        <h1 data-ruhig>Was bleibt, wenn das Licht geht?</h1>
-        <p class="ar gross" data-ruhig lang="ar" dir="rtl">ماذا يبقى حين يرحل الضوء؟</p>
+        <h1 data-ruhig>What stays when the light goes?</h1>
       </div>
     </section>
 
-    <section id="sonne" data-zone="epi" data-von="30" data-bis="200">
-      <p class="hinweis" data-ruhig>Zieh die Hand durchs Wasser.</p>
+    <section id="sunlight" data-zone="epi" data-von="30" data-bis="200">
+      <p class="hinweis" data-ruhig>Draw your hand through the water.</p>
       <div class="kapitel" data-ruhig>
-        <h2><span>Leichtigkeit</span> <span class="ar" lang="ar" dir="rtl">خفّة</span></h2>
-        <p>Alles trägt hier. Das Licht, das Wasser, du selbst.</p>
-        <p class="fakt">Nach rund 10 m ist das meiste Rot verschluckt. Die Welt wird blau.</p>
-        <button type="button" class="wie-link" popovertarget="ueber-epi">Über die Sonnenzone</button>
+        <h2>Lightness</h2>
+        <p>Everything floats here. The light, the water, you.</p>
+        <p class="fakt">Below about 10 m, most of the red is gone. The world turns blue.</p>
+        <button type="button" class="wie-link" popovertarget="about-epi">About the sunlight zone</button>
       </div>
     </section>
 
-    <section id="daemmerung" data-zone="meso" data-von="200" data-bis="500">
+    <section id="twilight" data-zone="meso" data-von="200" data-bis="500">
       <div class="kapitel" data-ruhig>
-        <h2><span>Stille</span> <span class="ar" lang="ar" dir="rtl">صمت</span></h2>
-        <p>Nicht leer, nur leise. Zum ersten Mal hört man sich selbst.</p>
-        <p class="fakt">Bei 200 m kommt noch rund 1 % des Sonnenlichts an.</p>
-        <button type="button" class="wie-link" popovertarget="ueber-meso">Über die Dämmerzone</button>
+        <h2>Stillness</h2>
+        <p>Not empty, only quiet. For the first time you can hear yourself.</p>
+        <p class="fakt">At 200 m, about 1% of the sunlight is left.</p>
+        <button type="button" class="wie-link" popovertarget="about-meso">About the twilight zone</button>
       </div>
     </section>
 
-    <section id="frage" data-zone="meso" data-von="500" data-bis="560" aria-labelledby="frage-t">
+    <section id="question" data-zone="meso" data-von="500" data-bis="560" aria-labelledby="question-title">
       <div class="frage-kopf" data-ruhig>
-        <h2 id="frage-t">Was trägst du heute mit dir?</h2>
-        <p class="ar gross" lang="ar" dir="rtl">ماذا تحمل معك اليوم؟</p>
-        <p>Wähl ein Gefühl. Das Wasser antwortet.</p>
+        <h2 id="question-title">What are you carrying today?</h2>
+        <p>Choose a feeling. The water will answer.</p>
       </div>
       <ul class="wahl" data-ruhig="0.4">
 <!-- inhalt:wahl -->
-<li><span class="wahl-tiefe">0 bis 200 m</span><ul><li><a href="#leichtigkeit" data-gefuehl="leichtigkeit"><span class="w-de">Leichtigkeit</span><span class="w-ar" lang="ar" dir="rtl">خفّة</span></a></li><li><a href="#neugier" data-gefuehl="neugier"><span class="w-de">Neugier</span><span class="w-ar" lang="ar" dir="rtl">فضول</span></a></li><li><a href="#freude" data-gefuehl="freude"><span class="w-de">Freude</span><span class="w-ar" lang="ar" dir="rtl">فرح</span></a></li><li><a href="#heiterkeit" data-gefuehl="heiterkeit"><span class="w-de">Heiterkeit</span><span class="w-ar" lang="ar" dir="rtl">بهجة</span></a></li><li><a href="#begeisterung" data-gefuehl="begeisterung"><span class="w-de">Begeisterung</span><span class="w-ar" lang="ar" dir="rtl">حماس</span></a></li></ul></li>
-<li><span class="wahl-tiefe">200 bis 1.000 m</span><ul><li><a href="#stille" data-gefuehl="stille"><span class="w-de">Stille</span><span class="w-ar" lang="ar" dir="rtl">صمت</span></a></li><li><a href="#scham" data-gefuehl="scham"><span class="w-de">Scham</span><span class="w-ar" lang="ar" dir="rtl">خجل</span></a></li><li><a href="#melancholie" data-gefuehl="melancholie"><span class="w-de">Melancholie</span><span class="w-ar" lang="ar" dir="rtl">حزن خفيف</span></a></li><li><a href="#sehnsucht" data-gefuehl="sehnsucht"><span class="w-de">Sehnsucht</span><span class="w-ar" lang="ar" dir="rtl">حنين</span></a></li><li><a href="#liebe" data-gefuehl="liebe"><span class="w-de">Liebe</span><span class="w-ar" lang="ar" dir="rtl">حب</span></a></li><li><a href="#mitgefuehl" data-gefuehl="mitgefuehl"><span class="w-de">Mitgefühl</span><span class="w-ar" lang="ar" dir="rtl">تعاطف</span></a></li><li><a href="#verbundenheit" data-gefuehl="verbundenheit"><span class="w-de">Verbundenheit</span><span class="w-ar" lang="ar" dir="rtl">ترابط</span></a></li></ul></li>
-<li><span class="wahl-tiefe">1.000 bis 4.000 m</span><ul><li><a href="#einsamkeit" data-gefuehl="einsamkeit"><span class="w-de">Einsamkeit</span><span class="w-ar" lang="ar" dir="rtl">وحدة</span></a></li><li><a href="#trauer" data-gefuehl="trauer"><span class="w-de">Trauer</span><span class="w-ar" lang="ar" dir="rtl">حزن</span></a></li><li><a href="#schmerz" data-gefuehl="schmerz"><span class="w-de">Schmerz</span><span class="w-ar" lang="ar" dir="rtl">ألم</span></a></li><li><a href="#schreck" data-gefuehl="schreck"><span class="w-de">Schreck</span><span class="w-ar" lang="ar" dir="rtl">ذعر</span></a></li><li><a href="#angst" data-gefuehl="angst"><span class="w-de">Angst</span><span class="w-ar" lang="ar" dir="rtl">خوف</span></a></li><li><a href="#wut" data-gefuehl="wut"><span class="w-de">Wut</span><span class="w-ar" lang="ar" dir="rtl">غضب</span></a></li></ul></li>
-<li><span class="wahl-tiefe">4.000 bis 6.000 m</span><ul><li><a href="#ehrfurcht" data-gefuehl="ehrfurcht"><span class="w-de">Ehrfurcht</span><span class="w-ar" lang="ar" dir="rtl">خشوع</span></a></li><li><a href="#staunen" data-gefuehl="staunen"><span class="w-de">Staunen</span><span class="w-ar" lang="ar" dir="rtl">دهشة</span></a></li><li><a href="#demut" data-gefuehl="demut"><span class="w-de">Demut</span><span class="w-ar" lang="ar" dir="rtl">تواضع</span></a></li><li><a href="#dankbarkeit" data-gefuehl="dankbarkeit"><span class="w-de">Dankbarkeit</span><span class="w-ar" lang="ar" dir="rtl">امتنان</span></a></li><li><a href="#vertrauen" data-gefuehl="vertrauen"><span class="w-de">Vertrauen</span><span class="w-ar" lang="ar" dir="rtl">ثقة</span></a></li></ul></li>
-<li><span class="wahl-tiefe">6.000 bis 10.935 m</span><ul><li><a href="#trost" data-gefuehl="trost"><span class="w-de">Trost</span><span class="w-ar" lang="ar" dir="rtl">عزاء</span></a></li></ul></li>
+<li><span class="wahl-tiefe">0 to 200 m</span><ul><li><a href="#lightness" data-gefuehl="lightness"><span class="w-name">Lightness</span></a></li><li><a href="#curiosity" data-gefuehl="curiosity"><span class="w-name">Curiosity</span></a></li><li><a href="#joy" data-gefuehl="joy"><span class="w-name">Joy</span></a></li><li><a href="#playfulness" data-gefuehl="playfulness"><span class="w-name">Playfulness</span></a></li><li><a href="#excitement" data-gefuehl="excitement"><span class="w-name">Excitement</span></a></li></ul></li>
+<li><span class="wahl-tiefe">200 to 1,000 m</span><ul><li><a href="#stillness" data-gefuehl="stillness"><span class="w-name">Stillness</span></a></li><li><a href="#shame" data-gefuehl="shame"><span class="w-name">Shame</span></a></li><li><a href="#melancholy" data-gefuehl="melancholy"><span class="w-name">Melancholy</span></a></li><li><a href="#longing" data-gefuehl="longing"><span class="w-name">Longing</span></a></li><li><a href="#love" data-gefuehl="love"><span class="w-name">Love</span></a></li><li><a href="#compassion" data-gefuehl="compassion"><span class="w-name">Compassion</span></a></li><li><a href="#belonging" data-gefuehl="belonging"><span class="w-name">Belonging</span></a></li></ul></li>
+<li><span class="wahl-tiefe">1,000 to 4,000 m</span><ul><li><a href="#loneliness" data-gefuehl="loneliness"><span class="w-name">Loneliness</span></a></li><li><a href="#grief" data-gefuehl="grief"><span class="w-name">Grief</span></a></li><li><a href="#pain" data-gefuehl="pain"><span class="w-name">Pain</span></a></li><li><a href="#shock" data-gefuehl="shock"><span class="w-name">Shock</span></a></li><li><a href="#anxiety" data-gefuehl="anxiety"><span class="w-name">Anxiety</span></a></li><li><a href="#anger" data-gefuehl="anger"><span class="w-name">Anger</span></a></li></ul></li>
+<li><span class="wahl-tiefe">4,000 to 6,000 m</span><ul><li><a href="#awe" data-gefuehl="awe"><span class="w-name">Awe</span></a></li><li><a href="#wonder" data-gefuehl="wonder"><span class="w-name">Wonder</span></a></li><li><a href="#humility" data-gefuehl="humility"><span class="w-name">Humility</span></a></li><li><a href="#gratitude" data-gefuehl="gratitude"><span class="w-name">Gratitude</span></a></li><li><a href="#trust" data-gefuehl="trust"><span class="w-name">Trust</span></a></li></ul></li>
+<li><span class="wahl-tiefe">6,000 to 10,935 m</span><ul><li><a href="#comfort" data-gefuehl="comfort"><span class="w-name">Comfort</span></a></li></ul></li>
 <!-- /inhalt:wahl -->
       </ul>
     </section>
 
-    <section id="begleitung" data-zone="meso" data-von="560" data-bis="1000" aria-hidden="true"></section>
+    <section id="passage" data-zone="meso" data-von="560" data-bis="1000" aria-hidden="true"></section>
 
-    <section id="mitternacht" data-zone="bathy" data-von="1000" data-bis="4000">
+    <section id="midnight" data-zone="bathy" data-von="1000" data-bis="4000">
       <div class="kapitel" data-ruhig>
-        <h2><span>Einsamkeit</span> <span class="ar" lang="ar" dir="rtl">وحدة</span></h2>
-        <p>Wer hier gesehen werden will, muss sein eigenes Licht machen.</p>
-        <p class="fakt">Rund 76 % der beobachteten Tiere der Wassersäule können leuchten. <span class="nur-wasser">Beweg die Hand.</span></p>
-        <button type="button" class="wie-link" popovertarget="ueber-bathy">Über die Mitternachtszone</button>
+        <h2>Loneliness</h2>
+        <p>To be seen down here, you have to make your own light.</p>
+        <p class="fakt">About 76% of the animals observed in the water column can make light. <span class="nur-wasser">Move your hand.</span></p>
+        <button type="button" class="wie-link" popovertarget="about-bathy">About the midnight zone</button>
       </div>
     </section>
 
-    <section id="abgrund" data-zone="abysso" data-von="4000" data-bis="6000">
+    <section id="abyss" data-zone="abysso" data-von="4000" data-bis="6000">
       <div class="kapitel" data-ruhig>
-        <h2><span>Ehrfurcht</span> <span class="ar" lang="ar" dir="rtl">خشوع</span></h2>
-        <p>Leben, das die Sonne nie gebraucht hat.</p>
-        <p class="fakt">Bei 5.000 m lasten rund 500 kg auf jedem Quadratzentimeter.</p>
-        <button type="button" class="wie-link" popovertarget="ueber-abysso">Über die Tiefsee-Ebene</button>
+        <h2>Awe</h2>
+        <p>Life that never needed the sun.</p>
+        <p class="fakt">At 5,000 m, about 500 kg press on every square centimetre.</p>
+        <button type="button" class="wie-link" popovertarget="about-abysso">About the abyssal plain</button>
       </div>
     </section>
 
-    <section id="graben" data-zone="roots" data-von="6000" data-bis="10935">
+    <section id="trench" data-zone="roots" data-von="6000" data-bis="10935">
       <div class="kapitel" data-ruhig>
-        <h2><span>Trost</span> <span class="ar" lang="ar" dir="rtl">عزاء</span></h2>
-        <p>Der Baum hat alles losgelassen. Was bleibt, sind seine Wurzeln.</p>
-        <button type="button" class="wie-link" popovertarget="ueber-roots">Über den Graben</button>
+        <h2>Comfort</h2>
+        <p>The tree has let everything go. The roots stay.</p>
+        <button type="button" class="wie-link" popovertarget="about-roots">About the trenches</button>
       </div>
     </section>
 
-    <section id="grund" data-zone="roots" data-von="10935" data-bis="10935">
+    <section id="floor" data-zone="roots" data-von="10935" data-bis="10935">
       <div class="schluss">
-        <h2 data-ruhig>Hier unten fällt nichts mehr. Was bleibt, hält.</h2>
-        <p class="ar gross" data-ruhig lang="ar" dir="rtl">هنا في الأعماق لا يسقط شيء. وما يبقى… يثبت.</p>
+        <h2 data-ruhig><span class="zeile">Down here, nothing falls any further.</span> <span class="zeile">What stays, holds.</span></h2>
       </div>
     </section>
 
-    <section id="aufstieg" data-zone="roots" data-von="10935" data-bis="60" aria-hidden="true"></section>
+    <section id="ascent" data-zone="roots" data-von="10935" data-bis="60" aria-hidden="true"></section>
 
-    <section id="koerper" data-zone="epi" data-von="60" data-bis="30" aria-labelledby="koerper-t">
+    <section id="body" data-zone="epi" data-von="60" data-bis="30" aria-labelledby="body-title">
       <div class="koerper-buehne">
         <div class="koerper-kopf" data-ruhig>
-          <h2 id="koerper-t">Dasselbe Wasser, in dir.</h2>
-          <p class="ar" lang="ar" dir="rtl">ما كان يسبح في البحر يعيش فيك أيضًا: في الوجه، في الصدر، في البطن.</p>
+          <h2 id="body-title">The same water, in you.</h2>
         </div>
         <ul class="regionen" data-ruhig="0.15">
 <!-- inhalt:koerper -->
-<li data-region="face_neck"><h3><button type="button" aria-pressed="false">Gesicht und Nacken<span lang="ar" dir="rtl">الوجه والرقبة</span></button></h3><p><a href="#neugier" data-gefuehl="neugier">Neugier</a>, <a href="#freude" data-gefuehl="freude">Freude</a>, <a href="#heiterkeit" data-gefuehl="heiterkeit">Heiterkeit</a>, <a href="#scham" data-gefuehl="scham">Scham</a>, <a href="#schreck" data-gefuehl="schreck">Schreck</a>, <a href="#staunen" data-gefuehl="staunen">Staunen</a></p></li>
-<li data-region="chest"><h3><button type="button" aria-pressed="false">Brust<span lang="ar" dir="rtl">الصدر</span></button></h3><p><a href="#leichtigkeit" data-gefuehl="leichtigkeit">Leichtigkeit</a>, <a href="#begeisterung" data-gefuehl="begeisterung">Begeisterung</a>, <a href="#stille" data-gefuehl="stille">Stille</a>, <a href="#melancholie" data-gefuehl="melancholie">Melancholie</a>, <a href="#sehnsucht" data-gefuehl="sehnsucht">Sehnsucht</a>, <a href="#liebe" data-gefuehl="liebe">Liebe</a>, <a href="#mitgefuehl" data-gefuehl="mitgefuehl">Mitgefühl</a>, <a href="#verbundenheit" data-gefuehl="verbundenheit">Verbundenheit</a>, <a href="#einsamkeit" data-gefuehl="einsamkeit">Einsamkeit</a>, <a href="#trauer" data-gefuehl="trauer">Trauer</a>, <a href="#schmerz" data-gefuehl="schmerz">Schmerz</a>, <a href="#dankbarkeit" data-gefuehl="dankbarkeit">Dankbarkeit</a>, <a href="#vertrauen" data-gefuehl="vertrauen">Vertrauen</a></p></li>
-<li data-region="abdomen"><h3><button type="button" aria-pressed="false">Bauch<span lang="ar" dir="rtl">البطن</span></button></h3><p><a href="#angst" data-gefuehl="angst">Angst</a>, <a href="#wut" data-gefuehl="wut">Wut</a>, <a href="#ehrfurcht" data-gefuehl="ehrfurcht">Ehrfurcht</a>, <a href="#demut" data-gefuehl="demut">Demut</a>, <a href="#trost" data-gefuehl="trost">Trost</a></p></li>
+<li data-region="face_neck"><h3><button type="button" aria-pressed="false">Face and neck</button></h3><p><a href="#curiosity" data-gefuehl="curiosity">Curiosity</a>, <a href="#joy" data-gefuehl="joy">Joy</a>, <a href="#playfulness" data-gefuehl="playfulness">Playfulness</a>, <a href="#shame" data-gefuehl="shame">Shame</a>, <a href="#shock" data-gefuehl="shock">Shock</a>, <a href="#wonder" data-gefuehl="wonder">Wonder</a></p></li>
+<li data-region="chest"><h3><button type="button" aria-pressed="false">Chest</button></h3><p><a href="#lightness" data-gefuehl="lightness">Lightness</a>, <a href="#excitement" data-gefuehl="excitement">Excitement</a>, <a href="#stillness" data-gefuehl="stillness">Stillness</a>, <a href="#melancholy" data-gefuehl="melancholy">Melancholy</a>, <a href="#longing" data-gefuehl="longing">Longing</a>, <a href="#love" data-gefuehl="love">Love</a>, <a href="#compassion" data-gefuehl="compassion">Compassion</a>, <a href="#belonging" data-gefuehl="belonging">Belonging</a>, <a href="#loneliness" data-gefuehl="loneliness">Loneliness</a>, <a href="#grief" data-gefuehl="grief">Grief</a>, <a href="#pain" data-gefuehl="pain">Pain</a>, <a href="#gratitude" data-gefuehl="gratitude">Gratitude</a>, <a href="#trust" data-gefuehl="trust">Trust</a></p></li>
+<li data-region="abdomen"><h3><button type="button" aria-pressed="false">Belly</button></h3><p><a href="#anxiety" data-gefuehl="anxiety">Anxiety</a>, <a href="#anger" data-gefuehl="anger">Anger</a>, <a href="#awe" data-gefuehl="awe">Awe</a>, <a href="#humility" data-gefuehl="humility">Humility</a>, <a href="#comfort" data-gefuehl="comfort">Comfort</a></p></li>
 <!-- /inhalt:koerper -->
         </ul>
-        <p class="anmerkung" data-ruhig>Eine poetische Zuordnung, keine medizinische.</p>
+        <p class="anmerkung" data-ruhig>A poetic map, not a medical one.</p>
       </div>
     </section>
 
-    <section id="ende" data-zone="epi" data-von="30" data-bis="1">
+    <section id="end" data-zone="epi" data-von="30" data-bis="1">
       <div class="abspann" data-ruhig>
-        <p>Inspiriert von „<span lang="ar" dir="rtl">شجرة المشاعر</span>“, dem Baum der Gefühle von Amin Sabry.</p>
-        <p><a href="#oberflaeche">Noch einmal hinab</a> <button type="button" class="wie-link" popovertarget="gefuehle">Alle 24 Gefühle als Text</button> <button type="button" class="wie-link" popovertarget="seite">Über diese Seite</button></p>
+        <p>Inspired by Amin Sabry’s Tree of Feelings, Shajarat al-Masha’ir.</p>
+        <p><a href="#surface">Dive again</a> <button type="button" class="wie-link" popovertarget="feelings">All 24 feelings as text</button> <button type="button" class="wie-link" popovertarget="about">About this page</button></p>
       </div>
     </section>
   </main>
 
-  <dialog id="antwort" aria-labelledby="antwort-de">
+  <dialog id="answer" aria-labelledby="answer-name">
     <div class="antwort-namen">
-      <h2 id="antwort-de" data-ruhig tabindex="-1"></h2>
-      <p class="ar" id="antwort-ar" data-ruhig lang="ar" dir="rtl"></p>
+      <h2 id="answer-name" data-ruhig tabindex="-1"></h2>
     </div>
     <div class="antwort-text" aria-live="polite">
-      <p id="antwort-text" data-ruhig="0.12"></p>
-      <p class="klein" id="antwort-ort" data-ruhig="0.12"></p>
-      <p class="klein" id="antwort-fakt" data-ruhig="0.12"></p>
-      <p class="antwort-wege"><button type="button" id="antwort-zu">Zurück</button> <button type="button" id="antwort-weiter"></button></p>
+      <p id="answer-text" data-ruhig="0.12"></p>
+      <p class="klein" id="answer-place" data-ruhig="0.12"></p>
+      <p class="klein" id="answer-fact" data-ruhig="0.12"></p>
+      <p class="antwort-wege"><button type="button" id="answer-back">Back</button> <button type="button" id="answer-next"></button></p>
     </div>
   </dialog>
 
 <!-- inhalt:zonen -->
-<section popover id="ueber-epi" class="blatt" aria-labelledby="ueber-epi-t">
-<button type="button" class="blatt-zu" popovertarget="ueber-epi" popovertargetaction="hide">Schließen</button>
-<h2 id="ueber-epi-t">Epipelagial – die Sonnenzone</h2><p class="blatt-ar" lang="ar" dir="rtl">منطقة ضوء الشمس</p><p>Die oberste Schicht des Ozeans erhält genug Licht für Photosynthese. Phytoplankton produziert hier etwa die Hälfte des Sauerstoffs der Erde. Obwohl sie nur einen winzigen Teil des Ozeanvolumens ausmacht, lebt hier ein Großteil der bekannten Meerestiere.</p><dl><div><dt>Licht</dt><dd>100 % → ~1 %</dd></div><div><dt>Temperatur</dt><dd>bis ~30 °C, je nach Breite</dd></div><div><dt>Druck</dt><dd>1 – 21 bar</dd></div></dl>
-<article><h3>Sardinenschwarm<span lang="ar" dir="rtl">سرب السردين</span></h3><p>Schwärme verwirren Räuber: Tausende identische Körper machen es schwer, ein einzelnes Ziel zu fixieren. Jeder Fisch orientiert sich an seinen nächsten Nachbarn über Augen und Seitenlinienorgan – ohne Anführer.</p><dl><div><dt>Tiefe</dt><dd>0 – ~100 m</dd></div><div><dt>Strategie</dt><dd>Sicherheit in der Masse</dd></div></dl></article>
-<article><h3>Grüne Meeresschildkröte<span lang="ar" dir="rtl">السلحفاة الخضراء</span></h3><p>Chelonia mydas wandert tausende Kilometer zwischen Weidegründen und Nistplätzen – und kehrt zum Eiablegen oft an den Strand zurück, an dem sie selbst geschlüpft ist. Ausgewachsen ernährt sie sich vor allem von Seegras und Algen.</p><dl><div><dt>Tiefe</dt><dd>meist &lt; 50 m</dd></div><div><dt>Alter</dt><dd>kann über 70 Jahre werden</dd></div></dl></article>
-<article><h3>Korallenriff<span lang="ar" dir="rtl">الشعاب المرجانية</span></h3><p>Riffbildende Korallen leben in Symbiose mit Algen (Zooxanthellen), die ihnen per Photosynthese Energie liefern – deshalb brauchen sie Licht. Riffe bedecken weniger als 1 % des Meeresbodens, beherbergen aber etwa ein Viertel aller Meeresarten.</p><dl><div><dt>Tiefe</dt><dd>meist &lt; 50 m</dd></div><div><dt>Bedrohung</dt><dd>Korallenbleiche durch Erwärmung</dd></div></dl></article>
+<section popover id="about-epi" class="blatt" aria-labelledby="about-epi-title">
+<button type="button" class="blatt-zu" popovertarget="about-epi" popovertargetaction="hide">Close</button>
+<h2 id="about-epi-title">Epipelagic, the sunlight zone</h2><p>The top layer of the ocean gets enough light for photosynthesis. Phytoplankton here makes about half of the oxygen on Earth. The layer holds only a tiny share of the ocean’s volume, yet most of the marine animals we know live in it.</p><dl><div><dt>Light</dt><dd>100% to ~1%</dd></div><div><dt>Temperature</dt><dd>up to ~30 °C, depending on latitude</dd></div><div><dt>Pressure</dt><dd>1 to 21 bar</dd></div></dl>
+<article><h3>Sardine school</h3><p>Schools confuse predators: with thousands of identical bodies, it is hard to fix on a single one. Each fish follows its nearest neighbours by eye and lateral line. There is no leader.</p><dl><div><dt>Depth</dt><dd>0 to ~100 m</dd></div><div><dt>Strategy</dt><dd>safety in numbers</dd></div></dl></article>
+<article><h3>Green sea turtle</h3><p>Chelonia mydas travels thousands of kilometres between feeding and nesting grounds, and often returns to lay its eggs on the beach where it hatched. Adults live mainly on seagrass and algae.</p><dl><div><dt>Depth</dt><dd>mostly above 50 m</dd></div><div><dt>Age</dt><dd>can live more than 70 years</dd></div></dl></article>
+<article><h3>Coral reef</h3><p>Reef-building corals live in symbiosis with algae, the zooxanthellae, which feed them through photosynthesis. That is why they need light. Reefs cover less than 1% of the sea floor but are home to about a quarter of all marine species.</p><dl><div><dt>Depth</dt><dd>mostly above 50 m</dd></div><div><dt>Threat</dt><dd>bleaching as the water warms</dd></div></dl></article>
 </section>
-<section popover id="ueber-meso" class="blatt" aria-labelledby="ueber-meso-t">
-<button type="button" class="blatt-zu" popovertarget="ueber-meso" popovertargetaction="hide">Schließen</button>
-<h2 id="ueber-meso-t">Mesopelagial – die Dämmerzone</h2><p class="blatt-ar" lang="ar" dir="rtl">منطقة الشفق</p><p>Zu wenig Licht für Photosynthese, aber genug zum Sehen. Hier findet die tägliche Vertikalwanderung statt: Milliarden Tiere steigen nachts zum Fressen auf und sinken morgens zurück. Viele Bewohner nutzen Gegenbeleuchtung – sie leuchten am Bauch, um ihre Silhouette zu verbergen.</p><dl><div><dt>Licht</dt><dd>~1 % → 0</dd></div><div><dt>Temperatur</dt><dd>~4 – 15 °C</dd></div><div><dt>Druck</dt><dd>21 – 101 bar</dd></div></dl>
-<article><h3>Pottwal<span lang="ar" dir="rtl">حوت العنبر</span></h3><p>Der größte Zahnwal taucht regelmäßig über 1.000 m tief, um Tintenfische zu jagen – Tauchgänge können über eine Stunde dauern. Er orientiert sich per Echoortung; seine Klicks gehören zu den lautesten Geräuschen im Tierreich.</p><dl><div><dt>Tauchtiefe</dt><dd>oft 400 – 1.200 m, mehr möglich</dd></div><div><dt>Länge</dt><dd>bis ~16 m (Männchen)</dd></div></dl></article>
-<article><h3>Staatsqualle (Siphonophore)<span lang="ar" dir="rtl">قنديل المستعمرة</span></h3><p>Kein einzelnes Tier, sondern eine Kolonie spezialisierter Einzeltiere (Zooide) – manche schwimmen, manche fressen, manche pflanzen sich fort. Einige Arten werden über 40 m lang und gehören damit zu den längsten Lebewesen der Erde.</p><dl><div><dt>Tiefe</dt><dd>Oberfläche bis Tiefsee</dd></div><div><dt>Besonderheit</dt><dd>ein „Wir“ statt ein „Ich“</dd></div></dl></article>
-<article><h3>Laternenfische<span lang="ar" dir="rtl">أسماك الفانوس</span></h3><p>Myctophiden gehören zu den häufigsten Wirbeltieren der Erde. Ihre Leuchtorgane (Photophoren) bilden artspezifische Muster. Nachts steigen sie zum Fressen nahe an die Oberfläche – und transportieren so Kohlenstoff in die Tiefe.</p><dl><div><dt>Tiefe</dt><dd>tagsüber ~300 – 1.500 m</dd></div><div><dt>Größe</dt><dd>meist 2 – 15 cm</dd></div></dl></article>
+<section popover id="about-meso" class="blatt" aria-labelledby="about-meso-title">
+<button type="button" class="blatt-zu" popovertarget="about-meso" popovertargetaction="hide">Close</button>
+<h2 id="about-meso-title">Mesopelagic, the twilight zone</h2><p>Too little light for photosynthesis, but enough to see by. The daily vertical migration happens here: billions of animals rise at night to feed and sink back in the morning. Many of them use counterillumination, lighting up their bellies to hide their own silhouette.</p><dl><div><dt>Light</dt><dd>~1% to 0</dd></div><div><dt>Temperature</dt><dd>~4 to 15 °C</dd></div><div><dt>Pressure</dt><dd>21 to 101 bar</dd></div></dl>
+<article><h3>Sperm whale</h3><p>The largest toothed whale regularly dives below 1,000 m to hunt squid, and a dive can last more than an hour. It finds its way by echolocation; its clicks are among the loudest sounds any animal makes.</p><dl><div><dt>Dive depth</dt><dd>often 400 to 1,200 m, sometimes deeper</dd></div><div><dt>Length</dt><dd>up to ~16 m (males)</dd></div></dl></article>
+<article><h3>Siphonophore</h3><p>Not one animal but a colony of specialised individuals called zooids. Some swim, some feed, some reproduce. A few species grow longer than 40 m, which puts them among the longest living things on Earth.</p><dl><div><dt>Depth</dt><dd>surface to deep sea</dd></div><div><dt>Peculiarity</dt><dd>a “we” instead of an “I”</dd></div></dl></article>
+<article><h3>Lanternfish</h3><p>Myctophids are among the most abundant vertebrates on Earth. Their light organs, the photophores, form patterns unique to each species. At night they rise close to the surface to feed, and so carry carbon down into the deep.</p><dl><div><dt>Depth</dt><dd>~300 to 1,500 m by day</dd></div><div><dt>Size</dt><dd>mostly 2 to 15 cm</dd></div></dl></article>
 </section>
-<section popover id="ueber-bathy" class="blatt" aria-labelledby="ueber-bathy-t">
-<button type="button" class="blatt-zu" popovertarget="ueber-bathy" popovertargetaction="hide">Schließen</button>
-<h2 id="ueber-bathy-t">Bathypelagial – die Mitternachtszone</h2><p class="blatt-ar" lang="ar" dir="rtl">منطقة منتصف الليل</p><p>Kein Sonnenlicht mehr. Das einzige Licht ist Biolumineszenz – erzeugt durch die Reaktion von Luciferin und Luciferase. Eine Studie vor Kalifornien fand, dass rund 76 % der beobachteten Tiere der Wassersäule leuchten können. Nahrung ist knapp: Viele Tiere haben riesige Mäuler und dehnbare Mägen.</p><dl><div><dt>Licht</dt><dd>nur Biolumineszenz</dd></div><div><dt>Temperatur</dt><dd>~4 °C</dd></div><div><dt>Druck</dt><dd>101 – 401 bar</dd></div></dl>
-<article><h3>Tiefsee-Anglerfisch<span lang="ar" dir="rtl">سمكة أبو الشص</span></h3><p>Das Weibchen trägt eine leuchtende „Angel“ (Esca), in der symbiotische Bakterien Licht erzeugen. Bei manchen Arten beißen sich die winzigen Männchen am Weibchen fest und verschmelzen dauerhaft mit ihm – Sexualparasitismus.</p><dl><div><dt>Tiefe</dt><dd>meist 1.000 – 4.000 m</dd></div><div><dt>Licht</dt><dd>von Bakterien geliehen</dd></div></dl></article>
-<article><h3>Atolla-Qualle<span lang="ar" dir="rtl">قنديل أتولا</span></h3><p>Wird sie angegriffen, lässt sie blaue Lichtwellen um ihren Schirm kreisen – den sogenannten „Einbrecher-Alarm“. Die Hypothese: Das Licht lockt einen noch größeren Räuber an, der ihren Angreifer frisst.</p><dl><div><dt>Tiefe</dt><dd>~1.000 – 4.000 m</dd></div><div><dt>Signal</dt><dd>kreisende blaue Lichtwellen</dd></div></dl></article>
-<article><h3>Vampirtintenfisch<span lang="ar" dir="rtl">الحبار مصاص الدماء</span></h3><p>Vampyroteuthis infernalis ist weder Vampir noch echter Tintenfisch, sondern ein eigener, uralter Zweig. Statt Tinte stößt er bei Gefahr eine Wolke leuchtenden Schleims aus. Er lebt in sauerstoffarmen Zonen und ernährt sich friedlich von Meeresschnee.</p><dl><div><dt>Tiefe</dt><dd>~600 – 1.200 m</dd></div><div><dt>Nahrung</dt><dd>Meeresschnee</dd></div></dl></article>
-<article><h3>Kammqualle (Rippenqualle)<span lang="ar" dir="rtl">قنديل الأمشاط</span></h3><p>Ctenophoren sind keine echten Quallen – sie gehören zu einem der ältesten Tierstämme der Erde. Ihre Ruderplättchen brechen Licht in schimmernde Regenbogenfarben. Bei Gefahr senden viele Arten pulsierende blaue Lichtblitze aus. Kein Gehirn – aber ein komplexes diffuses Nervensystem.</p><dl><div><dt>Tiefe</dt><dd>0 – ~3.000 m</dd></div><div><dt>Besonderheit</dt><dd>einer der ältesten biolumineszenten Tierstämme</dd></div></dl></article>
+<section popover id="about-bathy" class="blatt" aria-labelledby="about-bathy-title">
+<button type="button" class="blatt-zu" popovertarget="about-bathy" popovertargetaction="hide">Close</button>
+<h2 id="about-bathy-title">Bathypelagic, the midnight zone</h2><p>No sunlight any more. The only light is bioluminescence, made when luciferin reacts with luciferase. A study off California found that about 76% of the animals observed in the water column can produce light. Food is scarce, so many animals have enormous mouths and stomachs that stretch.</p><dl><div><dt>Light</dt><dd>bioluminescence only</dd></div><div><dt>Temperature</dt><dd>~4 °C</dd></div><div><dt>Pressure</dt><dd>101 to 401 bar</dd></div></dl>
+<article><h3>Deep-sea anglerfish</h3><p>The female carries a glowing lure, the esca, in which symbiotic bacteria make light. In some species the tiny males bite into the female and fuse with her for good. Biologists call it sexual parasitism.</p><dl><div><dt>Depth</dt><dd>mostly 1,000 to 4,000 m</dd></div><div><dt>Light</dt><dd>borrowed from bacteria</dd></div></dl></article>
+<article><h3>Atolla jellyfish</h3><p>Under attack it sends waves of blue light circling around its bell, the so-called burglar alarm. The idea is that the light draws an even larger predator, which then eats the attacker.</p><dl><div><dt>Depth</dt><dd>~1,000 to 4,000 m</dd></div><div><dt>Signal</dt><dd>circling waves of blue light</dd></div></dl></article>
+<article><h3>Vampire squid</h3><p>Vampyroteuthis infernalis is neither a vampire nor a true squid but an ancient branch of its own. Instead of ink it releases a cloud of glowing mucus when threatened. It lives where oxygen is low and feeds peacefully on marine snow.</p><dl><div><dt>Depth</dt><dd>~600 to 1,200 m</dd></div><div><dt>Food</dt><dd>marine snow</dd></div></dl></article>
+<article><h3>Comb jelly</h3><p>Ctenophores are not true jellyfish; they belong to one of the oldest animal lineages on Earth. The plates they row with split light into shimmering rainbows. When threatened, many species send out pulsing flashes of blue. They have no brain, but a complex, diffuse nervous system.</p><dl><div><dt>Depth</dt><dd>0 to ~3,000 m</dd></div><div><dt>Peculiarity</dt><dd>one of the oldest bioluminescent lineages</dd></div></dl></article>
 </section>
-<section popover id="ueber-abysso" class="blatt" aria-labelledby="ueber-abysso-t">
-<button type="button" class="blatt-zu" popovertarget="ueber-abysso" popovertargetaction="hide">Schließen</button>
-<h2 id="ueber-abysso-t">Abyssopelagial – die Tiefsee-Ebene</h2><p class="blatt-ar" lang="ar" dir="rtl">السهل السحيق</p><p>Die weiten Tiefsee-Ebenen bedecken einen großen Teil des Planeten. Das Wasser ist nahe dem Gefrierpunkt, Nahrung kommt fast nur als Meeresschnee von oben. An Hydrothermalquellen (meist an mittelozeanischen Rücken) entstehen dagegen Oasen, die auf Chemosynthese statt Sonnenlicht beruhen.</p><dl><div><dt>Licht</dt><dd>keins</dd></div><div><dt>Temperatur</dt><dd>~2 – 3 °C</dd></div><div><dt>Druck</dt><dd>401 – 601 bar</dd></div></dl>
-<article><h3>Dumbo-Oktopus<span lang="ar" dir="rtl">أخطبوط دامبو</span></h3><p>Die Gattung Grimpoteuthis verdankt ihren Namen den ohrenartigen Flossen, mit denen sie durchs Wasser „fliegt“. Dumbo-Oktopusse gehören zu den am tiefsten lebenden Kraken – sie wurden noch in rund 7.000 m Tiefe beobachtet.</p><dl><div><dt>Tiefe</dt><dd>~1.000 – 7.000 m</dd></div><div><dt>Größe</dt><dd>meist 20 – 30 cm</dd></div></dl></article>
-<article><h3>Schwarzer Raucher<span lang="ar" dir="rtl">المدخنة السوداء</span></h3><p>Meerwasser sickert in den Meeresboden, wird von Magma erhitzt und schießt mineralreich wieder heraus – bis etwa 400 °C heiß, durch den enormen Druck dennoch flüssig. Die gelösten Metallsulfide fallen aus und färben das Wasser schwarz.</p><dl><div><dt>Wassertemperatur</dt><dd>bis ~400 °C</dd></div><div><dt>Entdeckt</dt><dd>1977 (Galápagos-Riftzone, Tauchboot Alvin)</dd></div></dl></article>
-<article><h3>Riesenröhrenwurm<span lang="ar" dir="rtl">الدودة الأنبوبية العملاقة</span></h3><p>Riftia pachyptila wird über 2 m lang und hat weder Mund noch Darm. Bakterien in seinem Körper wandeln Schwefelwasserstoff aus den Quellen in Nahrung um. Die rote Farbe der Federn stammt von Hämoglobin.</p><dl><div><dt>Länge</dt><dd>bis über 2 m</dd></div><div><dt>Energie</dt><dd>Chemosynthese</dd></div></dl></article>
-<article><h3>Tiefsee-Seegurke<span lang="ar" dir="rtl">خيار البحر</span></h3><p>Holothurien dominieren den Tiefsee-Boden – in manchen Abyssalzonen stellen sie bis zu 90 % der Bodenfauna. Einige Arten können schwimmen. Manche stoßen bei Bedrohung ihre Eingeweide aus und regenerieren sie danach vollständig. Ihre Ausscheidungen sind ein wesentlicher Bestandteil des Tiefsee-Nährstoffkreislaufs.</p><dl><div><dt>Tiefe</dt><dd>4.000 – 9.000 m</dd></div><div><dt>Anteil Bodenfauna</dt><dd>bis 90 % in manchen Zonen</dd></div></dl></article>
+<section popover id="about-abysso" class="blatt" aria-labelledby="about-abysso-title">
+<button type="button" class="blatt-zu" popovertarget="about-abysso" popovertargetaction="hide">Close</button>
+<h2 id="about-abysso-title">Abyssopelagic, the abyssal plain</h2><p>The wide plains of the deep sea cover a large part of the planet. The water is close to freezing, and almost all food arrives as marine snow from above. Hydrothermal vents, mostly along mid-ocean ridges, are the exception: oases that run on chemosynthesis instead of sunlight.</p><dl><div><dt>Light</dt><dd>none</dd></div><div><dt>Temperature</dt><dd>~2 to 3 °C</dd></div><div><dt>Pressure</dt><dd>401 to 601 bar</dd></div></dl>
+<article><h3>Dumbo octopus</h3><p>The genus Grimpoteuthis owes its nickname to the ear-like fins it uses to fly through the water. Dumbo octopuses are among the deepest-living octopuses and have been seen at about 7,000 m.</p><dl><div><dt>Depth</dt><dd>~1,000 to 7,000 m</dd></div><div><dt>Size</dt><dd>mostly 20 to 30 cm</dd></div></dl></article>
+<article><h3>Black smoker</h3><p>Seawater seeps into the sea floor, is heated by magma and shoots back out rich in minerals. It is up to about 400 °C hot, yet the immense pressure keeps it liquid. The dissolved metal sulphides fall out and turn the water black.</p><dl><div><dt>Water temperature</dt><dd>up to ~400 °C</dd></div><div><dt>Discovered</dt><dd>1977 (Galápagos Rift, submersible Alvin)</dd></div></dl></article>
+<article><h3>Giant tube worm</h3><p>Riftia pachyptila grows more than 2 m long and has neither mouth nor gut. Bacteria inside its body turn hydrogen sulphide from the vents into food. The red of its plume comes from haemoglobin.</p><dl><div><dt>Length</dt><dd>more than 2 m</dd></div><div><dt>Energy</dt><dd>chemosynthesis</dd></div></dl></article>
+<article><h3>Deep-sea cucumber</h3><p>Holothurians dominate the deep-sea floor; in some abyssal regions they make up as much as 90% of the animals living there. Some species can swim. Some expel their guts when threatened and grow them back completely. Their droppings are an essential part of the nutrient cycle of the deep.</p><dl><div><dt>Depth</dt><dd>4,000 to 9,000 m</dd></div><div><dt>Share of bottom fauna</dt><dd>up to 90% in some regions</dd></div></dl></article>
 </section>
-<section popover id="ueber-roots" class="blatt" aria-labelledby="ueber-roots-t">
-<button type="button" class="blatt-zu" popovertarget="ueber-roots" popovertargetaction="hide">Schließen</button>
-<h2 id="ueber-roots-t">Hadal – die Tiefseegräben</h2><p class="blatt-ar" lang="ar" dir="rtl">منطقة الخنادق</p><p>Benannt nach Hades. Die Gräben entstehen dort, wo eine tektonische Platte unter eine andere taucht. Der tiefste bekannte Punkt ist das Challenger-Tief im Marianengraben, rund 10.935 m. 1960 erreichten Jacques Piccard und Don Walsh es erstmals mit der Trieste.</p><dl><div><dt>Licht</dt><dd>keins</dd></div><div><dt>Temperatur</dt><dd>~1 – 4 °C</dd></div><div><dt>Druck</dt><dd>bis ~1.100 bar</dd></div></dl>
-<article><h3>Mariana-Scheibenbauch<span lang="ar" dir="rtl">سمكة الحلزون</span></h3><p>Pseudoliparis swirei lebt in rund 7.000 – 8.000 m Tiefe im Marianengraben. Sein Körper ist gallertartig, sein Skelett teils unverknöchert. Unterhalb von etwa 8.200 – 8.400 m scheint für Fische eine physiologische Grenze zu liegen.</p><dl><div><dt>Tiefe</dt><dd>~6.900 – 8.000 m</dd></div><div><dt>Rekord</dt><dd>tiefster gefilmter Fisch ~8.336 m (2022, Scheibenbauch)</dd></div></dl></article>
-<article><h3>Tiefsee-Flohkrebs<span lang="ar" dir="rtl">مزدوجات الأرجل</span></h3><p>Hirondellea gigas lebt bis zum Grund des Challenger-Tiefs. Er kann mit einem besonderen Enzym Holz – herabgesunkene Pflanzenreste – verdauen und schützt seinen Panzer mit Aluminium gegen das korrosive Tiefenwasser.</p><dl><div><dt>Tiefe</dt><dd>bis ~10.900 m</dd></div><div><dt>Größe</dt><dd>wenige Zentimeter</dd></div></dl></article>
+<section popover id="about-roots" class="blatt" aria-labelledby="about-roots-title">
+<button type="button" class="blatt-zu" popovertarget="about-roots" popovertargetaction="hide">Close</button>
+<h2 id="about-roots-title">Hadal zone, the deep-sea trenches</h2><p>Named after Hades. Trenches form where one tectonic plate slides beneath another. The deepest known point is the Challenger Deep in the Mariana Trench, at about 10,935 m. Jacques Piccard and Don Walsh were the first to reach it, in 1960, aboard the Trieste.</p><dl><div><dt>Light</dt><dd>none</dd></div><div><dt>Temperature</dt><dd>~1 to 4 °C</dd></div><div><dt>Pressure</dt><dd>up to ~1,100 bar</dd></div></dl>
+<article><h3>Mariana snailfish</h3><p>Pseudoliparis swirei lives at about 7,000 to 8,000 m in the Mariana Trench. Its body is gelatinous and its skeleton is only partly bone. Below about 8,200 to 8,400 m there seems to be a physiological limit for fish.</p><dl><div><dt>Depth</dt><dd>~6,900 to 8,000 m</dd></div><div><dt>Record</dt><dd>deepest fish ever filmed, ~8,336 m (2022, a snailfish)</dd></div></dl></article>
+<article><h3>Deep-sea amphipod</h3><p>Hirondellea gigas lives all the way down to the floor of the Challenger Deep. A special enzyme lets it digest wood, the remains of plants that have sunk from above, and it protects its shell with aluminium against the corrosive water of the deep.</p><dl><div><dt>Depth</dt><dd>down to ~10,900 m</dd></div><div><dt>Size</dt><dd>a few centimetres</dd></div></dl></article>
 </section>
 <!-- /inhalt:zonen -->
 
-  <section popover id="seite" class="blatt" aria-labelledby="seite-t">
-    <button type="button" class="blatt-zu" popovertarget="seite" popovertargetaction="hide">Schließen</button>
-    <h2 id="seite-t">Über diese Seite</h2>
-    <p>Baum, Tiere und Wasser sind gerechnet, aus einem einzigen Schwarm von Tropfen. Es gibt keine Fotos und keine fremden Modelle.</p>
-    <p>Die Tiefen sind gerundet. Licht, Druck und Temperatur sind reale Näherungswerte für klares Meerwasser. Die Zuordnung der Gefühle zu Tiefe, Bewegung und Körper ist poetisch, nicht medizinisch.</p>
-    <p>Die Idee, Gefühle als Baum zu erzählen, stammt von „<span lang="ar" dir="rtl">شجرة المشاعر</span>“ von Amin Sabry.</p>
-    <p>Schriften: Rosarivo von Pablo Ugerman und Amiri vom Amiri-Projekt, beide unter der SIL Open Font License.</p>
+  <section popover id="about" class="blatt" aria-labelledby="about-title">
+    <button type="button" class="blatt-zu" popovertarget="about" popovertargetaction="hide">Close</button>
+    <h2 id="about-title">About this page</h2>
+    <p>The tree, the animals and the water are worked out in your browser, from a single swarm of drops. There are no photographs and no borrowed models.</p>
+    <p>Depths are rounded. Light, pressure and temperature are realistic approximations for clear seawater. How deep a feeling lies, how it moves and where it lives in the body is poetry, not medicine.</p>
+    <p>The idea of telling feelings as a tree comes from Amin Sabry’s Shajarat al-Masha’ir, the Tree of Feelings.</p>
+    <p>This page sets no cookies, uses no analytics and loads nothing from other servers.</p>
+    <p>Typeface: Rosarivo by Pablo Ugerman, <a href="schrift/OFL-Rosarivo.txt">SIL Open Font License</a>.</p>
+    <p>Made by <a href="https://profile.zoubicloud.com/en">Ahmad Al Zoubi</a>.</p>
   </section>
 
-  <section popover id="gefuehle" class="blatt" aria-labelledby="gefuehle-t">
-    <button type="button" class="blatt-zu" popovertarget="gefuehle" popovertargetaction="hide">Schließen</button>
-    <h2 id="gefuehle-t">Alle 24 Gefühle</h2>
+  <section popover id="feelings" class="blatt" aria-labelledby="feelings-title">
+    <button type="button" class="blatt-zu" popovertarget="feelings" popovertargetaction="hide">Close</button>
+    <h2 id="feelings-title">All 24 feelings</h2>
 <!-- inhalt:liste -->
-<article id="leichtigkeit" data-zone="epi"><h3><span class="g-de">Leichtigkeit</span><span class="g-ar" lang="ar" dir="rtl">خفّة</span></h3><p class="g-text">Was trägt, ohne zu greifen.</p><p class="g-ort">Sonnenzone, 0 bis 200 m. So bewegt sich das Wasser: weiches Gleiten.</p><p class="g-fakt">Phytoplankton erzeugt rund die Hälfte des Sauerstoffs der Erde.</p></article>
-<article id="neugier" data-zone="epi"><h3><span class="g-de">Neugier</span><span class="g-ar" lang="ar" dir="rtl">فضول</span></h3><p class="g-text">Der erste Blick, bevor das Urteil kommt.</p><p class="g-ort">Sonnenzone, 0 bis 200 m. So bewegt sich das Wasser: kurze Annäherung.</p></article>
-<article id="freude" data-zone="epi"><h3><span class="g-de">Freude</span><span class="g-ar" lang="ar" dir="rtl">فرح</span></h3><p class="g-text">Licht, das sich selbst genügt.</p><p class="g-ort">Sonnenzone, 0 bis 200 m. So bewegt sich das Wasser: pulsierende Offenheit.</p></article>
-<article id="heiterkeit" data-zone="epi"><h3><span class="g-de">Heiterkeit</span><span class="g-ar" lang="ar" dir="rtl">بهجة</span></h3><p class="g-text">Wenn das Schwimmen selbst zum Ziel wird.</p><p class="g-ort">Sonnenzone, 0 bis 200 m. So bewegt sich das Wasser: ruhige Kreisbewegung.</p></article>
-<article id="begeisterung" data-zone="epi"><h3><span class="g-de">Begeisterung</span><span class="g-ar" lang="ar" dir="rtl">حماس</span></h3><p class="g-text">Die Energie, die aufwärts zieht.</p><p class="g-ort">Sonnenzone, 0 bis 200 m. So bewegt sich das Wasser: ausbreitendes Ausströmen.</p><p class="g-fakt">Schwärme können Millionen Individuen umfassen – und bewegen sich wie ein Körper.</p></article>
-<article id="stille" data-zone="meso"><h3><span class="g-de">Stille</span><span class="g-ar" lang="ar" dir="rtl">صمت</span></h3><p class="g-text">Nicht leer – leise.</p><p class="g-ort">Dämmerzone, 200 bis 1.000 m. So bewegt sich das Wasser: langsame Atmung.</p></article>
-<article id="scham" data-zone="meso"><h3><span class="g-de">Scham</span><span class="g-ar" lang="ar" dir="rtl">خجل</span></h3><p class="g-text">Das Gesicht, das sich verbergen will.</p><p class="g-ort">Dämmerzone, 200 bis 1.000 m. So bewegt sich das Wasser: Wegdrehen.</p></article>
-<article id="melancholie" data-zone="meso"><h3><span class="g-de">Melancholie</span><span class="g-ar" lang="ar" dir="rtl">حزن خفيف</span></h3><p class="g-text">Der leise Nachklang von etwas Vergangenem.</p><p class="g-ort">Dämmerzone, 200 bis 1.000 m. So bewegt sich das Wasser: gleichmäßiges Sinken.</p><p class="g-fakt">Laternenfische sinken morgens ab – als würde die Tiefe das Licht zurückfordern.</p></article>
-<article id="sehnsucht" data-zone="meso"><h3><span class="g-de">Sehnsucht</span><span class="g-ar" lang="ar" dir="rtl">حنين</span></h3><p class="g-text">Eine Linie zum Ort, der nicht mehr da ist.</p><p class="g-ort">Dämmerzone, 200 bis 1.000 m. So bewegt sich das Wasser: langes Ziehen.</p></article>
-<article id="liebe" data-zone="meso"><h3><span class="g-de">Liebe</span><span class="g-ar" lang="ar" dir="rtl">حب</span></h3><p class="g-text">Zwei Strömungen, die dieselbe Richtung finden.</p><p class="g-ort">Dämmerzone, 200 bis 1.000 m. So bewegt sich das Wasser: gemeinsame Kreisbahn.</p></article>
-<article id="mitgefuehl" data-zone="meso"><h3><span class="g-de">Mitgefühl</span><span class="g-ar" lang="ar" dir="rtl">تعاطف</span></h3><p class="g-text">Neben jemandem sein, ohne etwas zu lösen.</p><p class="g-ort">Dämmerzone, 200 bis 1.000 m. So bewegt sich das Wasser: ruhige Begleitung.</p></article>
-<article id="verbundenheit" data-zone="meso"><h3><span class="g-de">Verbundenheit</span><span class="g-ar" lang="ar" dir="rtl">ترابط</span></h3><p class="g-text">Wenn mehrere Körper dasselbe spüren.</p><p class="g-ort">Dämmerzone, 200 bis 1.000 m. So bewegt sich das Wasser: synchrones Gleiten.</p></article>
-<article id="einsamkeit" data-zone="bathy"><h3><span class="g-de">Einsamkeit</span><span class="g-ar" lang="ar" dir="rtl">وحدة</span></h3><p class="g-text">Wer hier gesehen werden will, muss sein eigenes Licht machen.</p><p class="g-ort">Mitternachtszone, 1.000 bis 4.000 m. So bewegt sich das Wasser: langsame Entfernung.</p></article>
-<article id="trauer" data-zone="bathy"><h3><span class="g-de">Trauer</span><span class="g-ar" lang="ar" dir="rtl">حزن</span></h3><p class="g-text">Das Loslassen, das Zeit braucht.</p><p class="g-ort">Mitternachtszone, 1.000 bis 4.000 m. So bewegt sich das Wasser: sinkendes Gewicht.</p></article>
-<article id="schmerz" data-zone="bathy"><h3><span class="g-de">Schmerz</span><span class="g-ar" lang="ar" dir="rtl">ألم</span></h3><p class="g-text">Der Körper, der etwas nicht vergessen kann.</p><p class="g-ort">Mitternachtszone, 1.000 bis 4.000 m. So bewegt sich das Wasser: Kontraktion.</p></article>
-<article id="schreck" data-zone="bathy"><h3><span class="g-de">Schreck</span><span class="g-ar" lang="ar" dir="rtl">ذعر</span></h3><p class="g-text">Eine Sekunde, die den Körper zuerst erreicht.</p><p class="g-ort">Mitternachtszone, 1.000 bis 4.000 m. So bewegt sich das Wasser: plötzliche Explosion.</p></article>
-<article id="angst" data-zone="bathy"><h3><span class="g-de">Angst</span><span class="g-ar" lang="ar" dir="rtl">خوف</span></h3><p class="g-text">Bereit zur Flucht, auch wenn nichts verfolgt.</p><p class="g-ort">Mitternachtszone, 1.000 bis 4.000 m. So bewegt sich das Wasser: Auseinanderstreuen.</p></article>
-<article id="wut" data-zone="bathy"><h3><span class="g-de">Wut</span><span class="g-ar" lang="ar" dir="rtl">غضب</span></h3><p class="g-text">Energie ohne Ausweg.</p><p class="g-ort">Mitternachtszone, 1.000 bis 4.000 m. So bewegt sich das Wasser: scharfe Richtungswechsel.</p></article>
-<article id="ehrfurcht" data-zone="abysso"><h3><span class="g-de">Ehrfurcht</span><span class="g-ar" lang="ar" dir="rtl">خشوع</span></h3><p class="g-text">Leben, das die Sonne nie gebraucht hat.</p><p class="g-ort">Tiefsee-Ebene, 4.000 bis 6.000 m. So bewegt sich das Wasser: weites Innehalten.</p></article>
-<article id="staunen" data-zone="abysso"><h3><span class="g-de">Staunen</span><span class="g-ar" lang="ar" dir="rtl">دهشة</span></h3><p class="g-text">Wenn das Unbekannte keinen Namen mehr braucht.</p><p class="g-ort">Tiefsee-Ebene, 4.000 bis 6.000 m. So bewegt sich das Wasser: schwebende Bewegung.</p><p class="g-fakt">Dumbo-Oktopusse wurden noch in über 7.000 m Tiefe beobachtet – der tiefste bekannte Oktopus.</p></article>
-<article id="demut" data-zone="abysso"><h3><span class="g-de">Demut</span><span class="g-ar" lang="ar" dir="rtl">تواضع</span></h3><p class="g-text">Kleiner werden, ohne zu verschwinden.</p><p class="g-ort">Tiefsee-Ebene, 4.000 bis 6.000 m. So bewegt sich das Wasser: sinkendes Ego.</p></article>
-<article id="dankbarkeit" data-zone="abysso"><h3><span class="g-de">Dankbarkeit</span><span class="g-ar" lang="ar" dir="rtl">امتنان</span></h3><p class="g-text">Für das, was ohne Forderung gegeben wurde.</p><p class="g-ort">Tiefsee-Ebene, 4.000 bis 6.000 m. So bewegt sich das Wasser: ruhige Bodenberührung.</p></article>
-<article id="vertrauen" data-zone="abysso"><h3><span class="g-de">Vertrauen</span><span class="g-ar" lang="ar" dir="rtl">ثقة</span></h3><p class="g-text">Nicht allein sinken.</p><p class="g-ort">Tiefsee-Ebene, 4.000 bis 6.000 m. So bewegt sich das Wasser: gemeinsames Tragen.</p></article>
-<article id="trost" data-zone="roots"><h3><span class="g-de">Trost</span><span class="g-ar" lang="ar" dir="rtl">عزاء</span></h3><p class="g-text">Was bleibt, hält.</p><p class="g-ort">Hadal, 6.000 bis 10.935 m. So bewegt sich das Wasser: halten.</p><p class="g-fakt">Selbst im Challenger-Tief, bei über 1.000 bar, leben Flohkrebse und Foraminiferen.</p></article>
+<article id="lightness" data-zone="epi"><h3 class="g-name">Lightness</h3><p class="g-text">It carries you without holding on.</p><p class="g-ort">Sunlight zone, 0 to 200 m. How the water moves: a soft glide.</p><p class="g-fakt">Phytoplankton makes about half of the oxygen on Earth.</p></article>
+<article id="curiosity" data-zone="epi"><h3 class="g-name">Curiosity</h3><p class="g-text">The first look, before the verdict.</p><p class="g-ort">Sunlight zone, 0 to 200 m. How the water moves: coming close, stopping short.</p></article>
+<article id="joy" data-zone="epi"><h3 class="g-name">Joy</h3><p class="g-text">Light that needs no reason.</p><p class="g-ort">Sunlight zone, 0 to 200 m. How the water moves: opening, again and again.</p></article>
+<article id="playfulness" data-zone="epi"><h3 class="g-name">Playfulness</h3><p class="g-text">Swimming for the sake of swimming.</p><p class="g-ort">Sunlight zone, 0 to 200 m. How the water moves: unhurried circles.</p></article>
+<article id="excitement" data-zone="epi"><h3 class="g-name">Excitement</h3><p class="g-text">The energy that pulls you upward.</p><p class="g-ort">Sunlight zone, 0 to 200 m. How the water moves: streaming up and out.</p><p class="g-fakt">A school can number millions, and still move like one body.</p></article>
+<article id="stillness" data-zone="meso"><h3 class="g-name">Stillness</h3><p class="g-text">Not empty. Quiet.</p><p class="g-ort">Twilight zone, 200 to 1,000 m. How the water moves: one slow breath.</p></article>
+<article id="shame" data-zone="meso"><h3 class="g-name">Shame</h3><p class="g-text">The face that wants to hide.</p><p class="g-ort">Twilight zone, 200 to 1,000 m. How the water moves: turning away.</p></article>
+<article id="melancholy" data-zone="meso"><h3 class="g-name">Melancholy</h3><p class="g-text">The faint echo of something past.</p><p class="g-ort">Twilight zone, 200 to 1,000 m. How the water moves: sinking at an even pace.</p><p class="g-fakt">Lanternfish sink at dawn, as if the deep were asking for its light back.</p></article>
+<article id="longing" data-zone="meso"><h3 class="g-name">Longing</h3><p class="g-text">A line to a place that is no longer there.</p><p class="g-ort">Twilight zone, 200 to 1,000 m. How the water moves: one long pull.</p></article>
+<article id="love" data-zone="meso"><h3 class="g-name">Love</h3><p class="g-text">Two currents finding the same direction.</p><p class="g-ort">Twilight zone, 200 to 1,000 m. How the water moves: a shared orbit.</p></article>
+<article id="compassion" data-zone="meso"><h3 class="g-name">Compassion</h3><p class="g-text">Staying beside someone without trying to fix it.</p><p class="g-ort">Twilight zone, 200 to 1,000 m. How the water moves: quietly keeping pace.</p></article>
+<article id="belonging" data-zone="meso"><h3 class="g-name">Belonging</h3><p class="g-text">When many bodies feel the same thing.</p><p class="g-ort">Twilight zone, 200 to 1,000 m. How the water moves: gliding in time.</p></article>
+<article id="loneliness" data-zone="bathy"><h3 class="g-name">Loneliness</h3><p class="g-text">To be seen down here, you have to make your own light.</p><p class="g-ort">Midnight zone, 1,000 to 4,000 m. How the water moves: slowly moving away.</p></article>
+<article id="grief" data-zone="bathy"><h3 class="g-name">Grief</h3><p class="g-text">Letting go, and the time it takes.</p><p class="g-ort">Midnight zone, 1,000 to 4,000 m. How the water moves: a sinking weight.</p></article>
+<article id="pain" data-zone="bathy"><h3 class="g-name">Pain</h3><p class="g-text">The body that cannot forget.</p><p class="g-ort">Midnight zone, 1,000 to 4,000 m. How the water moves: contraction.</p></article>
+<article id="shock" data-zone="bathy"><h3 class="g-name">Shock</h3><p class="g-text">One second, and the body knows first.</p><p class="g-ort">Midnight zone, 1,000 to 4,000 m. How the water moves: one sudden burst.</p></article>
+<article id="anxiety" data-zone="bathy"><h3 class="g-name">Anxiety</h3><p class="g-text">Ready to run, even when nothing is chasing.</p><p class="g-ort">Midnight zone, 1,000 to 4,000 m. How the water moves: scattering.</p></article>
+<article id="anger" data-zone="bathy"><h3 class="g-name">Anger</h3><p class="g-text">Energy with no way out.</p><p class="g-ort">Midnight zone, 1,000 to 4,000 m. How the water moves: sharp turns.</p></article>
+<article id="awe" data-zone="abysso"><h3 class="g-name">Awe</h3><p class="g-text">Life that never needed the sun.</p><p class="g-ort">Abyssal plain, 4,000 to 6,000 m. How the water moves: a wide pause.</p></article>
+<article id="wonder" data-zone="abysso"><h3 class="g-name">Wonder</h3><p class="g-text">When the unknown no longer needs a name.</p><p class="g-ort">Abyssal plain, 4,000 to 6,000 m. How the water moves: hovering.</p><p class="g-fakt">Dumbo octopuses have been seen below 7,000 m, deeper than any other octopus.</p></article>
+<article id="humility" data-zone="abysso"><h3 class="g-name">Humility</h3><p class="g-text">Growing smaller without disappearing.</p><p class="g-ort">Abyssal plain, 4,000 to 6,000 m. How the water moves: the ego, sinking.</p></article>
+<article id="gratitude" data-zone="abysso"><h3 class="g-name">Gratitude</h3><p class="g-text">For what was given with nothing asked in return.</p><p class="g-ort">Abyssal plain, 4,000 to 6,000 m. How the water moves: touching the ground, gently.</p></article>
+<article id="trust" data-zone="abysso"><h3 class="g-name">Trust</h3><p class="g-text">Not sinking alone.</p><p class="g-ort">Abyssal plain, 4,000 to 6,000 m. How the water moves: carrying together.</p></article>
+<article id="comfort" data-zone="roots"><h3 class="g-name">Comfort</h3><p class="g-text">What stays, holds.</p><p class="g-ort">Hadal zone, 6,000 to 10,935 m. How the water moves: holding.</p><p class="g-fakt">Even in the Challenger Deep, at more than 1,000 bar, there are amphipods and foraminifera.</p></article>
 <!-- /inhalt:liste -->
   </section>
 </body>

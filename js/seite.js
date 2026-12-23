@@ -12,7 +12,7 @@ const ORT = { epi: 35, meso: 240, bathy: 2500, abysso: 5000, roots: 10935 };
 const STANDZEIT = 40; // Uhrzeit der Standbilder
 
 function start() {
-  const canvas = $("#wasser");
+  const canvas = $("#water");
   const schmal = Math.min(innerWidth, screen.width) < 760;
   let gezeichnet = false;
   const see = wasser(canvas, { zeilen: schmal ? 144 : 256, dprMax: schmal ? 2 : 1.75, bereit: (name) => { if (name === "baum") baumSeit = zeit; if (still) standbild(); } });
@@ -29,8 +29,8 @@ function start() {
   // ---------- Bewegung anhalten ----------
   const wunsch = matchMedia("(prefers-reduced-motion: reduce)");
   let still = wunsch.matches;
-  const schalter = $("#anhalten");
-  const zeigeSchalter = () => { const [lang, kurz] = still ? ["Wasser fließen lassen", "Weiter"] : ["Wasser anhalten", "Anhalten"]; schalter.setAttribute("aria-label", lang); schalter.innerHTML = `<span class="lang">${lang}</span><span class="kurz">${kurz}</span>`; html.classList.toggle("ruht", still); };
+  const schalter = $("#pause");
+  const zeigeSchalter = () => { const [lang, kurz] = still ? ["Let the water flow", "Resume"] : ["Pause the water", "Pause"]; schalter.setAttribute("aria-label", lang); schalter.innerHTML = `<span class="lang">${lang}</span><span class="kurz">${kurz}</span>`; html.classList.toggle("ruht", still); };
 
   // ---------- Hand ----------
   const zeiger = { x: 0, y: 0, lx: 0, ly: 0, neu: true, da: false };
@@ -48,27 +48,26 @@ function start() {
   const ebene = (x, y) => [((x / see.w) * 2 - 1) * 10 * TAN * (see.w / see.h), (1 - (y / see.h) * 2) * 10 * TAN];
 
   // ---------- Antwort auf ein Gefühl ----------
-  const antwort = $("#antwort");
+  const antwort = $("#answer");
   const wahl = { m: 0, zone: "", tiefe: 0, von: 0, seit: 0 };
   let zurueckZu = null;
   const oeffne = (id) => {
     const text = document.getElementById(id), i = GEFUEHLE.indexOf(id);
     if (!text || i < 0) return;
-    $("#antwort-de").textContent = $(".g-de", text).textContent;
-    $("#antwort-ar").textContent = $(".g-ar", text).textContent;
-    $("#antwort-ort").textContent = $(".g-ort", text).textContent;
-    $("#antwort-text").textContent = $(".g-text", text).textContent;
+    $("#answer-name").textContent = $(".g-name", text).textContent;
+    $("#answer-place").textContent = $(".g-ort", text).textContent;
+    $("#answer-text").textContent = $(".g-text", text).textContent;
     const fakt = $(".g-fakt", text);
-    $("#antwort-fakt").textContent = fakt?.textContent ?? "";
-    $("#antwort-fakt").hidden = !fakt;
+    $("#answer-fact").textContent = fakt?.textContent ?? "";
+    $("#answer-fact").hidden = !fakt;
     const next = GEFUEHLE[(i + 1) % GEFUEHLE.length];
-    const w = $("#antwort-weiter");
-    w.textContent = `Weiter zu ${$(".g-de", document.getElementById(next)).textContent}`;
+    const w = $("#answer-next");
+    w.textContent = `Next: ${$(".g-name", document.getElementById(next)).textContent}`;
     w.dataset.gefuehl = next;
     Object.assign(wahl, { m: i + 1, zone: text.dataset.zone, tiefe: ORT[text.dataset.zone], von: anzeige, seit: 0 });
     history.replaceState(null, "", `#${id}`);
     if (!antwort.open) { zurueckZu = document.activeElement; antwort.showModal(); html.classList.add("antwortet"); }
-    $("#antwort-de").focus({ preventScroll: true });
+    $("#answer-name").focus({ preventScroll: true });
     if (still) standbild();
   };
   const zu = () => {
@@ -80,9 +79,9 @@ function start() {
     if (still) standbild();
   };
   antwort.addEventListener("close", zu);
-  $("#antwort-zu").addEventListener("click", () => antwort.close());
-  $("#antwort-weiter").addEventListener("click", (e) => oeffne(e.currentTarget.dataset.gefuehl));
-  $("#tiefen").addEventListener("click", (e) => { if (e.target.closest("a")) $("#tiefen").hidePopover(); });
+  $("#answer-back").addEventListener("click", () => antwort.close());
+  $("#answer-next").addEventListener("click", (e) => oeffne(e.currentTarget.dataset.gefuehl));
+  $("#depths").addEventListener("click", (e) => { if (e.target.closest("a")) $("#depths").hidePopover(); });
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-gefuehl]");
     if (!a) return;
@@ -106,7 +105,7 @@ function start() {
 
   // ---------- Texte, vor denen das Wasser zurücktritt ----------
   const ruhig = $$("[data-ruhig]");
-  const kopf = $("#kopf");
+  const kopf = $("#top");
   const texteLesen = () => {
     const { h } = see, liste = [];
     let imKopf = false;
@@ -132,22 +131,22 @@ function start() {
   };
 
   // ---------- Tiefenmesser ----------
-  const zahl = new Intl.NumberFormat("de-DE"), eine = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), zwei = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 });
-  const feld = { m: $("#t-meter"), w: $("#t-werte") };
+  const zahl = new Intl.NumberFormat("en-US"), eine = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), zwei = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+  const feld = { m: $("#depth"), w: $("#readings") };
   let alt = "", altZone = "", messerZeit = 0;
   const messer = (jetzt, d) => {
     if (jetzt - messerZeit < 90) return;
     messerZeit = jetzt;
     const m = d < 1000 ? Math.round(d) : Math.round(d / 5) * 5, l = licht(d), t = temperatur(d);
-    const text = d < 0.5 ? "Wasserlinie" : `${zahl.format(m)} m`;
+    const text = d < 0.5 ? "Waterline" : `${zahl.format(m)} m`;
     if (text !== alt) {
       alt = text;
       feld.m.textContent = text;
-      feld.w.textContent = `${l === 0 ? "kein" : l >= 1 ? `${zahl.format(Math.round(l))} %` : l >= 0.01 ? `${zwei.format(l)} %` : "unter 0,01 %"} Licht, ${zahl.format(Math.round(druck(d)))} bar, ${t < 10 ? eine.format(t) : zahl.format(Math.round(t))} °C`;
+      feld.w.textContent = `${l === 0 ? "no" : l >= 1 ? `${zahl.format(Math.round(l))}%` : l >= 0.01 ? `${zwei.format(l)}%` : "under 0.01%"} light, ${zahl.format(Math.round(druck(d)))} bar, ${t < 10 ? eine.format(t) : zahl.format(Math.round(t))} °C`;
     }
     if (z.ort !== altZone) {
       altZone = z.ort;
-      $$("#tiefen a").forEach((a) => (a.hash === `#${z.ort}` ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
+      $$("#depths a").forEach((a) => (a.hash === `#${z.ort}` ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
     }
   };
   const ton = () => { // dunkle Schrift, solange der Kopf vor dem Himmel steht
@@ -180,8 +179,8 @@ function start() {
     const a = see.w / see.h, f = z.form && z.da > 0.2;
     const lx = f ? klemme(z.at[0] / (-z.at[2] * TAN * a), -0.8, 0.8) : 0, ly = f ? klemme(z.at[1] / (-z.at[2] * TAN), -0.5, 0.5) : 0;
     const hx = z.hand.wx / (10 * TAN * a), hy = z.hand.wy / (10 * TAN), h = z.hand.da * 0.35;
-    const an = wahl.m ? (wahl.zone === "abysso" || wahl.zone === "roots" ? 1 : 0) : z.zone === "bathy" ? 0 : f ? 1.9 : z.ort === "frage" ? 1.4 : 0.35;
-    lampe[0] = misch(lx, hx, h); lampe[1] = misch(ly, hy, h); lampe[2] = z.form === "wal" || z.ort === "frage" ? 1.25 : wahl.m ? 1.1 : 0.95; lampe[3] = an * weich(420, 900, d);
+    const an = wahl.m ? (wahl.zone === "abysso" || wahl.zone === "roots" ? 1 : 0) : z.zone === "bathy" ? 0 : f ? 1.9 : z.ort === "question" ? 1.4 : 0.35;
+    lampe[0] = misch(lx, hx, h); lampe[1] = misch(ly, hy, h); lampe[2] = z.form === "wal" || z.ort === "question" ? 1.25 : wahl.m ? 1.1 : 0.95; lampe[3] = an * weich(420, 900, d);
   };
   const lampe = [0, 0, 0.8, 0];
 
@@ -284,8 +283,9 @@ function start() {
   plan.messen(scrollY, see.h);
   zeigeSchalter();
   schalter.hidden = false;
-  const id = location.hash.slice(1);
-  if (GEFUEHLE.includes(id)) oeffne(id);
+  const ausAdresse = () => { const id = location.hash.slice(1); if (GEFUEHLE.includes(id)) oeffne(id); };
+  addEventListener("hashchange", ausAdresse);
+  ausAdresse();
   if (still) standbild(); else los();
 }
 
@@ -293,5 +293,5 @@ try {
   start();
 } catch (fehler) {
   html.className = "still";
-  console.info("Standbilder statt Wasser:", fehler.message);
+  console.info("Stills instead of water:", fehler.message);
 }
