@@ -123,7 +123,7 @@ h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8re
 .wasser.antwortet main, .wasser.antwortet #top { visibility: hidden; }
 /* ── Der Vers: volle Deckkraft, eigene ruhige Fläche, nichts läuft darüber oder dahinter ── */
 #answer-evidence { width: fit-content; max-width: 46rem; margin-top: 22vh; padding-block: 1.5rem; }
-.vers { margin: 0; font: 400 2.3rem/2.35 "Amiri Quran", serif; text-align: start; text-wrap: pretty; overflow-wrap: normal; }
+.vers { margin: 0; font: 400 2.3rem/2.35 "Amiri Quran", serif; text-align: left; text-wrap: balance; overflow-wrap: normal; }
 .halt { white-space: nowrap; }
 .bedeutung { font-size: 1.6rem; line-height: 1.4; margin-top: 1.4rem; text-wrap: pretty; }
 .fussnote { font-size: 1.0625rem; margin-top: 0.8rem; max-width: 34rem; }
