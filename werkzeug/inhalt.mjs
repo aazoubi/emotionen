@@ -36,12 +36,15 @@ const quelle = (q) => {
   const video = q.title.match(/\(video, ([\d-]+)\)/); // die Titel sind arabisch, auf der Seite ist nur der Vers arabisch
   return `<a href="${q.url}">Amin Sabry, ${video ? `video of ${datum(video[1])}, ${esc(q.locator.replace("–", " to "))}` : "article"}</a>`;
 };
+/** Pausenzeichen stehen bei Tanzil als eigenes Wort. Sie bleiben beim Wort davor (۞ beim Wort danach), sonst beginnt eine Zeile
+    mit ihnen. Nur eine Hülle ohne Umbruch: der Text selbst bleibt Zeichen für Zeichen der von Tanzil, auch beim Kopieren. */
+const mitZeichen = (s) => s.replace(/(?:\u06de )?[^ ]+(?: [\u06d6-\u06dc\u06e9]+)*/g, (w) => (w.includes(" ") ? `<span class="halt">${w}</span>` : w));
 const vers = (e) => {
   const b = mitVersen && beleg[e.id];
   if (!b?.verse || b.review === "pending") return "";
   const v = b.verse, noten = (v.footnotes ?? "").split("\n").filter(Boolean);
   const klein = (s) => esc(s).replace(/ﷺ/g, '<span class="segen">ﷺ</span>');
-  return `<section class="beleg" data-stelle="${v.surah}:${v.ayah}"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#${v.surah}:${v.ayah}">${v.arabic}</blockquote><p class="bedeutung">${esc(v.english)}</p>${noten.map((n) => `<p class="fussnote">${klein(n)}</p>`).join("")}<p class="stelle">Qur’an, ${esc(v.surahName)} ${v.surah}:${v.ayah}</p><p class="warum">${klein(b.why)}</p>${b.context ? `<p class="warum">${klein(b.context)}</p>` : ""}<p class="quelle">Linked to this feeling after ${quelle(b.source)}. No scholar has reviewed the choice yet.</p></section>`;
+  return `<section class="beleg" data-stelle="${v.surah}:${v.ayah}"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#${v.surah}:${v.ayah}">${mitZeichen(v.arabic)}</blockquote><p class="bedeutung">${esc(v.english)}</p>${noten.map((n) => `<p class="fussnote">${klein(n)}</p>`).join("")}<p class="stelle">Qur’an, ${esc(v.surahName)} ${v.surah}:${v.ayah}</p><p class="warum">${klein(b.why)}</p>${b.context ? `<p class="warum">${klein(b.context)}</p>` : ""}<p class="quelle">Linked to this feeling after ${quelle(b.source)}. No scholar has reviewed the choice yet.</p></section>`;
 };
 const nachweis = mitVersen ? `<p>The verses are from the Qur’an. That a verse stands beside a feeling follows the source named under it, Amin Sabry or a classical commentary; no scholar has reviewed the selection yet. For some feelings a verse is held back until one has. How the water moves is our own reading and has no source.</p>
 <p>Arabic text: <a href="https://tanzil.net">Tanzil Project</a>. English meaning: Saheeh International, Noor International Center, <a href="${belege.meta.english.url}">QuranEnc.com</a>, version ${belege.meta.english.version}. Typeface of the verses: Amiri Quran, <a href="schrift/OFL-AmiriQuran.txt">SIL Open Font License</a>.</p>` : "";
@@ -69,6 +72,7 @@ const datei = new URL("index.html", wurzel);
 let html = readFileSync(datei, "utf8");
 const vorher = html;
 const fehlt = [];
+for (const f of belege.feelings) if (f.verse && mitZeichen(f.verse.arabic).replace(/<[^>]+>/g, "") !== f.verse.arabic) fehlt.push(`${f.id}: der Vers ist nicht mehr der von Tanzil`);
 for (const [name, text] of Object.entries(bloecke)) {
   const muster = new RegExp(`(<!-- inhalt:${name} -->)[\\s\\S]*?(<!-- /inhalt:${name} -->)`);
   if (!muster.test(html)) fehlt.push(`Marke inhalt:${name} fehlt in index.html`);
