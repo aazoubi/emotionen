@@ -1,3 +1,5 @@
+> Überholt seit Dezember 2026: beschreibt die Fassung vor dem Wasser-Konzept (`main`, `redesign/kinematisch`). Die genannten Referenzbilder liegen nur noch dort.
+
 # Prompt: Ozean, transparenter Baum, Emotionen als Meereswesen, Körper-Epilog
 
 Modellunabhängig nutzbar (pi, opencode, Claude, GPT, Gemini …). Der Prompt-Block unten hat in Obsidian/GitHub einen Kopier-Button.

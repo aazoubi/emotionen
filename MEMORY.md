@@ -1,48 +1,43 @@
 # MEMORY.md — Arbeitsstand & Übergabe
 
-> Projektgedächtnis für die nächste Session (Claude Code). Zuerst lesen, nach jeder Session aktualisieren.
-> Stand: 2026-11-10 (GLB-Baum) · Branch: `redesign/kinematisch` (von `main`; `main` unverändert)
+> Projektgedächtnis für die nächste Session. Zuerst lesen, nach jeder Session aktualisieren.
+> Stand: 2026-12-23 · Branch `redesign/ozean` (von `redesign/kinematisch`), nicht gemergt, nicht veröffentlicht
 
-## Wo wir stehen
-Ahmad wollte eine komplette UI/UX-Überarbeitung mit „echten Animationen“. Erledigt und committet (c1fd460):
+## Konzept
+Ahmads Auftrag: „wie die Galaxie-Seite, aber mit Ozean und Wasser, etwas Außergewöhnliches, verbunden mit Gefühlen“.
+Die ganze Seite ist ein Körper Wasser aus einem Schwarm. Gefühle werden nicht dargestellt, sie sind Zustände des Wassers.
+Die fünf Zonengefühle sind die Reise, alle 24 findet man an der Frage „Was trägst du heute mit dir?“ (nach der Stille).
 
-- **Kapitel statt Karten** (`index.html`, `redesign.css`): pro Zone ein großes Gefühlswort (Fraunces) + Arabisch + 1 Satz + Fakt, ohne Box. Funktionaler Scrim links (`body::before`) für Lesbarkeit.
-- **Einheitliche Namen** (Konsistenz-Fix): Überschrift = Emotion aus `data.js` (Leichtigkeit, Stille, Einsamkeit, Ehrfurcht, Trost). Vorher „Leicht.“ / „Allein.“.
-- **Motion-Layer** `gsap-fx.js` (komplett neu):
-  - Intro-Vorhang: Linie zeichnet sich, 0 → 10.935 m zählt hoch; 1× pro Session (`sessionStorage 'baum-intro'`).
-  - Hero-Buchstaben steigen aus der Wasserlinie; beim Scrollen sinkt der Hero.
-  - Kapitel-Reveal: Linie → Meta → Buchstaben (Blur/Mask) → arabischer Wipe von rechts → Satz wortweise → Fakt zählt hoch. Jede Zone ~14 % langsamer. Schnelles Scrollen → `timeScale` 3 (keine halben Wörter).
-  - Schwellenlinien bei 0/200/1.000/4.000/6.000 m ziehen sich über den Screen, faden vor dem HUD aus.
-  - Tiefen-Schiene rechts (ersetzt Punkte): alle Zonennamen sichtbar, 44px-Ziele, gleitender Marker.
-  - Begleit-Cursor (nur Fine Pointer, nicht bei Reduced Motion).
-- **Tiere**: Namensschilder nur bei Hover/Fokus (eine Emotion pro Zone bleibt vorn). Wal & Dumbo aus dem Lesemoment verschoben.
-- **Hero**: Text-Schatten (Glow) raus, Wellennaht per Mask entfernt, Himmel 80vh.
-- **Finale**: Schlusssatz steht beim Ankommen da (vorher erst nach langem Schwarz).
-- **Baum `tree3d.js`** (Übergangslösung): Holz statt Glasröhren (FrontSide, depthWrite), Fasern statt Ringe, Zweige als Röhren statt 1px-Linien, Kaustiken nahe Oberfläche, Wasserbewegung im Vertex-Shader (`water()`: Dünung läuft Stamm→Spitzen, Querströmung, Flattern; Amplitude `0.28+0.72·e^(-d/90)`, Frequenz sinkt mit Tiefe), Licht/Farbe aus Tiefe berechnet (vorher wurden `sun/tint/sway` nie von `app.js` übergeben → überall Oberflächenlicht).
+Emotionsprotokoll:
+- 0 m: heller Tag, der Baum an der Wasserlinie, seine Spiegelung. Eintauchen als geteilter Blick, danach der Baum durch das Fenster der Wasseroberfläche (Snell, 48,6°)
+- Sonnenzone, Leichtigkeit: blaues Licht, Lichtbündel, Sardinen, Blätter sinken mit
+- Dämmerzone, Stille: eine Qualle, Atem. Dann die Frage, dann schweigend Pottwal und Staatsqualle, ohne Text
+- Mitternachtszone, Einsamkeit: Schwarz, ein Licht in der Ferne kommt näher (Anglerfisch). Die Hand macht Licht
+- Tiefsee-Ebene, Ehrfurcht: die Rauchsäule zuerst, ihr Ursprung zuletzt
+- Hadal, Trost: Leere, dann der Strang und die Wurzeln, die halten
+- Epilog: dasselbe Wasser um einen Menschen herum, innen Wurzeln (Bauch), Krone (Brust), Feinstes (Gesicht). Ende im Licht unter dem Baum
 
-## Echter Baum (GLB) – erledigt 2026-11-10, nicht committet
-- Ahmads Urteil zum prozeduralen Baum: „billig / schrecklich“ → ersetzt durch **Poly Haven „Jacaranda Tree“ (Rico Cilliers, CC0)**, Credit in `.credit` im Finale.
-- `assets/baum.glb` (6,8 MB): aus 1k-glTF (199 MB, 3,7 Mio. Vertices) mit gltf-transform reduziert (weld → meshopt-simplify: Stamm 15 %, Äste 5 %, Blätter 3,5 %; nur Diffuse-Texturen 512 px; quantisiert). Skript lag im Scratchpad (`optimize.mjs`), Werkzeuge nur lokal, keine Laufzeit-Abhängigkeit.
-- `assets/gltf-loader.global.js`: three r160 GLTFLoader + BufferGeometryUtils automatisch zu Globals umgebaut (`THREE.GLTFLoader`); Originale `assets/GLTFLoader.js`, `assets/BufferGeometryUtils.js` liegen daneben.
-- `tree3d.js` → `loadGLB()/buildFromGLB()`: Geometrie in Baumraum gebacken (y kippen, Fuß auf BASE, Winding-Fix, int16→float vor dem Backen!). Eigener Shader `GLB_V/GLB_F`: gleiches `water()`, Tiefenlicht, Kaustik, Lampe; Blatt-Alpha aus Luminanz (Textur auf Schwarz); Blattverlust pro Cluster mit gleichem Gesetz wie `tree.js` (40–1.100 m, log) → ab Mitternachtszone kahl.
-- Prozeduraler Baum = Fallback (Ladefehler oder > 6 s). Prozedurale Blätter erscheinen nur noch während sie fallen (nicht bei Reduced Motion). Wurzeln prozedural, Farbe an Rinde angeglichen.
+## Entscheidungen
+- Jacaranda-GLB (6,8 MB), three.js, GSAP und alle SVG-Tiere sind raus. Der Baum wächst per Raumbesiedelung aus Tropfen.
+- `data.js` bleibt Quelle, wird aber nicht mehr geladen: die Texte stehen im HTML (ohne JS lesbar).
+- Schriften: Rosarivo + Amiri statt Fraunces, Instrument Sans, Noto Naskh. Arabisch gleich groß, rechts beginnend, nie gesperrt, nie aus Tropfen.
+- Kein Ton: ohne Hörprobe war nicht zu beurteilen, ob er gut ist.
+- Biolumineszenz nur als Berührungsleuchten des Planktons und bei Tieren, die sie haben. Unter etwa 500 m sonst Lampenlicht.
+- Zwischen 17 und 26 m blendet der Kopf kurz aus: das Wasser ist dort weder für helle noch für dunkle Schrift kontrastreich genug.
+- Neue arabische Zeilen (Frage, „الوجه والرقبة“) stammen aus dieser Session: Ahmad bitte gegenlesen.
 
-## Offene Punkte / bekannt
-- Label-Punkte (SVG) sitzen noch am alten Skelett, nicht am GLB-Modell; folgen der Sway nicht.
-- Fallende Blätter (prozedurale Ovale) sehen anders aus als die Fiederblätter des Modells.
-- 390 px Hero: „Abtauchen“ überlappt arabische Unterzeile (schon vor GLB so).
-- GLB 6,8 MB: ggf. Blätter weiter ausdünnen / Meshopt-Kompression (bräuchte Decoder).
-- Emotions-Wesen (Freude, Scham, Wut …) existieren weiter für den Körper-Epilog; nur ihre Schilder sind versteckt. Nicht löschen: `data.js`-Modell hängt am Epilog.
-- Tree-Labels-Text (`.label__de/.label__ar`) ist in `redesign.css` ausgeblendet, weil das Kapitelwort dasselbe sagt.
-- `AGENTS.md`-TODO „Kernemotion eintragen“ ist weiter offen (Ahmad).
-- `review-*.png` und `.playwright-mcp/` sind untracked Artefakte; nicht committen.
+## Fallen
+- `isnan()` wird vom Metal-Übersetzer weggekürzt, deshalb `kaputt()` mit Bitmuster. `pow(0, x)` nur über `hoch()`.
+- `python3 -m http.server` lässt Chrome Module kurz aus dem Cache nehmen: beim Entwickeln hart neu laden.
+- Im Dialog `#antwort` kommt `close` verzögert, darum prüft `zu()` erneut `antwort.open`.
+- Neue Form: Eintrag in `ART` (Reihenfolge = Texturebene), `BAU` in `formen.js`, Bewegung in `form()`, Bühne in `regie.js`.
+- Neues Gefühl: `data.js`, `GEFUEHLE` und `gefuehl()` in `shader.js`, danach `node werkzeug/inhalt.mjs`.
 
-## Testen (so hat es funktioniert)
-- `python3 -m http.server 8765`; Playwright + Chrome mit `--use-gl=swiftshader --enable-webgl --ignore-gpu-blocklist`.
-- Im Headless-Browser ist die FPS niedrig → vor Screenshots `gsap.ticker.lagSmoothing(0)` und `sessionStorage.setItem('baum-intro','1')`.
-- Scrollen über `ScrollSmoother.get().scrollTo(ScrollSmoother.get().offset(el,'top top'), true)`, dann ~4 s warten.
-- Prüfen: 1440 + 390 px, alle Zonen, Konsole (nur three-Deprecation-Warnung ist ok), Reduced Motion (Toggle lädt neu).
-- Bewegung prüfen: 3 Screenshots im Abstand 1,3 s, Pixel-Diff im Baumbereich (~9 % = Krone bewegt sich).
+## Offen
+- Veröffentlichung: siehe unten. `AGENTS.md`-TODO „Kernemotion eintragen“ ist weiter offen (Ahmad).
+- Echte Geräte (iPhone, Android) noch nicht geprüft, nur Chromium und WebKit auf dem Mac.
+- Arabische Vollfassung braucht: 5 Kapitelsätze, 4 Zonenfakten, 24 Gefühlssätze, 5 Zusatzfakten, 24 Bewegungen, 5 Zonentexte, 16 Tiertexte mit Werten, Bedienung, „Über diese Seite“, eigene RTL-Seite mit gespiegelter Regie (`x` der Bühnen). Englisch dasselbe ohne Spiegelung. Von einem Menschen geschrieben, nicht maschinell.
 
-## Dateien im Redesign
-`index.html` (Kapitel-Markup, lädt `redesign.css`) · `redesign.css` (neu, über `styles.css`) · `gsap-fx.js` (neu geschrieben) · `tree3d.js` (Material + Wasser-Shader). `app.js`, `tree.js`, `data.js`, `styles.css` unverändert.
+## Veröffentlichen (noch nicht geschehen)
+Statische Dateien, jeder Webserver genügt (`.js` als `text/javascript`, `.webp`, `.woff2`). `emotionen.zoubicloud.com` antwortet nicht: es fehlen Host und DNS-Eintrag.
+Nicht mit ausliefern: `.git`, `.preview/`, `prompts/`, `werkzeug/`, `*.md`.

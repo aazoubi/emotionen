@@ -1,0 +1,235 @@
+@font-face { font-family: Rosarivo; src: url(schrift/rosarivo.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Amiri; src: url(schrift/amiri.woff2) format("woff2"); font-display: swap; unicode-range: U+0600-06FF, U+200C-200F; }
+
+:root {
+  /* Zonenfarben: das Wasser in der jeweiligen Tiefe */
+  --himmel: #dfe9e8;
+  --epi: #0b4c68;
+  --meso: #06283f;
+  --bathy: #01060d;
+  --abysso: #010409;
+  --hadal: #000205;
+  /* Schrift: Tinte über Wasser, Gischt darunter */
+  --tinte: #07303c;
+  --gischt: #edf4f3;
+  --schrift: var(--gischt);
+  --rand: clamp(1.25rem, 4.6vw, 4.5rem);
+  --wort: clamp(3.4rem, 8.4vw, 8.2rem);
+  --satz: clamp(1.75rem, 3.5vw, 3.3rem);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--meso); color: var(--schrift); font: 400 1.1875rem/1.5 Rosarivo, Georgia, serif; -webkit-text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: #5b7f8c transparent; }
+html.hell #kopf { color: var(--tinte); }
+html.antwortet { overflow: hidden; }
+.kurz { display: none; }
+body { margin: 0; overflow-wrap: break-word; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; font-weight: 400; }
+ul, ol { list-style: none; }
+h1, h2, h3 { text-wrap: balance; }
+[lang="ar"] { font-family: Amiri, serif; font-size: 1.12em; line-height: 1.6; letter-spacing: 0; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.28em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+a:hover { text-decoration-color: currentColor; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: start; }
+.wie-link, .antwort-wege button, #anhalten { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.wie-link:hover, .antwort-wege button:hover, #anhalten:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 2px; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sprung { position: fixed; z-index: 9; top: 0.6rem; left: 50%; translate: -50% -300%; background: var(--bathy); color: var(--gischt); padding: 0.6rem 1rem; }
+.sprung:focus { translate: -50% 0; }
+
+#wasser { position: fixed; inset: 0; width: 100%; height: 100lvh; display: block; transition: opacity 0.22s linear; }
+
+/* ── Kopf ─────────────────────────────────────────────────── */
+#kopf { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: calc(1.1rem + env(safe-area-inset-top)) var(--rand) 0; pointer-events: none; transition: opacity 0.35s, color 0.5s; }
+#kopf > * { pointer-events: auto; }
+#kopf.weicht { opacity: 0; }
+#kopf.weicht > * { pointer-events: none; }
+#kopf.weicht:focus-within { opacity: 1; }
+.messer { display: flex; align-items: baseline; gap: 0.9rem; min-height: 44px; }
+#t-meter { font-size: 1.7rem; line-height: 1; white-space: nowrap; }
+#t-werte { font-size: 1rem; }
+.messer:hover #t-meter { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.kopf-rechts { display: flex; gap: 1.6rem; font-size: 1.0625rem; }
+.kopf-rechts > * { padding-block: 0.6rem; }
+
+/* ── Reise ────────────────────────────────────────────────── */
+.wasser main > section { position: relative; }
+.wasser #oberflaeche { height: 320vh; height: 320lvh; }
+.wasser #sonne { min-height: 220lvh; padding-top: 48lvh; }
+.wasser #daemmerung { min-height: 215lvh; padding-top: 52lvh; }
+.wasser #frage { min-height: 130lvh; padding-top: 14lvh; padding-bottom: 14lvh; }
+.wasser #begleitung { height: 345lvh; }
+.wasser #mitternacht { min-height: 370lvh; padding-top: 142lvh; }
+.wasser #abgrund { min-height: 390lvh; padding-top: 168lvh; }
+.wasser #graben { min-height: 330lvh; padding-top: 128lvh; }
+.wasser #grund { min-height: 140lvh; padding-top: 14lvh; }
+.wasser #aufstieg { height: 190lvh; }
+.wasser #koerper { height: 230lvh; }
+.wasser #ende { min-height: 135lvh; display: grid; align-content: end; padding-bottom: calc(1.6rem + env(safe-area-inset-bottom)); }
+
+.auftakt { position: absolute; left: var(--rand); top: 15vh; width: fit-content; max-width: min(36rem, 44vw); color: var(--tinte); }
+h1 { width: min-content; min-width: 5.6em; font-size: clamp(2.7rem, 5.6vw, 5.4rem); line-height: 1.04; }
+.ar.gross { font-size: clamp(2.2rem, 4.3vw, 4.1rem); line-height: 1.45; }
+.auftakt .ar { margin-top: 0.9rem; }
+.hinweis { position: absolute; left: var(--rand); top: 8lvh; font-size: 1.5rem; color: var(--gischt); }
+
+.kapitel { margin-left: var(--rand); width: min(31rem, 40vw); }
+.kapitel h2 { font-size: var(--wort); line-height: 0.98; width: max-content; max-width: calc(100vw - 2 * var(--rand)); }
+.kapitel h2 span { display: block; }
+.kapitel h2 .ar { font-size: 0.98em; line-height: 1.35; }
+.kapitel > p { font-size: 1.6rem; line-height: 1.36; margin-top: 1.5rem; text-wrap: pretty; }
+.kapitel > .fakt { font-size: 1.1875rem; line-height: 1.5; margin-top: 1rem; max-width: 26rem; }
+.kapitel .wie-link { margin-top: 1rem; min-height: 44px; }
+
+.frage-kopf { padding-inline: var(--rand); display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 3rem; }
+.frage-kopf h2 { font-size: var(--satz); line-height: 1.12; }
+.frage-kopf .ar { font-size: calc(var(--satz) * 1.05); }
+.frage-kopf > p:last-child { font-size: 1.3rem; margin-top: 0.3rem; }
+.wahl { margin: 6vh var(--rand) 0; display: grid; gap: 1.6rem; }
+.wahl > li { display: grid; grid-template-columns: 10.5rem 1fr; align-items: baseline; }
+.wahl > li ul { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+.wahl-tiefe { font-size: 1rem; }
+.wahl a { display: grid; justify-items: start; text-decoration: none; padding-block: 0.15rem; }
+.w-de { font-size: 1.5rem; line-height: 1.2; }
+.wahl .w-ar { font-size: 1.5rem; line-height: 1.4; justify-self: end; }
+.wahl a:hover .w-de, .wahl a:focus-visible .w-de { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+
+.schluss { padding-inline: var(--rand); max-width: 62rem; }
+.schluss h2 { font-size: var(--satz); line-height: 1.16; max-width: 24ch; width: fit-content; }
+.schluss .ar { margin-top: 1.6rem; font-size: calc(var(--satz) * 0.98); width: fit-content; }
+
+.wasser .koerper-buehne { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.koerper-kopf { position: absolute; left: var(--rand); top: 15%; width: min(30rem, 42vw); }
+.koerper-kopf h2 { font-size: var(--satz); line-height: 1.1; }
+.koerper-kopf .ar { font-size: 1.5rem; margin-top: 0.7rem; }
+.regionen { position: absolute; left: var(--rand); top: 42%; width: min(30rem, 42vw); display: grid; gap: 1.5rem; }
+.regionen button { display: flex; gap: 1.1rem; align-items: baseline; font-size: 1.55rem; line-height: 1.3; min-height: 44px; }
+.regionen button:hover, .regionen button[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.regionen p { font-size: 1.0625rem; line-height: 1.65; }
+.anmerkung { position: absolute; left: var(--rand); bottom: calc(1.6rem + env(safe-area-inset-bottom)); font-size: 1rem; }
+
+.abspann { margin-left: var(--rand); width: min(33rem, calc(100vw - 2 * var(--rand))); display: grid; gap: 1rem; }
+.abspann p:last-child { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+.abspann p:last-child > * { padding-block: 0.6rem; }
+
+/* ── Antwort des Wassers ──────────────────────────────────── */
+#antwort { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: calc(1.5rem + env(safe-area-inset-top)) var(--rand) calc(1.6rem + env(safe-area-inset-bottom)); border: 0; background: none; color: var(--gischt); overflow: auto; overscroll-behavior: contain; }
+#antwort-de:focus { outline: none; }
+#antwort::backdrop { background: none; }
+#antwort[open] { display: flex; flex-direction: column; justify-content: space-between; }
+.antwort-namen { display: flex; align-items: baseline; gap: 0 2.6rem; flex-wrap: wrap; }
+.antwort-namen h2 { font-size: clamp(3rem, 6.6vw, 6.4rem); line-height: 1.05; }
+.antwort-namen .ar { font-size: clamp(3rem, 6.4vw, 6.2rem); line-height: 1.25; }
+.antwort-text { width: fit-content; max-width: 31rem; }
+#antwort-text { font-size: 1.75rem; line-height: 1.3; text-wrap: balance; }
+.antwort-text p { width: fit-content; }
+.klein { font-size: 1.0625rem; margin-top: 0.7rem; }
+.antwort-wege { display: flex; gap: 2rem; margin-top: 0.8rem; }
+.antwort-wege button { min-height: 44px; }
+.wasser.antwortet main, .wasser.antwortet #kopf { visibility: hidden; }
+/* ── Blätter: zum Nachlesen, ruhiger Grund ────────────────── */
+.blatt { position: fixed; inset: 0 0 0 auto; width: min(41rem, 100vw); height: 100%; max-height: none; margin: 0; border: 0; padding: 4.6rem clamp(1.25rem, 4vw, 3.4rem) 4rem; background: #04202f; color: var(--gischt); overflow: auto; overscroll-behavior: contain; }
+.blatt::backdrop { background: rgb(0 8 14 / 0.5); }
+.blatt-zu { position: absolute; top: 1.1rem; inset-inline-end: clamp(1.25rem, 4vw, 3.4rem); min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em; }
+.blatt > p + p { margin-top: 1rem; }
+#seite h2 { margin-bottom: 1.2rem; }
+.blatt h2 { font-size: 2.3rem; line-height: 1.15; }
+.blatt h2 + [lang="ar"], .blatt-ar { font-size: 1.9rem; margin-bottom: 1rem; }
+.blatt h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; align-items: baseline; font-size: 1.6rem; line-height: 1.3; }
+.blatt article { margin-top: 2.8rem; scroll-margin-top: 2rem; }
+.blatt article > p { margin-top: 0.4rem; }
+.blatt .g-ort, .blatt .g-fakt { font-size: 1.0625rem; }
+.blatt dl { margin-top: 0.8rem; font-size: 1.0625rem; }
+.blatt dl div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; }
+#tiefen { inset: 0 auto 0 0; width: min(31rem, 100vw); }
+#tiefen li a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.55rem; font-size: 1.6rem; text-decoration: none; }
+#tiefen li a span { font-size: 1.0625rem; }
+#tiefen li a:hover, #tiefen li a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+#tiefen .wie-link { margin-top: 1.6rem; min-height: 44px; }
+
+/* ── Schmal: eigene Aufteilung, Wasser oben, Wort unten ───── */
+@media (max-width: 47.99rem), (max-aspect-ratio: 1/1) {
+  :root { --wort: clamp(2.7rem, 15vw, 7rem); --satz: clamp(2.1rem, 9vw, 4rem); }
+  #kopf { padding-top: calc(0.7rem + env(safe-area-inset-top)); }
+  #t-werte { display: none; }
+  #t-meter { font-size: 1.35rem; }
+  #kopf { gap: 0.8rem; }
+  .kopf-rechts { gap: 1rem; font-size: 1rem; }
+  .lang { display: none; }
+  .kurz { display: inline; }
+  .auftakt { width: auto; max-width: none; right: var(--rand); top: 11svh; }
+  h1 { font-size: clamp(2.3rem, 10.2vw, 5rem); }
+  .ar.gross { font-size: clamp(2.1rem, 8.6vw, 4.2rem); }
+  .auftakt .ar { margin-top: 0.4rem; width: fit-content; margin-left: auto; font-size: clamp(1.7rem, 8vw, 4rem); }
+  .kapitel { width: auto; margin-inline: var(--rand); }
+  .kapitel h2 { width: auto; }
+  .kapitel > p { font-size: 1.42rem; margin-top: 1rem; }
+  .wasser #sonne { padding-top: 66lvh; }
+  .wasser #daemmerung { padding-top: 70lvh; }
+  .wasser #mitternacht { padding-top: 158lvh; }
+  .wasser #abgrund { padding-top: 186lvh; }
+  .wasser #graben { padding-top: 146lvh; }
+  .wasser #grund { padding-top: 48lvh; min-height: 150lvh; }
+  .frage-kopf { grid-template-columns: 1fr; }
+  .frage-kopf .ar { font-size: calc(var(--satz) * 0.96); }
+  .wahl { margin-top: 2.4rem; gap: 1.5rem; }
+  .wahl > li { grid-template-columns: 1fr; }
+  .wahl > li ul { display: block; margin-top: 0.2rem; }
+  .wahl a { grid-template-columns: 1fr auto; align-items: center; min-height: 44px; }
+  .w-de, .wahl .w-ar { font-size: 1.5rem; line-height: 1.3; }
+  .wasser #koerper { height: auto; }
+  .wasser .koerper-buehne { position: static; height: auto; padding: 9svh var(--rand) 30svh; }
+  .koerper-kopf, .regionen, .anmerkung { position: static; width: auto; }
+  .koerper-kopf .ar { display: none; }
+  .regionen { margin-top: 74svh; gap: 1.6rem; }
+  .regionen button { justify-content: space-between; width: 100%; font-size: 1.45rem; }
+  .anmerkung { margin-top: 1.6rem; }
+  .wasser #ende { min-height: 150lvh; }
+  .abspann { font-size: 1rem; gap: 0.7rem; }
+  .antwort-namen { display: grid; gap: 0; }
+  .antwort-namen h2, .antwort-namen .ar { font-size: clamp(2.7rem, 13vw, 6rem); }
+  #antwort-text { font-size: 1.5rem; }
+  .klein { font-size: 1rem; }
+}
+
+/* ── Quer gehaltenes Telefon und sehr flache Fenster ──────── */
+@media (max-height: 35rem) and (min-aspect-ratio: 1/1) {
+  :root { --wort: clamp(2.6rem, 8vw, 4.4rem); --satz: 1.9rem; }
+  html { font-size: 1.0625rem; }
+  .auftakt { top: 17vh; }
+  h1 { font-size: 2.2rem; }
+  .auftakt .ar { font-size: 1.75rem; margin-top: 0.3rem; white-space: nowrap; }
+  .kapitel > p { font-size: 1.3rem; margin-top: 0.8rem; }
+  .wasser #koerper { height: auto; }
+  .wasser .koerper-buehne { position: static; height: auto; padding: 14vh 0 60vh; }
+  .koerper-kopf, .regionen, .anmerkung { position: static; margin-left: var(--rand); }
+  .regionen { margin-top: 24vh; }
+  .anmerkung { margin-top: 1.4rem; }
+  .antwort-namen h2, .antwort-namen .ar { font-size: 2.7rem; }
+  #antwort-text { font-size: 1.35rem; }
+  .klein { font-size: 1rem; margin-top: 0.4rem; }
+}
+
+/* ── Ohne WebGL oder JavaScript: Standbilder und Lesefluss ── */
+.still #wasser { display: none; }
+.still #kopf { position: static; background: var(--himmel); color: var(--tinte); padding-bottom: 1rem; }
+.still #kopf .messer { display: none; }
+.still main > section { display: grid; align-content: end; min-height: 100vh; padding-block: 6rem; background: var(--meso) center / cover no-repeat; }
+.still #oberflaeche { background: var(--himmel) url(bilder/wasserlinie.webp) center / cover; align-content: start; }
+.still .auftakt { position: static; margin-left: var(--rand); }
+.still .hinweis, .still .nur-wasser, .still #begleitung { display: none; }
+.still #sonne { background-color: var(--epi); background-image: url(bilder/sonne.webp); }
+.still #daemmerung { background-image: url(bilder/daemmerung.webp); }
+.still #mitternacht { background-color: var(--bathy); background-image: url(bilder/mitternacht.webp); }
+.still #abgrund { background-color: var(--abysso); background-image: url(bilder/abgrund.webp); }
+.still #graben, .still #grund { background-color: var(--hadal); }
+.still #grund { background-image: url(bilder/grund.webp); }
+.still #aufstieg { display: none; }
+.still #koerper { background-color: var(--epi); background-image: url(bilder/koerper.webp); }
+.still .koerper-kopf, .still .regionen, .still .anmerkung { position: static; margin: 0 var(--rand) 1.5rem; }
+.still #ende { min-height: 0; background: var(--epi); }
+.still #gefuehle { display: block; position: static; width: auto; height: auto; }
+.still #gefuehle article { max-width: 42rem; }
+.still #gefuehle .blatt-zu { display: none; }
+@media print { #wasser, #kopf { display: none; } }

@@ -141,9 +141,9 @@ window.OCEAN_DATA = {
 
 /* Extended poetic emotion model — 24 emotions across 5 zones and 3 body regions.
    bodyRegion: face_neck | chest | abdomen  (poetisch-symbolisch, keine medizinische Aussage).
-   info: key of the drawn animal in OCEAN_DATA.info that embodies it.
-   place: emotions without a drawn animal get a small generated being in their lead zone.
-   The full tree, not a reduced subset (ozean-koerper branch). */
+   info: key of an animal in OCEAN_DATA.info that belongs to it.
+   motion, intensity: how the water moves in this state; the law itself is gefuehl() in js/shader.js.
+   After a change run `node werkzeug/inhalt.mjs`, it writes the texts into index.html. */
 window.OCEAN_DATA.emotionTree = [
   // ── Sonnenzone · Öffnung ──────────────────────────────────────────
   { id: 'leichtigkeit', info: 'turtle',
@@ -153,19 +153,19 @@ window.OCEAN_DATA.emotionTree = [
     text: 'Was trägt, ohne zu greifen.',
     sea: 'Phytoplankton erzeugt rund die Hälfte des Sauerstoffs der Erde.' },
 
-  { id: 'neugier', place: { kind: 'fish', n: 2, top: '30%', left: '34%' },
+  { id: 'neugier', 
     de: 'Neugier', ar: 'فضول',
     family: 'Öffnung', zone: 'epi', bodyRegion: 'face_neck',
     creature: 'silbrige Fische', motion: 'kurze Annäherung', intensity: 0.4,
     text: 'Der erste Blick, bevor das Urteil kommt.' },
 
-  { id: 'freude', place: { kind: 'jelly', n: 1, top: '52%', left: '84%' },
+  { id: 'freude', 
     de: 'Freude', ar: 'فرح',
     family: 'Öffnung', zone: 'epi', bodyRegion: 'face_neck',
     creature: 'Rippenquallen', motion: 'pulsierende Offenheit', intensity: 0.45,
     text: 'Licht, das sich selbst genügt.' },
 
-  { id: 'heiterkeit', place: { kind: 'fish', n: 7, top: '84%', left: '68%' },
+  { id: 'heiterkeit', 
     de: 'Heiterkeit', ar: 'بهجة',
     family: 'Öffnung', zone: 'epi', bodyRegion: 'face_neck',
     creature: 'Sardinenspirale', motion: 'ruhige Kreisbewegung', intensity: 0.3,
@@ -179,19 +179,19 @@ window.OCEAN_DATA.emotionTree = [
     sea: 'Schwärme können Millionen Individuen umfassen – und bewegen sich wie ein Körper.' },
 
   // ── Dämmerzone · Verinnerlichung & Verbindung ─────────────────────
-  { id: 'stille', place: { kind: 'jelly', n: 1, top: '34%', left: '82%' },
+  { id: 'stille', 
     de: 'Stille', ar: 'صمت',
     family: 'Verinnerlichung', zone: 'meso', bodyRegion: 'chest',
     creature: 'pulsierende Quallen', motion: 'langsame Atmung', intensity: 0.25,
     text: 'Nicht leer – leise.' },
 
-  { id: 'scham', place: { kind: 'fish', n: 5, top: '90%', left: '22%' },
+  { id: 'scham', 
     de: 'Scham', ar: 'خجل',
     family: 'Verinnerlichung', zone: 'meso', bodyRegion: 'face_neck',
     creature: 'zurückgezogene Schwärme', motion: 'Wegdrehen', intensity: 0.5,
     text: 'Das Gesicht, das sich verbergen will.' },
 
-  { id: 'melancholie', place: { kind: 'jelly', n: 1, top: '62%', left: '36%' },
+  { id: 'melancholie', 
     de: 'Melancholie', ar: 'حزن خفيف',
     family: 'Verinnerlichung', zone: 'meso', bodyRegion: 'chest',
     creature: 'langsam sinkende Qualle', motion: 'gleichmäßiges Sinken', intensity: 0.4,
@@ -204,7 +204,7 @@ window.OCEAN_DATA.emotionTree = [
     creature: 'Staatsquallen', motion: 'langes Ziehen', intensity: 0.55,
     text: 'Eine Linie zum Ort, der nicht mehr da ist.' },
 
-  { id: 'liebe', place: { kind: 'jelly', n: 2, top: '42%', left: '70%' },
+  { id: 'liebe', 
     de: 'Liebe', ar: 'حب',
     family: 'Verbindung', zone: 'meso', bodyRegion: 'chest',
     creature: 'umkreisende Staatsquallen', motion: 'gemeinsame Kreisbahn', intensity: 0.45,
@@ -235,7 +235,7 @@ window.OCEAN_DATA.emotionTree = [
     creature: 'schwere Qualle', motion: 'sinkendes Gewicht', intensity: 0.7,
     text: 'Das Loslassen, das Zeit braucht.' },
 
-  { id: 'schmerz', place: { kind: 'jelly', n: 1, top: '70%', left: '34%' },
+  { id: 'schmerz', 
     de: 'Schmerz', ar: 'ألم',
     family: 'Schwere', zone: 'bathy', bodyRegion: 'chest',
     creature: 'sich zusammenziehende Qualle', motion: 'Kontraktion', intensity: 0.75,
@@ -253,7 +253,7 @@ window.OCEAN_DATA.emotionTree = [
     creature: 'unruhiger Verband', motion: 'Auseinanderstreuen', intensity: 0.75,
     text: 'Bereit zur Flucht, auch wenn nichts verfolgt.' },
 
-  { id: 'wut', place: { kind: 'fish', n: 1, top: '93%', left: '30%' },
+  { id: 'wut', 
     de: 'Wut', ar: 'غضب',
     family: 'Schwere', zone: 'bathy', bodyRegion: 'abdomen',
     creature: 'gestaute Energie', motion: 'scharfe Richtungswechsel', intensity: 0.8,

@@ -3,17 +3,22 @@
 Übergeordnet: `~/Development/harness/AGENTS.md`. Dies hier ist die Projekt-Init: gilt für jede Session.
 **Zuerst lesen:** `MEMORY.md` – aktueller Arbeitsstand, Entscheidungen und nächste Schritte. Nach jeder Session aktualisieren.
 
-**Projekt:** "Der Baum — eine Reise in die Tiefe". Scrollytelling, Baum versinkt vom Wasserspiegel bis ins Challenger-Tief (10.935 m).
-**Stack (fix):** Vanilla HTML/CSS/JS, kein Build, kein Framework, keine neuen Abhängigkeiten.
+**Projekt:** "Der Baum, eine Reise in die Tiefe". Ein Ozean aus einem einzigen Schwarm von Tropfen, von der Wasserlinie bis ins Challenger-Tief (10.935 m). Gefühle sind Zustände des Wassers.
+**Stack (fix):** Vanilla HTML/CSS/JS (ES-Module), WebGL2 ohne Bibliothek, kein Build, kein Framework, keine Abhängigkeiten.
 **Start:** `python3 -m http.server 8765` → http://localhost:8765
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Struktur, Zonen, Lebewesen (SVG-Linienzeichnungen) |
-| `styles.css` | Tokens (Akzent, Zonenfarben), Gestaltung, Filmkorn, Responsive, Reduced Motion |
-| `tree.js` | Durchsichtiger Baum (prozedural, fester Seed), Blätter, Wurzeln, 1 Gefühl/Zone |
-| `app.js` | Scroll→Tiefe, Ozean-Canvas, Lichtabsorption, ROV-Lampe, HUD, Navigation, Modal |
-| `data.js` | Gefühle (DE/AR, eins pro Zone) + wissenschaftliche Fakten |
+| `data.js` | Quelle aller Gefühle (24, DE/AR, Zone, Körperregion, Bewegung) und Fakten; wird zur Laufzeit nicht geladen |
+| `index.html` | Struktur und Texte. Blöcke zwischen `<!-- inhalt:… -->` schreibt `werkzeug/inhalt.mjs`, nie von Hand ändern. `data-von`/`data-bis` = Tiefe je Abschnitt, `data-ruhig` = Text, vor dem das Wasser zurücktritt |
+| `ozean.css` | Zonenfarben als Variablen, Satz, eigene Aufteilung für Telefon hoch und quer, Fassung ohne WebGL (`.still`) |
+| `js/seite.js` | Verbindet Scrollstand, Hand, Gefühlswahl und Tiefenmesser mit dem Wasser; Standbilder bei reduzierter Bewegung |
+| `js/regie.js` | Dramaturgie: welche Form wann, wo und wie groß; Kamera; Licht, Druck, Temperatur |
+| `js/wasser.js` | WebGL-Laufzeit: Strömungsgitter, Simulation, Bild |
+| `js/shader.js` | GLSL. `form()` = Eigenbewegung der Formen, `gefuehl()` = die 24 Zustände |
+| `js/formen.js` | Worker, der Baum, Tiere, Raucher, Wurzeln und Mensch rechnet |
+| `werkzeug/inhalt.mjs` | Schreibt `data.js` in `index.html`, `--pruefen` vergleicht Texte, Tiefen, Druck, Temperatur |
+| `bilder/`, `schrift/` | Standbilder ohne WebGL, Schriften mit Lizenztexten |
 
 Branch `variant/fotos`: Alternative mit echten Fotos (Wikimedia/NOAA) statt SVG.
 
@@ -44,8 +49,8 @@ Licht, Farbe, Ton, Tempo und Textlänge dienen nur ihr.
 ## Qualität
 
 - `prefers-reduced-motion` respektiert, Kontrast AA, Tastatur-Nav, Mobile 390px = vollwertiges Erlebnis.
-- Performance: Bilder lazy + WebP/AVIF wo möglich, Canvas drosselt bei Tab-Wechsel, 60 fps, kein Layout-Shift.
-- Quellen/Lizenzen der Fotos sichtbar im Abspann.
+- Performance: 60 fps, Auflösung gedeckelt, Pause bei verborgenem Tab, keine DOM-Schreibzugriffe je Bild außer bei geändertem Text, kein Layout-Shift.
+- Quellen und Lizenzen in „Über diese Seite“ und `README.md`. Neue Fremdmedien nur mit geprüfter freier Lizenz.
 
 ## Arbeitsweise (Token sparen)
 
