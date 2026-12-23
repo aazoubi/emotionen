@@ -1,0 +1,928 @@
+{
+  "meta": {
+    "about": "Qurʾānic evidence for the 24 feelings. Not yet reviewed by a scholar. Verses were copied by script; check with: node belege/pruefen.mjs",
+    "checkedAt": "2026-12-23",
+    "arabic": {
+      "source": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net",
+      "licence": "https://tanzil.net/docs/text_license",
+      "copyright": "PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK\n====================================================================\nTanzil Quran Text (Uthmani, Version 1.1)\nCopyright (C) 2007-2026 Tanzil Project\nLicense: Creative Commons Attribution 3.0\nThis copy of the Quran text is carefully produced, highly\nverified and continuously monitored by a group of specialists\nat Tanzil Project.\nTERMS OF USE:\n- Permission is granted to copy and distribute verbatim copies\nof this text, but CHANGING IT IS NOT ALLOWED.\n- This Quran text can be used in any website or application,\nprovided that its source (Tanzil Project) is clearly indicated,\nand a link is made to tanzil.net to enable users to keep\ntrack of changes.\n- This copyright notice shall be included in all verbatim copies\nof the text, and shall be reproduced appropriately in all files\nderived from or containing substantial portion of this text.\nPlease check updates at: http://tanzil.net/updates/\n===================================================================="
+    },
+    "english": {
+      "key": "english_saheeh",
+      "title": "Saheeh International",
+      "publisher": "Noor International Center",
+      "source": "QuranEnc.com",
+      "version": "1.1.2",
+      "url": "https://quranenc.com/en/browse/english_saheeh",
+      "terms": "Unaltered including footnotes, name publisher and QuranEnc.com, show the version number, keep it up to date."
+    },
+    "attribution": "Arabic text: Tanzil Project (tanzil.net). English meaning: Saheeh International, Noor International Center, QuranEnc.com, version 1.1.2.",
+    "fields": {
+      "verse.excerpt": "Optional shorter passage, cut only at a point where the sense is complete. If shown, mark it as part of the verse and link the full verse.",
+      "source.type": "sabry = Amin Sabry himself links this verse to the feeling (or to the Arabic word named in the note). tafsir = classical commentary. scholarship = academic work (none used).",
+      "source.says": "Summary by the editor, not a quotation. source.quote is a literal passage.",
+      "sabry.place": "His own model of the body, taken from the map; not a statement of the Qurʾān.",
+      "candidates": "Verses that were considered and rejected. For a scholar, not for display."
+    }
+  },
+  "feelings": [
+    {
+      "id": "lightness",
+      "oldId": "leichtigkeit",
+      "arabicName": "خفّة",
+      "verse": {
+        "surah": 94,
+        "ayah": 2,
+        "surahName": "Ash-Sharh",
+        "arabic": "وَوَضَعْنَا عَنكَ وِزْرَكَ",
+        "english": "And We removed from you your burden[1945]",
+        "footnotes": "[1945] By forgiving any errors which you may have committed previously or might commit consequently. \"Burden\" can also refer to the anxiety experienced by the Prophet (ﷺ) at the beginning of his mission.",
+        "partial": false
+      },
+      "why": "The verse says that Allah took the Prophet's burden from him; the next verse describes it as a weight that had pressed upon his back.",
+      "context": "Allah speaks to the Prophet Muḥammad ﷺ. Most early commentators read the burden as sins that were forgiven; al-Baghawī also records the view that the load of prophethood was made lighter. The verse names the lifting of a load, not a feeling called lightness.",
+      "source": {
+        "type": "tafsir",
+        "author": "al-Baghawī",
+        "title": "Maʿālim al-Tanzīl",
+        "url": "https://quran.com/94:2/tafsirs/ar-tafsir-al-baghawi",
+        "locator": "on 94:2",
+        "quote": "خففنا عنك أعباء النبوة",
+        "says": "One of several views he lists: “We lightened for you the burdens of prophethood.” The view he lists first is past sins."
+      },
+      "support": [
+        {
+          "type": "sabry",
+          "author": "Amin Sabry (أمين صبري)",
+          "title": "أمسية تدبر (سورة الشرح) كاملة (video, 2014-12-05)",
+          "url": "https://www.youtube.com/watch?v=mp1yFdkQWuI&t=1395s",
+          "locator": "0:23:15–0:23:37",
+          "text": "automatic Arabic captions, not proofread",
+          "says": "Reads the burden (wizr) as a load a person carries, put down so that the load becomes lighter. He does not call this a feeling of lightness."
+        }
+      ],
+      "confidence": "medium",
+      "sabry": {
+        "place": null,
+        "verse": "94:2",
+        "note": "Not on his map. He explains 94:2 as putting down a load, but does not link it to a feeling called lightness."
+      }
+    },
+    {
+      "id": "curiosity",
+      "oldId": "neugier",
+      "arabicName": "فضول",
+      "verse": null,
+      "reason": "The Qurʾān has no word for curiosity as a feeling. Verses about wanting to know speak of something else: Abraham asks to see so that his heart is at rest (2:260), Moses asks to be taught (18:66).",
+      "candidates": [
+        "2:260",
+        "18:66"
+      ],
+      "source": null,
+      "confidence": null,
+      "sabry": {
+        "place": null,
+        "verse": null,
+        "note": "Not on his map. No verse that Sabry himself cites for this feeling was found in the texts checked."
+      }
+    },
+    {
+      "id": "joy",
+      "oldId": "freude",
+      "arabicName": "فرح",
+      "verse": {
+        "surah": 10,
+        "ayah": 58,
+        "surahName": "Yunus",
+        "arabic": "قُلْ بِفَضْلِ ٱللَّهِ وَبِرَحْمَتِهِۦ فَبِذَٰلِكَ فَلْيَفْرَحُوا۟ هُوَ خَيْرٌ مِّمَّا يَجْمَعُونَ",
+        "english": "Say, \"In the bounty of Allāh and in His mercy - in that let them rejoice; it is better than what they accumulate.\"",
+        "footnotes": null,
+        "partial": false
+      },
+      "why": "The verse tells people to rejoice in the bounty and mercy of Allah, using the Arabic word for joy (faraḥ).",
+      "context": "The Prophet ﷺ is told to say this. The commentators explain bounty and mercy as the Qurʾān, faith and Islam, and contrast them with collected wealth. It is joy in guidance, not joy in general; elsewhere (28:76) exultant joy is blamed.",
+      "source": {
+        "type": "tafsir",
+        "author": "Ibn Kathir",
+        "title": "Tafsīr al-Qurʾān al-ʿAẓīm",
+        "url": "https://quran.com/10:58/tafsirs/ar-tafsir-ibn-kathir",
+        "locator": "on 10:58",
+        "quote": "بهذا الذي جاءهم من الله من الهدى ودين الحق فليفرحوا",
+        "says": "Let them rejoice in the guidance and the true religion that came to them from Allah."
+      },
+      "confidence": "high",
+      "sabry": {
+        "place": {
+          "label": "الفرح",
+          "region": "belly",
+          "url": "https://thetree.aminsabry.net/"
+        },
+        "verse": null,
+        "note": "No verse that Sabry himself cites for this feeling was found in the texts checked."
+      }
+    },
+    {
+      "id": "playfulness",
+      "oldId": "heiterkeit",
+      "arabicName": "بهجة",
+      "verse": null,
+      "reason": "No verse praises or describes playfulness as a feeling. The Arabic word bahja (delight) appears for gardens that please the eye (27:60), not for a mood of people. The word maraḥ is used for walking about in arrogance (17:37), and in 12:12 play is the pretext of Joseph's brothers.",
+      "candidates": [
+        "27:60"
+      ],
+      "source": null,
+      "confidence": null,
+      "sabry": {
+        "place": {
+          "label": "المَرح",
+          "region": "belly",
+          "url": "https://thetree.aminsabry.net/",
+          "note": "His label is maraḥ (exuberance, playfulness), not bahja."
+        },
+        "verse": null,
+        "note": "No verse that Sabry himself cites for this feeling was found in the texts checked."
+      }
+    },
+    {
+      "id": "excitement",
+      "oldId": "begeisterung",
+      "arabicName": "حماس",
+      "verse": null,
+      "reason": "The word ḥamās does not occur in the Qurʾān. The nearest verses speak of hastening to good deeds (21:90) or of Moses hurrying to his Lord (20:84). That is zeal in worship, not excitement.",
+      "candidates": [
+        "21:90",
+        "20:84"
+      ],
+      "source": null,
+      "confidence": null,
+      "sabry": {
+        "place": null,
+        "verse": null,
+        "note": "Not on his map. No verse that Sabry himself cites for this feeling was found in the texts checked."
+      }
+    },
+    {
+      "id": "stillness",
+      "oldId": "stille",
+      "arabicName": "صمت",
+      "verse": {
+        "surah": 48,
+        "ayah": 4,
+        "surahName": "Al-Fath",
+        "arabic": "هُوَ ٱلَّذِىٓ أَنزَلَ ٱلسَّكِينَةَ فِى قُلُوبِ ٱلْمُؤْمِنِينَ لِيَزْدَادُوٓا۟ إِيمَٰنًا مَّعَ إِيمَٰنِهِمْ ۗ وَلِلَّهِ جُنُودُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ وَكَانَ ٱللَّهُ عَلِيمًا حَكِيمًا",
+        "english": "It is He who sent down tranquility into the hearts of the believers that they would increase in faith along with their [present] faith. And to Allāh belong the soldiers of the heavens and the earth, and ever is Allāh Knowing and Wise.",
+        "footnotes": null,
+        "partial": false,
+        "excerpt": {
+          "arabic": "هُوَ ٱلَّذِىٓ أَنزَلَ ٱلسَّكِينَةَ فِى قُلُوبِ ٱلْمُؤْمِنِينَ لِيَزْدَادُوٓا۟ إِيمَٰنًا مَّعَ إِيمَٰنِهِمْ",
+          "english": "It is He who sent down tranquility into the hearts of the believers that they would increase in faith along with their [present] faith.",
+          "partial": true
+        }
+      },
+      "why": "The verse says that Allah sent tranquillity (sakīna) down into the hearts of the believers; the Arabic word comes from the root for being still.",
+      "context": "Revealed about the believers at al-Ḥudaybiya, a tense moment before a truce. It speaks of inner calm given by Allah, not of silence, which is what the Arabic name ṣamt means.",
+      "source": {
+        "type": "sabry",
+        "author": "Amin Sabry (أمين صبري)",
+        "title": "تجربة نزول السكينة وأشجار البيانات (video, 2018-06-03)",
+        "url": "https://www.youtube.com/watch?v=sF5Eg7nmN50&t=248s",
+        "locator": "0:04:08–0:04:29",
+        "text": "automatic Arabic captions, not proofread",
+        "says": "Quotes the verse and explains sakīna as something that descends into the heart and stills restless movement. In a 2025 video (jOI82_LN9qA, 1:06:07) he calls it a feeling that must come from outside."
+      },
+      "support": [
+        {
+          "type": "tafsir",
+          "author": "al-Saʿdī",
+          "title": "Taysīr al-Karīm al-Raḥmān",
+          "url": "https://quran.com/48:4/tafsirs/ar-tafseer-al-saddi",
+          "locator": "on 48:4",
+          "quote": "وهي السكون والطمأنينة",
+          "says": "Sakīna is stillness and calm, and firmness when unsettling trials come."
+        }
+      ],
+      "confidence": "medium",
+      "sabry": {
+        "place": null,
+        "verse": "48:4",
+        "note": "Neither ṣamt nor sakīna is on his map; close to it is الاطمئنان (chest)."
+      }
+    },
+    {
+      "id": "shame",
+      "oldId": "scham",
+      "arabicName": "خجل",
+      "verse": {
+        "surah": 28,
+        "ayah": 25,
+        "surahName": "Al-Qasas",
+        "arabic": "فَجَآءَتْهُ إِحْدَىٰهُمَا تَمْشِى عَلَى ٱسْتِحْيَآءٍ قَالَتْ إِنَّ أَبِى يَدْعُوكَ لِيَجْزِيَكَ أَجْرَ مَا سَقَيْتَ لَنَا ۚ فَلَمَّا جَآءَهُۥ وَقَصَّ عَلَيْهِ ٱلْقَصَصَ قَالَ لَا تَخَفْ ۖ نَجَوْتَ مِنَ ٱلْقَوْمِ ٱلظَّٰلِمِينَ",
+        "english": "Then one of the two women came to him walking with shyness. She said, \"Indeed, my father invites you that he may reward you for having watered for us.\" So when he came to him[1099] and related to him the story, he said, \"Fear not. You have escaped from the wrongdoing people.\"",
+        "footnotes": "[1099] Prophet Shuʿayb, the father of the two women.",
+        "partial": false,
+        "excerpt": {
+          "arabic": "فَجَآءَتْهُ إِحْدَىٰهُمَا تَمْشِى عَلَى ٱسْتِحْيَآءٍ",
+          "english": "Then one of the two women came to him walking with shyness.",
+          "partial": true
+        }
+      },
+      "why": "The verse describes a young woman who comes to Moses “walking with shyness”; al-Ṭabarī explains that she covered her face with her garment.",
+      "context": "One of the two women of Madyan invites Moses to her father. The shyness (istiḥyāʾ) is a praised quality here. It is not shame over something wrong.",
+      "source": {
+        "type": "tafsir",
+        "author": "al-Ṭabarī",
+        "title": "Jāmiʿ al-Bayān",
+        "url": "https://quran.com/28:25/tafsirs/ar-tafsir-al-tabari",
+        "locator": "on 28:25",
+        "quote": "قد سترت وجهها بثوبها",
+        "says": "She came shy before Moses, having covered her face with her garment."
+      },
+      "confidence": "medium",
+      "sabry": {
+        "place": {
+          "label": "شعور الحياء",
+          "region": "face",
+          "url": "https://thetree.aminsabry.net/"
+        },
+        "verse": null,
+        "note": "In the map video (yGyuwuxWVLQ, 0:12:20) he says that shyness shows in the face. No verse that Sabry himself cites for this feeling was found in the texts checked."
+      }
+    },
+    {
+      "id": "melancholy",
+      "oldId": "melancholie",
+      "arabicName": "حزن خفيف",
+      "verse": null,
+      "reason": "The Qurʾān speaks of grief, not of a light, lingering sadness. The form ḥazan (9:92, 28:8, 35:34) is there, but the commentaries read on 9:92 and 35:34 do not describe it as a lighter grief.",
+      "candidates": [
+        "35:34",
+        "9:92",
+        "28:8"
+      ],
+      "source": null,
+      "confidence": null,
+      "sabry": {
+        "place": {
+          "label": "الحَزن",
+          "region": "belly",
+          "url": "https://thetree.aminsabry.net/",
+          "note": "In the map video (yGyuwuxWVLQ, 0:17:23) he calls ḥazan a milder form of ḥuzn. That is his own distinction."
+        },
+        "verse": null,
+        "note": "No verse that Sabry himself cites for this feeling was found in the texts checked."
+      }
+    },
+    {
+      "id": "longing",
+      "oldId": "sehnsucht",
+      "arabicName": "حنين",
+      "verse": {
+        "surah": 12,
+        "ayah": 84,
+        "surahName": "Yusuf",
+        "arabic": "وَتَوَلَّىٰ عَنْهُمْ وَقَالَ يَٰٓأَسَفَىٰ عَلَىٰ يُوسُفَ وَٱبْيَضَّتْ عَيْنَاهُ مِنَ ٱلْحُزْنِ فَهُوَ كَظِيمٌ",
+        "english": "And he turned away from them and said, \"Oh, my sorrow over Joseph,\" and his eyes became white[614] from grief, for he was [of that] a suppressor.[615]",
+        "footnotes": "[614] i.e., he lost his sight.\n[615] He did not express the extent of his grief or his anger at what he suspected his sons had done but was patient, depending only upon Allāh for help.",
+        "partial": false
+      },
+      "why": "Jacob turns away and calls out for his lost son Joseph; al-Saʿdī says that an old grief and a lasting longing came to the surface.",
+      "context": "Jacob has just lost a second son and thinks of the first. The verse itself names sorrow and grief; the word longing comes from the commentary.",
+      "source": {
+        "type": "tafsir",
+        "author": "al-Saʿdī",
+        "title": "Taysīr al-Karīm al-Raḥmān",
+        "url": "https://quran.com/12:84/tafsirs/ar-tafseer-al-saddi",
+        "locator": "on 12:84",
+        "quote": "ظهر منه ما كمن من الهم القديم والشوق المقيم",
+        "says": "What had been hidden in him came out: the old sorrow and the lasting longing."
+      },
+      "confidence": "medium",
+      "sabry": {
+        "place": null,
+        "verse": null,
+        "note": "Not on his map. No verse that Sabry himself cites for this feeling was found in the texts checked."
+      }
+    },
+    {
+      "id": "love",
+      "oldId": "liebe",
+      "arabicName": "حب",
+      "verse": {
+        "surah": 30,
+        "ayah": 21,
+        "surahName": "Ar-Rum",
+        "arabic": "وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَـَٔايَٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ",
+        "english": "And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought.",
+        "footnotes": null,
+        "partial": false
+      },
+      "why": "The verse counts it among the signs of Allah that He placed affection and mercy between spouses; Ibn Kathīr explains affection (mawadda) as love.",
+      "context": "About husband and wife. The word is mawadda, not ḥubb.",
+      "source": {
+        "type": "tafsir",
+        "author": "Ibn Kathir",
+        "title": "Tafsīr al-Qurʾān al-ʿAẓīm",
+        "url": "https://quran.com/30:21/tafsirs/ar-tafsir-ibn-kathir",
+        "locator": "on 30:21",
+        "quote": "مودة : وهي المحبة",
+        "says": "Mawadda means love, and raḥma means tenderness."
+      },
+      "confidence": "high",
+      "sabry": {
+        "place": {
+          "label": "الحب",
+          "region": "chest",
+          "url": "https://thetree.aminsabry.net/"
+        },
+        "verse": null,
+        "note": "He quotes 30:21 when speaking about the values of marriage (jmEc0fGhpXM, 0:15:15), not as evidence for the feeling of love. His 2017 video on love has no captions and was not evaluated."
+      }
+    },
+    {
+      "id": "compassion",
+      "oldId": "mitgefuehl",
+      "arabicName": "تعاطف",
+      "verse": {
+        "surah": 3,
+        "ayah": 159,
+        "surahName": "Ali 'Imran",
+        "arabic": "فَبِمَا رَحْمَةٍ مِّنَ ٱللَّهِ لِنتَ لَهُمْ ۖ وَلَوْ كُنتَ فَظًّا غَلِيظَ ٱلْقَلْبِ لَٱنفَضُّوا۟ مِنْ حَوْلِكَ ۖ فَٱعْفُ عَنْهُمْ وَٱسْتَغْفِرْ لَهُمْ وَشَاوِرْهُمْ فِى ٱلْأَمْرِ ۖ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى ٱللَّهِ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُتَوَكِّلِينَ",
+        "english": "So by mercy from Allāh, [O Muḥammad], you were lenient with them. And if you had been rude [in speech] and harsh in heart, they would have disbanded from about you. So pardon them and ask forgiveness for them and consult them in the matter. And when you have decided, then rely upon Allāh. Indeed, Allāh loves those who rely [upon Him].",
+        "footnotes": null,
+        "partial": false,
+        "excerpt": {
+          "arabic": "فَبِمَا رَحْمَةٍ مِّنَ ٱللَّهِ لِنتَ لَهُمْ ۖ وَلَوْ كُنتَ فَظًّا غَلِيظَ ٱلْقَلْبِ لَٱنفَضُّوا۟ مِنْ حَوْلِكَ",
+          "english": "So by mercy from Allāh, [O Muḥammad], you were lenient with them. And if you had been rude [in speech] and harsh in heart, they would have disbanded from about you.",
+          "partial": true
+        }
+      },
+      "why": "The verse says that by mercy from Allah the Prophet was gentle with his companions, and that a harsh heart would have driven them away.",
+      "context": "Addressed to the Prophet Muḥammad ﷺ about his companions. The word is mercy (raḥma), and it comes from Allah; the modern word taʿāṭuf does not occur.",
+      "source": {
+        "type": "sabry",
+        "author": "Amin Sabry (أمين صبري)",
+        "title": "اكتشاف القرن | الخريطة المُعجزة (video, 2026-11-03)",
+        "url": "https://www.youtube.com/watch?v=yGyuwuxWVLQ&t=663s",
+        "locator": "0:11:03–0:12:07",
+        "text": "English subtitles published with the video",
+        "says": "Quotes the verse for the feeling of mercy, which he places in the trunk of the tree."
+      },
+      "support": [
+        {
+          "type": "tafsir",
+          "author": "al-Saʿdī",
+          "title": "Taysīr al-Karīm al-Raḥmān",
+          "url": "https://quran.com/3:159/tafsirs/ar-tafseer-al-saddi",
+          "locator": "on 3:159",
+          "quote": "وترققت عليهم",
+          "says": "By Allah's mercy you were gentle and tender with them."
+        }
+      ],
+      "confidence": "high",
+      "sabry": {
+        "place": {
+          "label": "شعور الرحمة",
+          "region": "trunk",
+          "url": "https://thetree.aminsabry.net/",
+          "note": "Listed with the face labels on the map; in the video he places it in the trunk."
+        },
+        "verse": "3:159",
+        "note": "He speaks of mercy, not of taʿāṭuf. The title of a 2019 video (fF5Rojqjjis) says that taʿāṭuf harms people; it has no captions and was not evaluated."
+      }
+    },
+    {
+      "id": "belonging",
+      "oldId": "verbundenheit",
+      "arabicName": "ترابط",
+      "verse": {
+        "surah": 8,
+        "ayah": 63,
+        "surahName": "Al-Anfal",
+        "arabic": "وَأَلَّفَ بَيْنَ قُلُوبِهِمْ ۚ لَوْ أَنفَقْتَ مَا فِى ٱلْأَرْضِ جَمِيعًا مَّآ أَلَّفْتَ بَيْنَ قُلُوبِهِمْ وَلَٰكِنَّ ٱللَّهَ أَلَّفَ بَيْنَهُمْ ۚ إِنَّهُۥ عَزِيزٌ حَكِيمٌ",
+        "english": "And brought together their hearts. If you had spent all that is in the earth, you could not have brought their hearts together; but Allāh brought them together. Indeed, He is Exalted in Might and Wise.",
+        "footnotes": null,
+        "partial": false
+      },
+      "why": "The verse says that Allah brought people's hearts together, which no wealth on earth could have done.",
+      "context": "About the first Muslims of Madina, the tribes al-Aws and al-Khazraj, who had been enemies. A specific event, not a general promise.",
+      "source": {
+        "type": "tafsir",
+        "author": "al-Baghawī",
+        "title": "Maʿālim al-Tanzīl",
+        "url": "https://quran.com/8:63/tafsirs/ar-tafsir-al-baghawi",
+        "locator": "on 8:63",
+        "quote": "فصيرهم الله إخوانا بعد أن كانوا أعداء",
+        "says": "Allah made them brothers after they had been enemies."
+      },
+      "confidence": "high",
+      "sabry": {
+        "place": {
+          "label": "الألفة",
+          "region": "chest",
+          "url": "https://thetree.aminsabry.net/",
+          "note": "The label comes from the same root as the verb in 8:63. A second label, الارتباط (bonding), is in the lower belly."
+        },
+        "verse": null,
+        "note": "No verse that Sabry himself cites for this feeling was found in the texts checked."
+      }
+    },
+    {
+      "id": "loneliness",
+      "oldId": "einsamkeit",
+      "arabicName": "وحدة",
+      "verse": {
+        "surah": 21,
+        "ayah": 89,
+        "surahName": "Al-Anbya",
+        "arabic": "وَزَكَرِيَّآ إِذْ نَادَىٰ رَبَّهُۥ رَبِّ لَا تَذَرْنِى فَرْدًا وَأَنتَ خَيْرُ ٱلْوَٰرِثِينَ",
+        "english": "And [mention] Zechariah, when he called to his Lord, \"My Lord, do not leave me alone [with no heir], while You are the best of inheritors.\"",
+        "footnotes": null,
+        "partial": false
+      },
+      "why": "Zechariah asks his Lord not to leave him alone; al-Baghawī explains the word as being alone, without a child.",
+      "context": "A prayer of the prophet Zechariah in old age. He asks for a child and heir. It is about being without family, not about loneliness in general.",
+      "source": {
+        "type": "tafsir",
+        "author": "al-Baghawī",
+        "title": "Maʿālim al-Tanzīl",
+        "url": "https://quran.com/21:89/tafsirs/ar-tafsir-al-baghawi",
+        "locator": "on 21:89",
+        "quote": "وحيدا لا ولد لي",
+        "says": "Alone, with no child."
+      },
+      "confidence": "medium",
+      "sabry": {
+        "place": {
+          "label": "الوحدة",
+          "region": "chest",
+          "url": "https://thetree.aminsabry.net/"
+        },
+        "verse": null,
+        "note": "No verse that Sabry himself cites for this feeling was found in the texts checked."
+      }
+    },
+    {
+      "id": "grief",
+      "oldId": "trauer",
+      "arabicName": "حزن",
+      "verse": {
+        "surah": 12,
+        "ayah": 86,
+        "surahName": "Yusuf",
+        "arabic": "قَالَ إِنَّمَآ أَشْكُوا۟ بَثِّى وَحُزْنِىٓ إِلَى ٱللَّهِ وَأَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ",
+        "english": "He said, \"I only complain of my suffering and my grief to Allāh, and I know from Allāh that which you do not know.",
+        "footnotes": null,
+        "partial": false
+      },
+      "why": "Jacob names his grief and says that he brings it only to Allah.",
+      "context": "Jacob answers his sons after the loss of Joseph and Joseph's brother.",
+      "source": {
+        "type": "tafsir",
+        "author": "al-Baghawī",
+        "title": "Maʿālim al-Tanzīl",
+        "url": "https://quran.com/12:86/tafsirs/ar-tafsir-al-baghawi",
+        "locator": "on 12:86",
+        "quote": "والبث : أشد الحزن",
+        "says": "The first word (bathth) means the most intense grief."
+      },
+      "confidence": "high",
+      "sabry": {
+        "place": {
+          "label": "الحُزن",
+          "region": "belly",
+          "url": "https://thetree.aminsabry.net/"
+        },
+        "verse": "10:62",
+        "note": "For grief he cites “no fear … nor will they grieve” together with fear (article on the tree; jOI82_LN9qA, 1:06:07). See anxiety."
+      }
+    },
+    {
+      "id": "pain",
+      "oldId": "schmerz",
+      "arabicName": "ألم",
+      "verse": {
+        "surah": 21,
+        "ayah": 83,
+        "surahName": "Al-Anbya",
+        "arabic": "۞ وَأَيُّوبَ إِذْ نَادَىٰ رَبَّهُۥٓ أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ",
+        "english": "And [mention] Job, when he called to his Lord, \"Indeed, adversity has touched me, and You are the most merciful of the merciful.\"",
+        "footnotes": null,
+        "partial": false
+      },
+      "why": "Job calls to his Lord that harm has touched him; the commentators explain it as severe illness of the body and loss.",
+      "context": "A prayer of the prophet Job, answered in the next verse. The word is ḍurr (harm, affliction), not alam. The verse that does use the verb “to be in pain” (4:104) is about war.",
+      "source": {
+        "type": "tafsir",
+        "author": "al-Saʿdī",
+        "title": "Taysīr al-Karīm al-Raḥmān",
+        "url": "https://quran.com/21:83/tafsirs/ar-tafseer-al-saddi",
+        "locator": "on 21:83",
+        "quote": "فتقرح قروحا عظيمة ومكث مدة طويلة",
+        "says": "His body was covered with great sores, for a long time."
+      },
+      "confidence": "medium",
+      "sabry": {
+        "place": null,
+        "verse": null,
+        "note": "Alam is not on his map (nearest: الأذى, harm). A 2024 video on pain (QokISlZCLS8) names whole sūras, but no verse for the feeling."
+      }
+    },
+    {
+      "id": "shock",
+      "oldId": "schreck",
+      "arabicName": "ذعر",
+      "verse": {
+        "surah": 11,
+        "ayah": 74,
+        "surahName": "Hud",
+        "arabic": "فَلَمَّا ذَهَبَ عَنْ إِبْرَٰهِيمَ ٱلرَّوْعُ وَجَآءَتْهُ ٱلْبُشْرَىٰ يُجَٰدِلُنَا فِى قَوْمِ لُوطٍ",
+        "english": "And when the fright had left Abraham and the good tidings had reached him, he began to argue [i.e., plead] with Us[566] concerning the people of Lot.",
+        "footnotes": "[566] i.e., with Our angels.",
+        "partial": false
+      },
+      "why": "The verse says that the fright left Abraham, using a direct word for sudden fear (rawʿ).",
+      "context": "Abraham had become afraid of his guests because they did not eat; they were angels. The verse describes the moment after the shock and goes on to his plea for the people of Lot.",
+      "source": {
+        "type": "tafsir",
+        "author": "al-Ṭabarī",
+        "title": "Jāmiʿ al-Bayān",
+        "url": "https://quran.com/11:74/tafsirs/ar-tafsir-al-tabari",
+        "locator": "on 11:74",
+        "quote": "الروع \" : فهو الخوف",
+        "says": "Rawʿ means fear."
+      },
+      "confidence": "high",
+      "sabry": {
+        "place": {
+          "label": "الروع",
+          "region": "chest",
+          "url": "https://thetree.aminsabry.net/",
+          "note": "Next to it: الفزع (alarm), also chest."
+        },
+        "verse": null,
+        "note": "No verse that Sabry himself cites for this feeling was found in the texts checked."
+      }
+    },
+    {
+      "id": "anxiety",
+      "oldId": "angst",
+      "arabicName": "خوف",
+      "verse": {
+        "surah": 10,
+        "ayah": 62,
+        "surahName": "Yunus",
+        "arabic": "أَلَآ إِنَّ أَوْلِيَآءَ ٱللَّهِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ",
+        "english": "Unquestionably, [for] the allies of Allāh there will be no fear concerning them, nor will they grieve -",
+        "footnotes": null,
+        "partial": false
+      },
+      "why": "The verse says of those close to Allah that no fear will be upon them and that they will not grieve.",
+      "context": "A promise to the allies of Allah, whom the next verse describes as those who believe and are mindful of Him. Ibn Kathīr relates it to the Day of Resurrection. It speaks of the absence of fear, not of how fear feels, and must not be read as a reproach to anxious people.",
+      "source": {
+        "type": "sabry",
+        "author": "Amin Sabry (أمين صبري)",
+        "title": "المشاعر مرتبطة بالعرش | Your Emotions Are Connected to al-ʿArsh (video, 2025-06-18)",
+        "url": "https://www.youtube.com/watch?v=jOI82_LN9qA&t=3967s",
+        "locator": "1:06:07–1:07:39",
+        "text": "English subtitles published with the video",
+        "says": "Quotes “no fear … nor will they grieve” and asks why the feeling of fear always comes with grief. He gives no verse number; the wording without a connecting word is that of 10:62."
+      },
+      "support": [
+        {
+          "type": "sabry",
+          "author": "Amin Sabry (أمين صبري)",
+          "title": "شجرة المشاعر (article, 2026-10-16)",
+          "url": "https://www.aminsabry.net/%d8%b4%d8%ac%d8%b1%d8%a9-%d8%a7%d9%84%d9%85%d8%b4%d8%a7%d8%b9%d8%b1/",
+          "locator": "third example (مثال ثالث)",
+          "says": "Quotes the same words: fear belongs to the chest and to the unknown, sadness to the abdomen and to what has already happened."
+        },
+        {
+          "type": "tafsir",
+          "author": "Ibn Kathir",
+          "title": "Tafsīr al-Qurʾān al-ʿAẓīm",
+          "url": "https://quran.com/10:62/tafsirs/ar-tafsir-ibn-kathir",
+          "locator": "on 10:62",
+          "quote": "فيما يستقبلون من أهوال القيامة",
+          "says": "No fear for what lies ahead on the Day of Resurrection, no grief for what they left behind in this world."
+        }
+      ],
+      "confidence": "medium",
+      "sabry": {
+        "place": {
+          "label": "الخوف",
+          "region": "chest",
+          "url": "https://thetree.aminsabry.net/",
+          "note": "Anxiety in the narrower sense, القلق, is in the belly on his map."
+        },
+        "verse": "10:62",
+        "note": "Also in his article “The Tree of Emotions”: fear in the chest, sadness in the abdomen."
+      }
+    },
+    {
+      "id": "anger",
+      "oldId": "wut",
+      "arabicName": "غضب",
+      "verse": {
+        "surah": 42,
+        "ayah": 37,
+        "surahName": "Ash-Shuraa",
+        "arabic": "وَٱلَّذِينَ يَجْتَنِبُونَ كَبَٰٓئِرَ ٱلْإِثْمِ وَٱلْفَوَٰحِشَ وَإِذَا مَا غَضِبُوا۟ هُمْ يَغْفِرُونَ",
+        "english": "And those who avoid the major sins and immoralities, and when they are angry, they forgive,",
+        "footnotes": null,
+        "partial": false
+      },
+      "why": "The verse describes believers who forgive when they are angry.",
+      "context": "Part of a list of qualities of the believers. The verse takes anger for granted and praises what they do with it.",
+      "source": {
+        "type": "tafsir",
+        "author": "al-Baghawī",
+        "title": "Maʿālim al-Tanzīl",
+        "url": "https://quran.com/42:37/tafsirs/ar-tafsir-al-baghawi",
+        "locator": "on 42:37",
+        "quote": "يحلمون ويكظمون الغيظ ويتجاوزون",
+        "says": "They stay forbearing, hold back their rage and let it pass."
+      },
+      "confidence": "high",
+      "sabry": {
+        "place": {
+          "label": "الغضب",
+          "region": "chest",
+          "url": "https://thetree.aminsabry.net/"
+        },
+        "verse": null,
+        "note": "He says explicitly that anger is in the chest, not at the liver (yGyuwuxWVLQ, 0:20:27). No verse that Sabry himself cites for this feeling was found in the texts checked."
+      }
+    },
+    {
+      "id": "awe",
+      "oldId": "ehrfurcht",
+      "arabicName": "خشوع",
+      "verse": {
+        "surah": 23,
+        "ayah": 2,
+        "surahName": "Al-Mu'minun",
+        "arabic": "ٱلَّذِينَ هُمْ فِى صَلَاتِهِمْ خَٰشِعُونَ",
+        "english": "They who are during their prayer humbly intent",
+        "footnotes": null,
+        "partial": false
+      },
+      "why": "The verse describes believers in prayer with the word khushūʿ; Ibn Kathīr reports from Ibn ʿAbbās that it means “fearful and still”.",
+      "context": "Continues 23:1 (“Certainly will the believers have succeeded”). It is about prayer before Allah, not about awe at nature.",
+      "source": {
+        "type": "sabry",
+        "author": "Amin Sabry (أمين صبري)",
+        "title": "الصلاة | كيف تُصلي ركعة بخشوع الجبال (video, 2021-06-24)",
+        "url": "https://www.youtube.com/watch?v=p4Z0uuQ2G2w&t=753s",
+        "locator": "0:12:33–0:16:29",
+        "text": "automatic Arabic captions, not proofread",
+        "says": "Quotes the verse and calls khushūʿ one of the tender acts of the heart, explained as focus on one thing. In 2026 (xtzoFIYlFGg, 0:38:47) he counts khushūʿ among the feelings."
+      },
+      "support": [
+        {
+          "type": "tafsir",
+          "author": "Ibn Kathir",
+          "title": "Tafsīr al-Qurʾān al-ʿAẓīm",
+          "url": "https://quran.com/23:2/tafsirs/ar-tafsir-ibn-kathir",
+          "locator": "on 23:2",
+          "quote": "خائفون ساكنون",
+          "says": "Fearful and still."
+        }
+      ],
+      "confidence": "high",
+      "sabry": {
+        "place": {
+          "label": "الخشوع",
+          "region": "chest",
+          "url": "https://thetree.aminsabry.net/"
+        },
+        "verse": "23:2",
+        "note": "In his 2017 video on khushūʿ (rNmvbFLcxTQ, 0:12:42) he also cites 57:16."
+      }
+    },
+    {
+      "id": "wonder",
+      "oldId": "staunen",
+      "arabicName": "دهشة",
+      "verse": {
+        "surah": 11,
+        "ayah": 72,
+        "surahName": "Hud",
+        "arabic": "قَالَتْ يَٰوَيْلَتَىٰٓ ءَأَلِدُ وَأَنَا۠ عَجُوزٌ وَهَٰذَا بَعْلِى شَيْخًا ۖ إِنَّ هَٰذَا لَشَىْءٌ عَجِيبٌ",
+        "english": "She said, \"Woe to me![565] Shall I give birth while I am an old woman and this, my husband, is an old man? Indeed, this is an amazing thing!\"",
+        "footnotes": "[565] An expression of surprise and amazement.",
+        "partial": false
+      },
+      "why": "Abraham's wife is told that she will have a child in old age and calls it an amazing thing.",
+      "context": "Her answer to the angels. It is amazement at one piece of news. The word is ʿajīb, not dahsha.",
+      "source": {
+        "type": "tafsir",
+        "author": "Ibn Kathir",
+        "title": "Tafsīr al-Qurʾān al-ʿAẓīm",
+        "url": "https://quran.com/11:72/tafsirs/ar-tafsir-ibn-kathir",
+        "locator": "on 11:72",
+        "quote": "عند التعجب",
+        "says": "He explains her words and gestures as the way women expressed amazement."
+      },
+      "confidence": "high",
+      "sabry": {
+        "place": {
+          "label": "التعجب",
+          "region": "chest",
+          "url": "https://thetree.aminsabry.net/"
+        },
+        "verse": null,
+        "note": "No verse that Sabry himself cites for this feeling was found in the texts checked."
+      }
+    },
+    {
+      "id": "humility",
+      "oldId": "demut",
+      "arabicName": "تواضع",
+      "verse": {
+        "surah": 25,
+        "ayah": 63,
+        "surahName": "Al-Furqan",
+        "arabic": "وَعِبَادُ ٱلرَّحْمَٰنِ ٱلَّذِينَ يَمْشُونَ عَلَى ٱلْأَرْضِ هَوْنًا وَإِذَا خَاطَبَهُمُ ٱلْجَٰهِلُونَ قَالُوا۟ سَلَٰمًا",
+        "english": "And the servants of the Most Merciful are those who walk upon the earth easily,[1035] and when the ignorant address them [harshly], they say [words of] peace,[1036]",
+        "footnotes": "[1035] i.e., gently, with dignity but without arrogance.\n[1036] Or \"safety,\" i.e., words free from fault or evil.",
+        "partial": false
+      },
+      "why": "The verse describes the servants of the Most Merciful as those who walk gently on the earth; al-Baghawī explains this as being humble and not arrogant.",
+      "context": "Opens a longer list of qualities of the believers.",
+      "source": {
+        "type": "tafsir",
+        "author": "al-Baghawī",
+        "title": "Maʿālim al-Tanzīl",
+        "url": "https://quran.com/25:63/tafsirs/ar-tafsir-al-baghawi",
+        "locator": "on 25:63",
+        "quote": "بالسكينة والوقار متواضعين",
+        "says": "With calm and dignity, humble, not haughty."
+      },
+      "confidence": "high",
+      "sabry": {
+        "place": null,
+        "verse": null,
+        "note": "Tawāḍuʿ is not on his map. الهون (chest) is, but he explains it as something slight or easy. No verse that Sabry himself cites for this feeling was found in the texts checked."
+      }
+    },
+    {
+      "id": "gratitude",
+      "oldId": "dankbarkeit",
+      "arabicName": "امتنان",
+      "verse": {
+        "surah": 2,
+        "ayah": 172,
+        "surahName": "Al-Baqarah",
+        "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُلُوا۟ مِن طَيِّبَٰتِ مَا رَزَقْنَٰكُمْ وَٱشْكُرُوا۟ لِلَّهِ إِن كُنتُمْ إِيَّاهُ تَعْبُدُونَ",
+        "english": "O you who have believed, eat from the good [i.e., lawful] things which We have provided for you and be grateful to Allāh if it is [indeed] Him that you worship.",
+        "footnotes": null,
+        "partial": false
+      },
+      "why": "The verse asks the believers to eat of the good things given to them and to be grateful to Allah.",
+      "context": "Addressed to the believers, within rules about lawful food (2:173). The word is shukr, gratitude shown to Allah.",
+      "source": {
+        "type": "sabry",
+        "author": "Amin Sabry (أمين صبري)",
+        "title": "شجرة المشاعر | لماذا خرج آدم من الجنة بسبب شجرة؟ (video, 2026-10-16)",
+        "url": "https://www.youtube.com/watch?v=xtzoFIYlFGg&t=2623s",
+        "locator": "0:43:43–0:48:29",
+        "text": "English subtitles published with the video",
+        "says": "Quotes the verse and pairs good food (belly) with gratitude (chest)."
+      },
+      "support": [
+        {
+          "type": "tafsir",
+          "author": "Ibn Kathir",
+          "title": "Tafsīr al-Qurʾān al-ʿAẓīm",
+          "url": "https://quran.com/2:172/tafsirs/ar-tafsir-ibn-kathir",
+          "locator": "on 2:172",
+          "quote": "وأن يشكروه على ذلك",
+          "says": "Allah commands the believers to eat of the good things and to thank Him for them."
+        },
+        {
+          "type": "sabry",
+          "author": "Amin Sabry (أمين صبري)",
+          "title": "أسرار الشكر | الفرق بين الشكر والحمد (video, 2026-02-26)",
+          "url": "https://www.youtube.com/watch?v=sIFDSyFw1L8&t=1569s",
+          "locator": "0:26:09–0:26:29",
+          "text": "automatic Arabic captions, not proofread",
+          "says": "Quotes the end of the same verse: gratitude is the sign of worship."
+        }
+      ],
+      "confidence": "high",
+      "sabry": {
+        "place": {
+          "label": "الشكر",
+          "region": "chest",
+          "url": "https://thetree.aminsabry.net/"
+        },
+        "verse": "2:172",
+        "note": "He also cites 34:15 in the same video (0:49:10)."
+      }
+    },
+    {
+      "id": "trust",
+      "oldId": "vertrauen",
+      "arabicName": "ثقة",
+      "verse": {
+        "surah": 65,
+        "ayah": 3,
+        "surahName": "At-Talaq",
+        "arabic": "وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥٓ ۚ إِنَّ ٱللَّهَ بَٰلِغُ أَمْرِهِۦ ۚ قَدْ جَعَلَ ٱللَّهُ لِكُلِّ شَىْءٍ قَدْرًا",
+        "english": "And will provide for him from where he does not expect. And whoever relies upon Allāh - then He is sufficient for him. Indeed, Allāh will accomplish His purpose. Allāh has already set for everything a [decreed] extent.",
+        "footnotes": null,
+        "partial": false,
+        "excerpt": {
+          "arabic": "وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥٓ",
+          "english": "And whoever relies upon Allāh - then He is sufficient for him.",
+          "partial": true
+        }
+      },
+      "why": "The verse says that Allah is enough for whoever relies on Him; al-Saʿdī explains relying on Him as depending on Allah and trusting Him.",
+      "context": "Stands within rules on divorce, as encouragement in a hard time. It is trust in Allah (tawakkul), not trust between people.",
+      "source": {
+        "type": "sabry",
+        "author": "Amin Sabry (أمين صبري)",
+        "title": "شجرة المشاعر | لماذا خرج آدم من الجنة بسبب شجرة؟ (video, 2026-10-16)",
+        "url": "https://www.youtube.com/watch?v=xtzoFIYlFGg&t=2368s",
+        "locator": "0:39:28–0:40:11",
+        "text": "English subtitles published with the video",
+        "says": "Quotes the verse and says that tawakkul is not an action but a feeling."
+      },
+      "support": [
+        {
+          "type": "tafsir",
+          "author": "al-Saʿdī",
+          "title": "Taysīr al-Karīm al-Raḥmān",
+          "url": "https://quran.com/65:3/tafsirs/ar-tafseer-al-saddi",
+          "locator": "on 65:3",
+          "quote": "ويثق به في تسهيل ذلك",
+          "says": "Relying on Allah means depending on Him and trusting Him to make it easy."
+        },
+        {
+          "type": "sabry",
+          "author": "Amin Sabry (أمين صبري)",
+          "title": "أسرار التوكل | لماذا يحب الله المتوكلين بشكل خاص (video, 2022-06-09)",
+          "url": "https://www.youtube.com/watch?v=IqJ9THhxEFE&t=2460s",
+          "locator": "0:41:00–0:41:21",
+          "text": "automatic Arabic captions, not proofread",
+          "says": "Quotes the same verse in his video on tawakkul."
+        }
+      ],
+      "confidence": "high",
+      "sabry": {
+        "place": {
+          "label": "الثقة",
+          "region": "chest",
+          "url": "https://thetree.aminsabry.net/",
+          "note": "Tawakkul itself is not a label on the map."
+        },
+        "verse": "65:3",
+        "note": "He cites the verse for tawakkul (reliance on Allah), not for the label الثقة."
+      }
+    },
+    {
+      "id": "comfort",
+      "oldId": "trost",
+      "arabicName": "عزاء",
+      "verse": {
+        "surah": 28,
+        "ayah": 13,
+        "surahName": "Al-Qasas",
+        "arabic": "فَرَدَدْنَٰهُ إِلَىٰٓ أُمِّهِۦ كَىْ تَقَرَّ عَيْنُهَا وَلَا تَحْزَنَ وَلِتَعْلَمَ أَنَّ وَعْدَ ٱللَّهِ حَقٌّ وَلَٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ",
+        "english": "So We restored him to his mother that she might be content and not grieve and that she would know that the promise of Allāh is true. But most of them [i.e., the people] do not know.",
+        "footnotes": null,
+        "partial": false
+      },
+      "why": "The verse says that Moses was returned to his mother so that she might be comforted and not grieve.",
+      "context": "About the mother of Moses, who had put her child in the river. She is comforted because he comes back; it is not a promise that every loss is undone. The Arabic image is “that her eye might be cooled”; the word ʿazāʾ does not occur.",
+      "source": {
+        "type": "sabry",
+        "author": "Amin Sabry (أمين صبري)",
+        "title": "المشاعر مرتبطة بالعرش | Your Emotions Are Connected to al-ʿArsh (video, 2025-06-18)",
+        "url": "https://www.youtube.com/watch?v=jOI82_LN9qA&t=3196s",
+        "locator": "0:53:16–0:54:45",
+        "text": "English subtitles published with the video",
+        "says": "Quotes the verse as a sign that Allah cares for people's feelings. He does not use a word for comfort as the name of a feeling."
+      },
+      "support": [
+        {
+          "type": "tafsir",
+          "author": "al-Saʿdī",
+          "title": "Taysīr al-Karīm al-Raḥmān",
+          "url": "https://quran.com/28:13/tafsirs/ar-tafseer-al-saddi",
+          "locator": "on 28:13",
+          "quote": "آمنة مطمئنة، تفرح به",
+          "says": "She raised him safe and at peace, and took joy in him."
+        }
+      ],
+      "confidence": "medium",
+      "sabry": {
+        "place": null,
+        "verse": "28:13",
+        "note": "ʿAzāʾ is not on his map."
+      }
+    }
+  ]
+}
