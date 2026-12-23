@@ -16,9 +16,10 @@
 | `js/seite.js` | Verbindet Scrollstand, Hand, Gefühlswahl und Tiefenmesser mit dem Wasser; Standbilder bei reduzierter Bewegung |
 | `js/regie.js` | Dramaturgie: welche Form wann, wo und wie groß; Kamera; Licht, Druck, Temperatur |
 | `js/wasser.js` | WebGL-Laufzeit: Strömungsgitter, Simulation, Bild |
-| `js/shader.js` | GLSL. `form()` = Eigenbewegung der Formen, `gefuehl()` = die 24 Zustände |
+| `js/shader.js` | GLSL. `form()` = Eigenbewegung der Formen, `gefuehl()` = die 24 Zustände, `STRANG` = die Wurzeln des Baums von der Wasserlinie bis zum Grund |
 | `js/formen.js` | Worker, der Baum, Tiere, Raucher, Wurzeln und Mensch rechnet |
 | `werkzeug/inhalt.mjs` | Schreibt `data.js` in `index.html`, `--pruefen` vergleicht Texte, Tiefen, Druck, Temperatur |
+| `belege/` | Koranverse zu den Gefühlen mit Quellen und Prüfliste. Text nie von Hand ändern, nur mit `belege/pruefen.mjs` prüfen |
 | `werkzeug/bauen.sh`, `_headers` | Legt `dist/` für Cloudflare Pages an, Cache und CSP |
 | `404.html`, `robots.txt`, `sitemap.xml`, `icon.svg`, `apple-touch-icon.png`, `preview.jpg` | Beiwerk der Veröffentlichung, stabile Adressen |
 | `bilder/`, `schrift/` | Standbilder ohne WebGL, Schrift mit Lizenztext |
@@ -48,6 +49,7 @@ Licht, Farbe, Ton, Tempo und Textlänge dienen nur ihr.
 - Verboten: Pink/Rosa, Orange, Gelb als Fläche, Ticker. Edle Stein-/Tiefseetöne.
 - Akzent + Zonenfarben als zentrale CSS-Variablen.
 - Typografie ruhig, groß, viel Weißraum.
+- Koranverse: hinter `SHOW_EVIDENCE` in `data.js`, umlegen nur Ahmad. Immer der ganze Vers in Amiri Quran, volle Deckkraft, nie animiert, nie Schmuck. Vor dem Vers kommt das Wasser zur Ruhe, in seiner Fläche liegt kein Tropfen (`data-ruhig="0"`), kein Tier daneben. Der Vers ist das einzige Arabisch der Seite.
 
 ## Qualität
 

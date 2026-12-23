@@ -14,6 +14,9 @@ cp -R "${teile[@]}" "dist/a/$summe/"
 cp icon.svg apple-touch-icon.png preview.jpg robots.txt sitemap.xml dist/
 find dist -name .DS_Store -delete
 
+# Ohne Verse (SHOW_EVIDENCE in data.js) bleibt auch ihre Schrift hier
+grep -q 'class="vers"' index.html || rm -f "dist/a/$summe/schrift/"{amiri-quran.woff2,OFL-AmiriQuran.txt}
+
 for seite in index.html 404.html; do
   SUMME=$summe perl -0pe 's/[ \t]*<!--.*?-->\n?//gs; s{(href|src)="/?(ozean\.css|js/|schrift/|bilder/)}{$1="/a/$ENV{SUMME}/$2}g' "$seite" > "dist/$seite"
 done

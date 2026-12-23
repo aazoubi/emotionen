@@ -30,10 +30,10 @@ function fertig(gl, q) {
 }
 
 /** Wirft, wenn WebGL2 oder Gleitkomma-Ziele fehlen: dann zeigt die Seite ihre Standbilder. */
-export function wasser(canvas, { zeilen = 256, dprMax = 2, bereit = () => {} } = {}) {
+export function wasser(canvas, { zeilen: formZeilen = 256, strangZeilen = 56, dprMax = 2, bereit = () => {} } = {}) {
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, powerPreference: "high-performance" });
   if (!gl || !gl.getExtension("EXT_color_buffer_float")) throw new Error("WebGL2 with float targets is missing");
-  const N = BREITE * zeilen;
+  const zeilen = formZeilen + strangZeilen, N = BREITE * zeilen, AB = BREITE * formZeilen; // die letzten Zeilen gehören dem Wurzelstrang
   const [fluss, divergenz, druck, gleich, lage, anfang, grund, tropfen] = [[VOLL_VS, FLUSS_FS], [VOLL_VS, DIVERGENZ_FS], [VOLL_VS, DRUCK_FS], [VOLL_VS, GLEICH_FS], [VOLL_VS, LAGE_FS], [VOLL_VS, ANFANG_FS], [VOLL_VS, GRUND_FS], [TROPFEN_VS, TROPFEN_FS]]
     .map(([v, f]) => programm(gl, v, f)).map((q) => fertig(gl, q));
   gl.bindVertexArray(gl.createVertexArray());
@@ -73,13 +73,13 @@ export function wasser(canvas, { zeilen = 256, dprMax = 2, bereit = () => {} } =
     const l = NAMEN.indexOf(name);
     [[4, gl.FLOAT, pos], [5, gl.UNSIGNED_BYTE, col], [6, gl.BYTE, dir]].forEach(([platz, art, feld]) => {
       gl.activeTexture(gl.TEXTURE0 + platz);
-      gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, l, BREITE, zeilen, 1, gl.RGBA, art, feld);
+      gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, l, BREITE, formZeilen, 1, gl.RGBA, art, feld);
     });
     formen.add(name);
     if (formen.size === NAMEN.length) baumeister.terminate();
     bereit(name);
   };
-  baumeister.postMessage({ n: N, namen: NAMEN });
+  baumeister.postMessage({ n: AB, namen: NAMEN });
 
   // ---------- Strömungsgitter ----------
   const GH = 96;
@@ -171,8 +171,15 @@ export function wasser(canvas, { zeilen = 256, dprMax = 2, bereit = () => {} } =
     gl.uniformMatrix3fv(u.uM, false, z.m);
     gl.uniform3fv(u.uAt, z.at);
     gl.uniform1f(u.uFlaeche, z.flaeche);
-    gl.uniform1f(u.uStrang, z.strang);
-    gl.uniform1f(u.uStrangX, z.strangX);
+    gl.uniform1ui(u.uAb, AB);
+    gl.uniform1f(u.uStrangFahrt, z.strangFahrt);
+    gl.uniform1f(u.uStrangWeg, z.strangWeg);
+    gl.uniform4fv(u.uStrangAt, z.strangAt);
+    gl.uniform1fv(u.uEnden, z.enden);
+    gl.uniform1f(u.uZone, z.strangZone);
+    gl.uniform1fv(u.uBlaetter, z.blaetter);
+    gl.uniform1i(u.uBlatt, z.blatt);
+    gl.uniform1f(u.uBlattDa, z.blattDa);
     gl.uniform1i(u.uGefuehl, z.gefuehl);
     gl.uniform1f(u.uSeit, z.seit);
     gl.uniform2fv(u.uMitte, z.mitte);
@@ -209,6 +216,7 @@ export function wasser(canvas, { zeilen = 256, dprMax = 2, bereit = () => {} } =
     allgemein(u, z);
     gl.uniform1i(u.uP, 0); gl.uniform1i(u.uV, 1); gl.uniform1i(u.uC, 2);
     gl.uniform1i(u.uFPos, 4); gl.uniform1i(u.uFDir, 6);
+    gl.uniform1ui(u.uAb, AB);
     gl.uniform1f(u.uLinse, 0.16);
     gl.uniform2f(u.uRes, canvas.width, canvas.height);
     gl.uniform1f(u.uDpr, dpr);
@@ -226,10 +234,18 @@ export function wasser(canvas, { zeilen = 256, dprMax = 2, bereit = () => {} } =
     gl.uniform4fv(u.uRuhig, z.ruhig);
     gl.uniform1fv(u.uRest, z.rest);
     gl.uniform1i(u.uTexte, z.texte);
+    gl.uniform1f(u.uLeise, z.leise);
     if (z.camY > 0.05) {
+      gl.uniform1i(u.uVersatz, 0);
       gl.uniform1i(u.uSpiegel, 1);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, N);
     }
+    if (z.camY < -0.1 && z.camY > -16) { // unter der Fläche: der Strang spiegelt sich an ihr
+      gl.uniform1i(u.uSpiegel, 2);
+      gl.uniform1i(u.uVersatz, AB);
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, N - AB);
+    }
+    gl.uniform1i(u.uVersatz, 0);
     gl.uniform1i(u.uSpiegel, 0);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, N);
   };

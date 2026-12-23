@@ -1,4 +1,7 @@
 @font-face { font-family: Rosarivo; src: url(schrift/rosarivo.woff2) format("woff2"); font-display: swap; }
+/* Buchstaben mit Strich und Punkt (Allāh, Shuʿayb), die Rosarivo nicht hat */
+@font-face { font-family: Sounding; src: url(schrift/sounding.woff2) format("woff2"); font-display: swap; unicode-range: U+0100-0101, U+012B, U+016B, U+02BE-02BF, U+1E0D, U+1E24-1E25, U+1E63, U+1E6C-1E6D, U+1E93; }
+@font-face { font-family: "Amiri Quran"; src: url(schrift/amiri-quran.woff2) format("woff2"); font-display: swap; }
 
 :root {
   /* Zonenfarben: das Wasser in der jeweiligen Tiefe */
@@ -18,7 +21,7 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--meso); color: var(--schrift); font: 400 1.1875rem/1.5 Rosarivo, Georgia, serif; -webkit-text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: #5b7f8c transparent; }
+html { background: var(--meso); color: var(--schrift); font: 400 1.1875rem/1.5 Rosarivo, Sounding, Georgia, serif; -webkit-text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: #5b7f8c transparent; }
 html.hell #top { color: var(--tinte); }
 html.antwortet { overflow: hidden; }
 .kurz { display: none; }
@@ -53,7 +56,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ── Reise ────────────────────────────────────────────────── */
 .wasser main > section { position: relative; }
-.wasser #surface { height: 320vh; height: 320lvh; }
+.wasser #surface { height: 360vh; height: 360lvh; }
 .wasser #sunlight { min-height: 220lvh; padding-top: 48lvh; }
 .wasser #twilight { min-height: 215lvh; padding-top: 52lvh; }
 .wasser #question { min-height: 130lvh; padding-top: 14lvh; padding-bottom: 14lvh; }
@@ -68,7 +71,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .auftakt { position: absolute; left: var(--rand); top: 15vh; width: fit-content; max-width: min(36rem, 44vw); color: var(--tinte); }
 h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8rem); line-height: 1.02; }
-.hinweis { position: absolute; left: var(--rand); top: 8lvh; font-size: 1.5rem; color: var(--gischt); }
+.hinweis { position: absolute; left: var(--rand); top: 14lvh; font-size: 1.5rem; color: var(--gischt); }
 
 .kapitel { margin-left: var(--rand); width: min(31rem, 40vw); }
 .kapitel h2 { font-size: var(--wort); line-height: 0.98; width: max-content; max-width: calc(100vw - 2 * var(--rand)); }
@@ -108,15 +111,29 @@ h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8re
 #answer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: calc(1.5rem + env(safe-area-inset-top)) var(--rand) calc(1.6rem + env(safe-area-inset-bottom)); border: 0; background: none; color: var(--gischt); overflow: auto; overscroll-behavior: contain; }
 #answer-name:focus { outline: none; }
 #answer::backdrop { background: none; }
-#answer[open] { display: flex; flex-direction: column; justify-content: space-between; }
-.antwort-namen h2 { font-size: clamp(3rem, 7.4vw, 7.2rem); line-height: 1; }
+.antwort-erst { min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+#answer-name { font-size: clamp(3rem, 7.4vw, 7.2rem); line-height: 1; }
 .antwort-text { width: fit-content; max-width: 31rem; }
 #answer-text { font-size: 1.75rem; line-height: 1.3; text-wrap: balance; }
 .antwort-text p { width: fit-content; }
 .klein { font-size: 1.0625rem; margin-top: 0.7rem; text-wrap: balance; }
-.antwort-wege { display: flex; gap: 2rem; margin-top: 0.8rem; }
-.antwort-wege button { min-height: 44px; }
+.antwort-wege { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: 0.8rem; }
+.antwort-wege button, #answer-verse { min-height: 44px; }
+#answer-verse { margin-top: 0.6rem; }
 .wasser.antwortet main, .wasser.antwortet #top { visibility: hidden; }
+/* ── Der Vers: volle Deckkraft, eigene ruhige Fläche, nichts läuft darüber oder dahinter ── */
+#answer-evidence { width: fit-content; max-width: 46rem; margin-top: 22vh; padding-block: 1.5rem; }
+.vers { margin: 0; font: 400 2.3rem/2.35 "Amiri Quran", serif; text-align: start; text-wrap: pretty; overflow-wrap: normal; }
+.bedeutung { font-size: 1.6rem; line-height: 1.4; margin-top: 1.4rem; text-wrap: pretty; }
+.fussnote { font-size: 1.0625rem; margin-top: 0.8rem; max-width: 34rem; }
+.stelle { font-size: 1.1875rem; margin-top: 1.1rem; }
+.warum { margin-top: 1rem; max-width: 34rem; text-wrap: pretty; }
+.stelle + .warum { margin-top: 2.2rem; }
+.quelle { margin-top: 1rem; max-width: 34rem; }
+.segen { font-family: "Amiri Quran"; line-height: 1; }
+.blatt .beleg { margin-top: 1.6rem; }
+.blatt .vers { font-size: 1.9rem; }
+.blatt .bedeutung { font-size: 1.3rem; }
 /* ── Blätter: zum Nachlesen, ruhiger Grund ────────────────── */
 .blatt { position: fixed; inset: 0 0 0 auto; width: min(41rem, 100vw); height: 100%; max-height: none; margin: 0; border: 0; padding: 4.6rem clamp(1.25rem, 4vw, 3.4rem) 4rem; background: #04202f; color: var(--gischt); overflow: auto; overscroll-behavior: contain; }
 .blatt::backdrop { background: rgb(0 8 14 / 0.5); }
@@ -150,7 +167,8 @@ h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8re
   .kapitel { width: auto; margin-inline: var(--rand); }
   .kapitel h2 { width: auto; }
   .kapitel > p { font-size: 1.42rem; margin-top: 1rem; }
-  .wasser #sunlight { padding-top: 66lvh; }
+  .hinweis { top: 26lvh; }
+  .wasser #sunlight { padding-top: 72lvh; }
   .wasser #twilight { padding-top: 70lvh; }
   .wasser #midnight { padding-top: 158lvh; }
   .wasser #abyss { padding-top: 186lvh; }
@@ -169,8 +187,11 @@ h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8re
   .anmerkung { margin-top: 1.6rem; }
   .wasser #end { min-height: 150lvh; }
   .abspann { font-size: 1rem; gap: 0.7rem; }
-  .antwort-namen h2 { font-size: clamp(2.7rem, 13vw, 6rem); }
+  #answer-name { font-size: clamp(2.7rem, 13vw, 6rem); }
   #answer-text { font-size: 1.5rem; }
+  #answer-evidence { margin-top: 30vh; }
+  .vers { font-size: 1.75rem; }
+  .bedeutung { font-size: 1.35rem; }
   .klein { font-size: 1rem; }
 }
 
@@ -186,7 +207,7 @@ h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8re
   .koerper-kopf, .regionen, .anmerkung { position: static; margin-left: var(--rand); }
   .regionen { margin-top: 24vh; }
   .anmerkung { margin-top: 1.4rem; }
-  .antwort-namen h2 { font-size: 2.7rem; }
+  #answer-name { font-size: 2.7rem; }
   #answer-text { font-size: 1.35rem; }
   .klein { font-size: 1rem; margin-top: 0.4rem; }
 }

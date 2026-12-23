@@ -120,96 +120,111 @@ function wachse(r, stamm, punkte, { schritt, reich, satt, zug = [0, 0, 0], runde
   return N;
 }
 
-/** Streut m Striche auf die Oberfläche eines gewachsenen Gerüsts */
-function rinde(w, N, m, dick, paint, { exp = 0.44, min = 0.0008 } = {}) {
+/** Streut m Striche auf die Oberfläche eines gewachsenen Gerüsts. Der Rahmen wandert von Knoten zu Knoten mit,
+    damit Rippen (rippen > 0) ohne Sprung über Gabeln laufen. paint(Ort, Normale, Richtung, Halbmesser, Länge, Winkel, Rille 0..1) */
+function rinde(w, N, m, dick, paint, { exp = 0.44, min = 0.0008, rippen = 0, gewicht = 0.72 } = {}) {
   const root = N[0].a;
   const rad = (a) => Math.max(min, dick * Math.pow(a / root, exp));
   const seg = [];
   let sum = 0;
   N.forEach((k) => {
-    if (k.up < 0) return;
+    if (k.up < 0) { k.s = [1, 0, 0]; k.w = 0; return; }
     const q = N[k.up], len = Math.hypot(k.p[0] - q.p[0], k.p[1] - q.p[1], k.p[2] - q.p[2]);
+    const v = norm([k.p[0] - q.p[0], k.p[1] - q.p[1], k.p[2] - q.p[2]]), c = dot(q.s, v);
+    k.s = norm([q.s[0] - v[0] * c, q.s[1] - v[1] * c, q.s[2] - v[2] * c]);
+    k.w = q.w + len; // Weg seit dem Stamm
     const ra = rad(q.kids > 1 ? lerp(q.a, k.a, 0.6) : q.a), rb = rad(k.a);
-    sum += len * Math.pow((ra + rb) / 2 + 0.0016, 0.72);
-    seg.push([sum, q.p, k.p, ra, rb, len]);
+    sum += len * Math.pow((ra + rb) / 2 + 0.0016, gewicht);
+    seg.push([sum, q, k, ra, rb, len, v]);
   });
   let j = 0;
   for (let i = 0; i < m; i++) {
     const t = ((i + w.r()) / m) * sum;
     while (j < seg.length - 1 && seg[j][0] < t) j++;
-    const [, a, b, ra, rb, len] = seg[j];
-    const u = w.r(), v = norm([b[0] - a[0], b[1] - a[1], b[2] - a[2]]);
-    const s = norm(cross(v, Math.abs(v[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0])), o = cross(v, s);
+    const [, A, B, ra, rb, len, v] = seg[j], a = A.p, b = B.p;
+    const u = w.r(), s = B.s, o = cross(v, s);
     const th = w.r() * TAU, c = Math.cos(th), d = Math.sin(th);
     const n = [s[0] * c + o[0] * d, s[1] * c + o[1] * d, s[2] * c + o[2] * d];
-    const q = lerp(ra, rb, u) * (0.82 + 0.3 * Math.sin(th * 5 + (a[1] + b[1]) * 22) ** 2);
-    paint([lerp(a[0], b[0], u) + n[0] * q, lerp(a[1], b[1], u) + n[1] * q, lerp(a[2], b[2], u) + n[2] * q], n, v, q, len);
+    const lauf = lerp(A.w, B.w, u), rille = 0.5 + 0.5 * Math.sin(th * 5 + lauf * 9 + 1.3 * Math.sin(lauf * 23 + th * 2));
+    const q = lerp(ra, rb, u) * (rippen ? 0.86 + 0.24 * rille : 0.82 + 0.3 * Math.sin(th * 5 + (a[1] + b[1]) * 22) ** 2);
+    paint([lerp(a[0], b[0], u) + n[0] * q, lerp(a[1], b[1], u) + n[1] * q, lerp(a[2], b[2], u) + n[2] * q], n, v, q, len, th, rille);
   }
 }
 
-/* ── Der Baum an der Wasserlinie: Stamm geteilt, weite Krone aus mehreren Schirmen, darunter Wurzeln ── */
-const SONNE = norm([0.55, 0.75, 0.2]);
+/* ── Der Baum an der Wasserlinie: vom Wind geformt, ein langer Ast nach links tief über dem Wasser, die Masse rechts oben.
+   Seine Wurzeln gehören nicht zur Form: sie laufen als Strang die ganze Tiefe hinab (STRANG in shader.js). ── */
+const SONNE = norm([0.55, 0.74, 0.1]);
+/** Winkel der acht Wurzeln am Stamm, dieselben Zahlen stehen in STRANG */
+const ANSATZ = [0.3, 1.25, 2.0, 2.9, 3.75, 4.4, 5.15, 5.85];
 function baum(n) {
-  const w = new Wolke(n, 41), r = w.r;
-  const stamm = [];
-  const zug = (von, pts) => {
+  const w = new Wolke(n, 41), r = w.r, voll = Math.sqrt(65536 / n); // weniger Tropfen auf dem Telefon, dafür größere
+  const stamm = [], glieder = [];
+  const zug = (von, pts, laub = 0) => {
     let up = von;
-    const at = [0, 1, 2].map((k) => curve(pts.map((p) => [p[3], p[k]])));
-    for (let i = von < 0 ? 0 : 1; i <= 14; i++) { stamm.push({ p: at.map((f) => f(i / 14)), up }); up = stamm.length - 1; }
-    return up;
+    const at = [0, 1, 2].map((k) => curve(pts.map((p, i) => [i / (pts.length - 1), p[k]]))), ids = [];
+    for (let i = von < 0 ? 0 : 1; i <= 26; i++) { stamm.push({ p: at.map((f) => f(i / 26)), up }); up = stamm.length - 1; ids.push(up); }
+    if (laub) glieder.push([at, laub]);
+    return ids;
   };
-  const a = zug(-1, [[0, -0.02, 0, 0], [-0.015, 0.09, 0.01, 0.4], [0.02, 0.17, 0, 0.75], [0.0, 0.23, -0.01, 1]]);
-  zug(a, [[0, 0.23, -0.01, 0], [-0.1, 0.32, 0.03, 0.4], [-0.2, 0.39, 0.02, 0.75], [-0.27, 0.49, 0, 1]]);
-  zug(a, [[0, 0.23, -0.01, 0], [0.07, 0.34, -0.03, 0.4], [0.1, 0.45, 0.02, 0.75], [0.2, 0.55, 0.05, 1]]);
-  zug(a - 4, [[0.02, 0.17, 0, 0], [0.13, 0.25, 0.06, 0.4], [0.25, 0.3, 0.08, 0.75], [0.35, 0.4, 0.04, 1]]);
-  // Schirme der Krone: Mitte, Halbachsen, Anteil
-  const schirme = [[-0.36, 0.58, 0, 0.26, 0.13, 0.26, 3], [-0.12, 0.76, 0.03, 0.3, 0.13, 0.28, 3.4], [0.24, 0.79, -0.02, 0.28, 0.12, 0.26, 3.2], [0.47, 0.56, 0.05, 0.24, 0.12, 0.24, 2.7], [0.06, 0.6, 0.18, 0.24, 0.1, 0.16, 1.7], [-0.52, 0.44, 0.06, 0.13, 0.07, 0.14, 0.9], [0.62, 0.42, 0, 0.11, 0.06, 0.12, 0.7]];
-  const punkte = [];
-  const all = schirme.reduce((s, q) => s + q[6], 0);
-  for (const q of schirme) for (let i = 0; i < (1500 * q[6]) / all; i++) {
-    const v = norm([w.g(), Math.abs(w.g()) * 1.2 - 0.25, w.g()]), k = Math.pow(r(), 0.4);
+  const s0 = zug(-1, [[0, -0.03, 0], [0.012, 0.05, 0.004], [-0.012, 0.12, 0.012], [0.018, 0.2, 0]]);
+  zug(s0[17], [stamm[s0[17]].p, [-0.1, 0.185, 0.05], [-0.23, 0.222, 0.07], [-0.36, 0.3, 0.03], [-0.5, 0.31, 0], [-0.6, 0.36, 0.02]], 1);
+  const b = zug(s0[26], [stamm[s0[26]].p, [-0.045, 0.3, -0.03], [-0.15, 0.4, -0.05], [-0.2, 0.55, 0.01], [-0.31, 0.65, 0.04]], 1);
+  const c = zug(s0[26], [stamm[s0[26]].p, [0.075, 0.3, 0.02], [0.075, 0.45, 0.05], [0.15, 0.59, 0], [0.1, 0.75, -0.03]], 1.1);
+  zug(c[9], [stamm[c[9]].p, [0.2, 0.45, 0], [0.32, 0.51, -0.05], [0.44, 0.61, 0], [0.5, 0.72, 0.03]], 1.05);
+  zug(s0[22], [stamm[s0[22]].p, [0.12, 0.235, -0.07], [0.25, 0.315, -0.1], [0.37, 0.345, -0.05], [0.47, 0.42, -0.02]], 0.7);
+  zug(b[10], [stamm[b[10]].p, [-0.09, 0.47, -0.13], [-0.05, 0.62, -0.17], [-0.08, 0.74, -0.14]], 0.8);
+  zug(c[15], [stamm[c[15]].p, [0.21, 0.6, 0.12], [0.3, 0.72, 0.15], [0.32, 0.82, 0.1]], 0.7);
+  // Laubwolken: viele kleine entlang der äußeren Hälfte jedes Astes, keine großen Schirme
+  const wolken = [];
+  for (const [at, viel] of glieder) for (let i = 0; i < 11; i++) {
+    const u = 0.42 + 0.6 * ((i + r()) / 11), g = (0.042 + 0.066 * r()) * (0.75 + 0.5 * u) * Math.sqrt(viel), o = [w.g() * 0.115, 0.012 + w.g() * 0.075, w.g() * 0.11];
+    wolken.push([...at.map((f, k) => f(Math.min(u, 1)) + o[k] * (0.5 + u * 0.6)), g * 1.3, g * 0.72, g * 1.2, viel * g ** 2.2]);
+  }
+  const all = wolken.reduce((s, q) => s + q[6], 0), punkte = [];
+  for (const q of wolken) for (let i = 0; i < (5200 * q[6]) / all; i++) {
+    const v = norm([w.g(), w.g() + 0.25, w.g()]), k = r() ** 0.45;
     punkte.push([q[0] + v[0] * q[3] * k, q[1] + v[1] * q[4] * k, q[2] + v[2] * q[5] * k]);
   }
-  const N = wachse(r, stamm, punkte, { schritt: 0.017, reich: 0.24, satt: 0.036, zug: [0, 0.1, 0], runden: 220 });
-  const HOLZ = [18, 44, 50], HELL = [168, 190, 188];
-  rinde(w, N, Math.floor(n * 0.2), 0.05, (p, m, v, q) => {
-    const l = Math.max(0, dot(m, SONNE)) ** 1.3;
-    w.add(p[0], p[1], p[2], 0.0032 + Math.min(q, 0.03) * 0.09, mix3(HOLZ, HELL, l * 0.9 + (r() - 0.5) * 0.08), 0.95, v.map((x) => x * (0.016 + r() * 0.03)));
-  }, { exp: 0.5 });
-  // Laub an den letzten Zweigen, hängend, oben und zur Sonne hin silbern
-  const tips = N.filter((k) => k.a < 5);
-  const m = Math.floor(n * 0.4);
+  const N = wachse(r, stamm, punkte, { schritt: 0.0125, reich: 0.2, satt: 0.021, zug: [0, 0.12, 0], runden: 150, max: 16000, wirr: 0.55 });
+
+  // Blätter einzeln an den letzten Zweigen, wechselständig, mit eigenem Gewicht
+  const blaetter = [], tips = [];
+  N.forEach((k, i) => { if (k.a < 5 && k.up >= 0) tips.push(i); });
+  const m = Math.floor(n * 0.43);
   for (let i = 0; i < m; i++) {
-    const t = tips[Math.floor(r() * tips.length)].p;
-    const o = [w.g() * 0.03, w.g() * 0.022 - 0.006, w.g() * 0.03];
-    const p = [t[0] + o[0], t[1] + o[1], t[2] + o[2]];
-    let hoch = 0, near = 9;
-    for (const q of schirme) {
-      const e = [(p[0] - q[0]) / q[3], (p[1] - q[1]) / q[4], (p[2] - q[2]) / q[5]], d = Math.hypot(...e);
-      if (d < near) { near = d; hoch = dot(e, [0.5, 0.8, 0.15]); }
+    const k = N[tips[Math.floor(((i + r()) / m) * tips.length)]], q = N[k.up], v = norm([k.p[0] - q.p[0], k.p[1] - q.p[1], k.p[2] - q.p[2]]);
+    const s = norm(cross(v, [w.g(), w.g(), w.g()])), seite = i % 2 ? 1 : -1, u = r();
+    const d = norm([v[0] * 0.55 + s[0] * seite * 0.9, v[1] * 0.55 + s[1] * seite * 0.9 - 0.42 - 0.3 * r(), v[2] * 0.55 + s[2] * seite * 0.9]);
+    const lang = 0.012 + 0.012 * r();
+    blaetter.push([lerp(q.p[0], k.p[0], u) + d[0] * lang * 0.7 + w.g() * 0.006, lerp(q.p[1], k.p[1], u) + d[1] * lang * 0.7 + w.g() * 0.005, lerp(q.p[2], k.p[2], u) + d[2] * lang * 0.7 + w.g() * 0.006, d, lang]);
+  }
+  // Schatten im Laub: Dichte auf ein Raster, dann ein Weg zur Sonne und einer zum Himmel
+  const Z = 0.025, B = 72, H = 52, T = 48, feld = new Float32Array(B * H * T);
+  const zelle = (x, y, z) => { const i = Math.floor((x + 0.9) / Z), j = Math.floor((y + 0.1) / Z), k = Math.floor((z + 0.6) / Z); return i < 0 || j < 0 || k < 0 || i >= B || j >= H || k >= T ? -1 : (k * H + j) * B + i; };
+  for (const q of blaetter) { const i = zelle(q[0], q[1], q[2]); if (i >= 0) feld[i] += 32000 / m; }
+  const tief = (p, d, schritte) => { let s = 0; const o = r() * 0.8 + 0.5; for (let i = 0; i < schritte; i++) { const j = zelle(p[0] + d[0] * Z * (i + o), p[1] + d[1] * Z * (i + o), p[2] + d[2] * Z * (i + o)); if (j >= 0) s += feld[j]; } return s; };
+  const HIMMEL = norm([-0.15, 1, 0.35]);
+  for (const [x, y, z, d, lang] of blaetter) {
+    const so = Math.exp(-0.034 * tief([x, y, z], SONNE, 12)), hi = Math.exp(-0.030 * tief([x, y, z], HIMMEL, 8));
+    const flach = 1 - Math.abs(dot(d, SONNE)) * 0.5, l = clamp(0.05 + 0.80 * so * flach + 0.26 * hi + (r() - 0.5) * 0.16);
+    const col = l < 0.45 ? mix3([8, 36, 44], [38, 96, 98], l / 0.45) : l < 0.8 ? mix3([38, 96, 98], [128, 176, 164], (l - 0.45) / 0.35) : mix3([128, 176, 164], [232, 242, 230], (l - 0.8) / 0.2);
+    const bluete = r() < 0.035 + 0.05 * so;
+    if (bluete) w.add(x, y + 0.004, z, 0.0060 + r() * 0.002, mix3([150, 190, 192], [250, 252, 246], clamp(0.25 + so)), 0.95, null, 0.012);
+    else w.add(x, y, z, (0.0040 + r() * 0.0020) * (0.4 + 0.6 * voll), col, 0.95, d.map((q) => q * lang * (0.4 + 0.6 * voll)), 0.012);
+  }
+  // Holz: Fasern folgen dem Wuchs, die Rippen des Stammes laufen in die Wurzeln weiter
+  const HOLZ = [14, 34, 40], MITTE = [70, 98, 100], HELL = [206, 220, 212];
+  rinde(w, N, Math.floor(n * 0.30), 0.047, (p, nn, v, q, len, th, rille) => {
+    const fuss = Math.exp(-Math.max(p[1], 0) / 0.055), so = Math.exp(-0.03 * tief(p, SONNE, 12));
+    if (fuss > 0.02) { // Anlauf am Wasser: acht Rippen
+      const a = Math.atan2(nn[2], nn[0]); let auf = 0;
+      for (const b0 of ANSATZ) auf = Math.max(auf, Math.exp(-((Math.atan2(Math.sin(a - b0), Math.cos(a - b0)) / 0.24) ** 2)));
+      const k = fuss * (0.06 + 0.72 * auf) * q; p = [p[0] + nn[0] * k, p[1], p[2] + nn[2] * k]; rille = lerp(rille, auf, fuss);
     }
-    const l = clamp(0.36 + hoch * 0.52 + (r() - 0.5) * 0.34);
-    const c = l < 0.5 ? mix3([12, 44, 50], [52, 112, 112], l * 2) : mix3([52, 112, 112], [222, 236, 228], l * 2 - 1);
-    const d = norm([o[0] * 20 + w.g() * 0.4, -0.55 - r() * 0.5, w.g() * 0.4]);
-    w.add(p[0], p[1], p[2], 0.0032 + r() * 0.0022, c, 0.92, d.map((x) => x * (0.008 + r() * 0.01)));
-  }
-  // Wurzeln unter der Wasserlinie
-  const W = wurzelwerk(r, 900, 0.36, 0.5);
-  rinde(w, W, Math.floor(n * 0.13), 0.05, (p, nn, v, q) => {
-    const l = Math.max(0, nn[1]) * 0.7 + 0.2;
-    w.add(p[0], p[1], p[2], 0.0022 + Math.min(q, 0.03) * 0.09, mix3([30, 78, 86], [206, 226, 220], l), 0.9, v.map((x) => x * (0.02 + r() * 0.03)));
-  }, { exp: 0.62, min: 0.0007 });
+    const l = clamp((0.10 + 0.95 * Math.max(0, dot(nn, SONNE)) ** 1.1 * (0.25 + 0.75 * so) + 0.16 * clamp(0.5 - nn[0] * 0.5)) * (0.55 + 0.45 * rille) + (r() - 0.5) * 0.06);
+    w.add(p[0], p[1], p[2], (0.0023 + Math.min(q, 0.03) * 0.055) * (voll * 1.25 - 0.25), l < 0.5 ? mix3(HOLZ, MITTE, l * 2) : mix3(MITTE, HELL, l * 2 - 1), 0.96, v.map((x) => x * (0.011 + Math.min(q, 0.03) * 0.42 * (0.6 + r())) * voll));
+  }, { exp: 0.52, min: 0.0007, rippen: 1, gewicht: 0.86 });
   return w.done();
-}
-function wurzelwerk(r, m, weit, tief) {
-  const stamm = [{ p: [0, 0.02, 0], up: -1 }];
-  for (let i = 1; i < 5; i++) stamm.push({ p: [0, 0.02 - i * 0.012, 0], up: i - 1 });
-  const punkte = [];
-  for (let i = 0; i < m; i++) {
-    const a = r() * TAU, k = Math.pow(r(), 0.6);
-    punkte.push([Math.cos(a) * weit * k, -0.03 - tief * r() * (1.15 - k), Math.sin(a) * weit * k]);
-  }
-  return wachse(r, stamm, punkte, { schritt: 0.012, reich: 0.24, satt: 0.03, zug: [0, -0.22, 0], runden: 180, wirr: 0.35 });
 }
 
 /* ── Sardinen: je 16 Tropfen ein Fisch. pos ist die Lage im Fisch, die Bahn rechnet der Shader. ── */
@@ -459,30 +474,19 @@ function raucher(n) {
   return w.done();
 }
 
-/* ── Wurzeln am Grund: ein Strang kommt von oben, teilt sich und hält den Boden ── */
+/* ── Wurzeln am Grund: hier kommt der Strang an, teilt sich und hält den Boden ── */
 function grund(x, z) { return -0.6 + 0.16 * Math.exp(-(x * x + z * z) * 1.6) + 0.028 * Math.sin(x * 3.1 + 1) * Math.cos(z * 2.7) + 0.012 * Math.sin(x * 9 + z * 6); }
 function wurzeln(n) {
   const w = new Wolke(n, 97), r = w.r;
-  const stamm = [], f = [curve([[0, -0.06], [0.3, 0.03], [0.6, -0.02], [1, 0]]), curve([[0, 1.9], [1, -0.22]]), curve([[0, 0], [0.5, 0.04], [1, 0]])];
-  for (let i = 0; i <= 90; i++) stamm.push({ p: f.map((q) => q(i / 90)), up: i - 1 });
+  const stamm = Array.from({ length: 12 }, (_, i) => ({ p: [0, lerp(-0.25, -0.36, i / 11), 0], up: i - 1 }));
   const punkte = [];
-  for (let i = 0; i < 1500; i++) {
+  for (let i = 0; i < 2000; i++) {
     const a = r() * TAU, k = 0.05 + r() ** 0.7 * 1.25, x = Math.cos(a) * k * 1.15, z = Math.sin(a) * k * 0.85;
     punkte.push([x, grund(x, z) + 0.012 + (k < 0.4 ? r() * (0.4 - k) * 0.7 : 0) - (r() < 0.2 ? r() * 0.12 : 0), z]);
   }
-  const N = wachse(r, stamm, punkte, { schritt: 0.02, reich: 0.42, satt: 0.034, zug: [0, -0.05, 0], runden: 260, wirr: 0.45 });
+  const N = wachse(r, stamm, punkte, { schritt: 0.018, reich: 0.42, satt: 0.031, zug: [0, -0.05, 0], runden: 280, wirr: 0.5 });
   const LAMPE = norm([-0.35, 0.8, 0.5]);
-  const oben = N.slice(0, 91); // der Stamm selbst wird aus umeinander gedrehten Strängen gemalt, nicht als Rohr
-  for (let i = 1; i < 84; i++) N[i].a = 0.02;
-  const m0 = Math.floor(n * 0.17), straenge = 9;
-  for (let i = 0; i < m0; i++) {
-    const u = r(), k = i % straenge, j = Math.min(89, Math.floor(u * 90)), q = u * 90 - j, a = oben[j].p, b = oben[j + 1].p;
-    const weit = (0.034 + 0.03 * u ** 3 + 0.012 * Math.sin(u * 11 + k)) * (1 + 0.5 * smooth(0.86, 1, u)), w0 = (k / straenge) * TAU + u * (5 + (k % 3)) + Math.sin(u * 7 + k * 2) * 0.5, dk = 0.010 + 0.011 * ((k * 0.37) % 1);
-    const th = r() * TAU, nn = [Math.cos(th), 0.12, Math.sin(th)], cx = Math.cos(w0), cz = Math.sin(w0);
-    const l = clamp(0.08 + 0.95 * Math.max(0, dot(norm([nn[0] + cx * 0.7, 0.3, nn[2] + cz * 0.7]), norm([-0.6, 0.35, 0.7]))) ** 1.2 + (r() - 0.5) * 0.14);
-    w.add(lerp(a[0], b[0], q) + cx * weit + nn[0] * dk, lerp(a[1], b[1], q), lerp(a[2], b[2], q) + cz * weit + nn[2] * dk, 0.0050, mix3([18, 30, 36], [232, 236, 224], l), 0.96, [-cz * 0.008 + 0.002 * w.g(), -0.034 - r() * 0.02, cx * 0.008]);
-  }
-  rinde(w, N, Math.floor(n * 0.34), 0.1, (p, nn, v, q) => {
+  rinde(w, N, Math.floor(n * 0.5), 0.1, (p, nn, v, q) => {
     const l = clamp(0.1 + 0.9 * Math.max(0, dot(nn, LAMPE)) ** 1.1 + (r() - 0.5) * 0.14);
     w.add(p[0], p[1], p[2], 0.0044 + Math.min(q, 0.05) * 0.055, mix3([16, 28, 34], [222, 226, 214], l), 0.96, v.map((x) => x * (0.02 + r() * 0.03)));
   }, { exp: 0.52, min: 0.0022 });

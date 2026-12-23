@@ -59,13 +59,13 @@
   </nav>
 
   <main>
-    <section id="surface" data-von="0" data-bis="30">
+    <section id="surface" data-von="0" data-bis="18">
       <div class="auftakt">
         <h1 data-ruhig>What stays when the light goes?</h1>
       </div>
     </section>
 
-    <section id="sunlight" data-zone="epi" data-von="30" data-bis="200">
+    <section id="sunlight" data-zone="epi" data-von="18" data-bis="200">
       <p class="hinweis" data-ruhig>Draw your hand through the water.</p>
       <div class="kapitel" data-ruhig>
         <h2>Lightness</h2>
@@ -161,14 +161,19 @@
   </main>
 
   <dialog id="answer" aria-labelledby="answer-name">
-    <div class="antwort-namen">
+    <div class="antwort-erst">
       <h2 id="answer-name" data-ruhig tabindex="-1"></h2>
+      <div class="antwort-text" aria-live="polite">
+        <p id="answer-text" data-ruhig="0.12"></p>
+        <p class="klein" id="answer-place" data-ruhig="0.12"></p>
+        <p class="klein" id="answer-fact" data-ruhig="0.12"></p>
+        <p class="antwort-vers"><button type="button" class="wie-link" id="answer-verse" hidden></button></p>
+        <p class="antwort-wege"><button type="button" data-zu>Back</button> <button type="button" data-weiter></button></p>
+      </div>
     </div>
-    <div class="antwort-text" aria-live="polite">
-      <p id="answer-text" data-ruhig="0.12"></p>
-      <p class="klein" id="answer-place" data-ruhig="0.12"></p>
-      <p class="klein" id="answer-fact" data-ruhig="0.12"></p>
-      <p class="antwort-wege"><button type="button" id="answer-back">Back</button> <button type="button" id="answer-next"></button></p>
+    <div id="answer-evidence" data-ruhig="0" hidden>
+      <div></div>
+      <p class="antwort-wege"><button type="button" data-zu>Back</button> <button type="button" data-weiter></button></p>
     </div>
   </dialog>
 
@@ -215,8 +220,12 @@
     <button type="button" class="blatt-zu" popovertarget="about" popovertargetaction="hide">Close</button>
     <h2 id="about-title">About this page</h2>
     <p>The tree, the animals and the water are worked out in your browser, from a single swarm of drops. There are no photographs and no borrowed models.</p>
+    <p>It is one tree. Its roots go all the way down, and each of the 24 feelings is a leaf that has come to rest on them, at its own depth.</p>
     <p>Depths are rounded. Light, pressure and temperature are realistic approximations for clear seawater. How deep a feeling lies, how it moves and where it lives in the body is poetry, not medicine.</p>
     <p>The idea of telling feelings as a tree comes from Amin Sabry’s Shajarat al-Masha’ir, the Tree of Feelings.</p>
+<!-- inhalt:nachweis -->
+
+<!-- /inhalt:nachweis -->
     <p>This page sets no cookies, uses no analytics and loads nothing from other servers.</p>
     <p>Typeface: Rosarivo by Pablo Ugerman, <a href="schrift/OFL-Rosarivo.txt">SIL Open Font License</a>.</p>
     <p>Made by <a href="https://profile.zoubicloud.com/en">Ahmad Al Zoubi</a>.</p>

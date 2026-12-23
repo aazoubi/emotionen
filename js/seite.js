@@ -15,13 +15,13 @@ function start() {
   const canvas = $("#water");
   const schmal = Math.min(innerWidth, screen.width) < 760;
   let gezeichnet = false;
-  const see = wasser(canvas, { zeilen: schmal ? 144 : 256, dprMax: schmal ? 2 : 1.75, bereit: (name) => { if (name === "baum") baumSeit = zeit; if (still) standbild(); } });
+  const see = wasser(canvas, { zeilen: schmal ? 144 : 256, strangZeilen: schmal ? 36 : 60, dprMax: schmal ? 2 : 1.75, bereit: (name) => { if (name === "baum") baumSeit = zeit; if (still) standbild(); } });
   const plan = regie();
   let zeit = 0, letzte = 0, raf = 0, baumSeit = Infinity;
 
   const z = {
     zeit: 0, camY: 1.7, tiefe: 0, fahrt: 0, weg: 0, wegZiel: 0, zug: 0, form: null, da: 0, m: new Float32Array(9), at: new Float32Array(3), rot: new Float32Array(9),
-    flaeche: 1, strang: 0, strangX: 0, gefuehl: 0, seit: 0, mitte: new Float32Array(2), stoss: new Float32Array([0, 0, -1]), bio: 0, unruhe: 0, ruhe: 0.4, region: new Float32Array(3),
+    flaeche: 1, strangWeg: 0, strangFahrt: 0, strangZone: 80, strangAt: new Float32Array(4), enden: new Float32Array(8), blaetter: new Float32Array(24).fill(-99), blatt: -1, blattDa: 0, leise: 0, gefuehl: 0, seit: 0, mitte: new Float32Array(2), stoss: new Float32Array([0, 0, -1]), bio: 0, unruhe: 0, ruhe: 0.4, region: new Float32Array(3),
     wasser: [0, 0, 0], sonne: [1, 1, 1], tag: 1, lampe: new Float32Array([0, 0, 0.8, 0]), ruhig: new Float32Array(24), rest: new Float32Array(6), texte: 0,
     hand: { x0: 0, y0: 0, x: 0, y: 0, vx: 0, vy: 0, griff: 0.05, wx: 0, wy: 0, da: 0, still: 9, sx: 0, sy: 0 },
   };
@@ -48,8 +48,10 @@ function start() {
   const ebene = (x, y) => [((x / see.w) * 2 - 1) * 10 * TAN * (see.w / see.h), (1 - (y / see.h) * 2) * 10 * TAN];
 
   // ---------- Antwort auf ein Gefühl ----------
-  const antwort = $("#answer");
-  const wahl = { m: 0, zone: "", tiefe: 0, von: 0, seit: 0 };
+  const antwort = $("#answer"), beleg = $("#answer-evidence"), zumVers = $("#answer-verse");
+  const wahl = { m: 0, zone: "", tiefe: 0, von: 0, seit: 0, strang: [0, 0, 0] };
+  const amStrang = () => [z.strangWeg, z.strangAt[0], z.strangAt[1]];
+  plan.setzeZonen(GEFUEHLE.map((id) => document.getElementById(id).dataset.zone));
   let zurueckZu = null;
   const oeffne = (id) => {
     const text = document.getElementById(id), i = GEFUEHLE.indexOf(id);
@@ -61,10 +63,13 @@ function start() {
     $("#answer-fact").textContent = fakt?.textContent ?? "";
     $("#answer-fact").hidden = !fakt;
     const next = GEFUEHLE[(i + 1) % GEFUEHLE.length];
-    const w = $("#answer-next");
-    w.textContent = `Next: ${$(".g-name", document.getElementById(next)).textContent}`;
-    w.dataset.gefuehl = next;
-    Object.assign(wahl, { m: i + 1, zone: text.dataset.zone, tiefe: ORT[text.dataset.zone], von: anzeige, seit: 0 });
+    for (const w of $$("[data-weiter]", antwort)) { w.textContent = `Next: ${$(".g-name", document.getElementById(next)).textContent}`; w.dataset.weiter = next; }
+    const vers = $(".beleg", text);
+    beleg.hidden = zumVers.hidden = !vers;
+    beleg.firstElementChild.replaceChildren(...(vers ? [vers.cloneNode(true)] : []));
+    if (vers) zumVers.textContent = `Qur’an ${vers.dataset.stelle}`;
+    antwort.scrollTop = 0;
+    Object.assign(wahl, { m: i + 1, zone: text.dataset.zone, tiefe: ORT[text.dataset.zone], von: anzeige, seit: 0, strang: amStrang() });
     history.replaceState(null, "", `#${id}`);
     if (!antwort.open) { zurueckZu = document.activeElement; antwort.showModal(); html.classList.add("antwortet"); }
     $("#answer-name").focus({ preventScroll: true });
@@ -72,15 +77,19 @@ function start() {
   };
   const zu = () => {
     if (antwort.open) return;
-    wahl.m = 0; wahl.von = anzeige; wahl.seit = 0;
+    Object.assign(wahl, { m: 0, von: anzeige, seit: 0, strang: amStrang() });
     html.classList.remove("antwortet");
     history.replaceState(null, "", location.pathname + location.search);
     zurueckZu?.focus?.({ preventScroll: true });
     if (still) standbild();
   };
   antwort.addEventListener("close", zu);
-  $("#answer-back").addEventListener("click", () => antwort.close());
-  $("#answer-next").addEventListener("click", (e) => oeffne(e.currentTarget.dataset.gefuehl));
+  antwort.addEventListener("click", (e) => {
+    const w = e.target.closest("[data-weiter]");
+    if (w) oeffne(w.dataset.weiter); else if (e.target.closest("[data-zu]")) antwort.close();
+  });
+  antwort.addEventListener("scroll", () => { if (still && gezeichnet) { texteLesen(); see.bild(z); } }, { passive: true });
+  zumVers.addEventListener("click", () => beleg.scrollIntoView({ behavior: still ? "instant" : "smooth" }));
   $("#depths").addEventListener("click", (e) => { if (e.target.closest("a")) $("#depths").hidePopover(); });
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-gefuehl]");
@@ -108,7 +117,7 @@ function start() {
   const kopf = $("#top");
   const texteLesen = () => {
     const { h } = see, liste = [];
-    let imKopf = false;
+    let imKopf = false, leise = 0;
     for (const el of ruhig) {
       const offen = antwort.contains(el);
       if (offen !== antwort.open) continue;
@@ -117,7 +126,8 @@ function start() {
       if (!offen && r.top < 78 && r.bottom > 4) imKopf = true;
       if (liste.length === 6) continue;
       z.ruhig.set([r.left - 6, r.top - 4, r.right + 6, r.bottom + 4], liste.length * 4);
-      z.rest[liste.length] = +el.dataset.ruhig || 0.06;
+      z.rest[liste.length] = el.dataset.ruhig === "" ? 0.06 : +el.dataset.ruhig;
+      if (el === beleg) leise = weich(h * 0.95, h * 0.45, r.top); // vor dem Vers kommt das Wasser zur Ruhe
       liste.push(r);
     }
     if (!imKopf && !antwort.open) for (const el of kopf.children) {
@@ -125,8 +135,10 @@ function start() {
       if (liste.length < 6) { z.ruhig.set([r.left, r.top, r.right, r.bottom], liste.length * 4); z.rest[liste.length] = 0.03; liste.push(r); }
     }
     z.texte = liste.length;
-    // Zwischen 17 und 24 m ist das Wasser oben weder hell noch dunkel genug für eine Schrift: der Kopf wartet
-    const zwischen = !wahl.m && z.pitch > 0.12 && z.camY < -17 && z.camY > -26;
+    z.leise = leise;
+    // Zwischen 12 und 26 m ist das Wasser oben weder hell noch dunkel genug für eine Schrift, und beim Aufblicken
+    // läuft der Rand des Fensters durch die Zeile: dann wartet der Kopf
+    const zwischen = !wahl.m && z.camY < -0.6 && ((z.pitch > 0.12 && z.camY < -12.5 && z.camY > -26) || (z.pitch > 0.12 && z.pitch < 0.58));
     kopf.classList.toggle("weicht", imKopf || zwischen);
   };
 
@@ -150,7 +162,7 @@ function start() {
     }
   };
   const ton = () => { // dunkle Schrift, solange der Kopf vor dem Himmel steht
-    const hell = !wahl.m && z.camY > -20 && (z.camY > -0.12 || z.pitch > 0.12);
+    const hell = !wahl.m && z.camY > -20 && (z.camY > -0.12 || z.pitch > 0.5);
     if (hell !== html.classList.contains("hell")) html.classList.toggle("hell", hell);
   };
 
@@ -166,12 +178,20 @@ function start() {
     anzeige = d;
     z.gefuehl = wahl.m;
     if (wahl.m) {
-      z.camY = -Math.max(d, 30); z.tiefe = d; z.flaeche = 0; z.strang = 0; z.form = null; z.da = 0;
+      z.camY = -Math.max(d, 30); z.tiefe = d; z.flaeche = 0; z.form = null; z.da = 0;
       z.seit = wahl.seit;
       z.rot.set([1, 0, 0, 0, 1, 0, 0, 0, 1]);
       const Y = 10 * TAN, breit = see.w / see.h > 1.05;
       z.mitte[0] = breit ? Math.min(Y * see.w / see.h, Y * 1.45) * 0.30 : 0; z.mitte[1] = Y * (breit ? 0.02 : 0.2);
     }
+    // Der Strang: auf der Reise folgt er dem Scrollstand, beim Gefühl hält er an dessen Blatt
+    let ziel = [z.wegZiel, z.strangAt[0], z.strangAt[1]];
+    const breit = see.w / see.h > 1.05, k = still ? 1 : weich(0, 2.4, wahl.seit);
+    if (wahl.m) { ziel = breit ? [z.blaetter[wahl.m - 1] + 0.1, Math.min(X10() * 0.74, 5.6), -8.4] : [z.blaetter[wahl.m - 1] + 1.3, 1.45, -9]; z.strangAt[2] = breit ? 7.6 : 4.0; }
+    if (wahl.m || wahl.seit < 2.4) ziel = ziel.map((v, i) => misch(wahl.strang[i], v, k));
+    z.strangFahrt = z.misch ? 0 : ziel[0] - z.strangWeg;
+    z.strangWeg = ziel[0]; z.strangAt[0] = ziel[1]; z.strangAt[1] = ziel[2];
+    z.blatt = wahl.m ? wahl.m - 1 : z.blatt; z.blattDa = wahl.m ? k : (wahl.seit < 2.4 ? 1 - k : 0);
     plan.beleuchten(z, d);
     if (wahl.zone === "meso" && wahl.m) z.sonne = z.sonne.map((v) => v * 2.1); // das Auge hat sich an die Dämmerung gewöhnt
     if (baumSeit < Infinity && z.form === "baum" && y < see.h) z.da *= still ? 1 : weich(0, 2.6, zeit - baumSeit + 0.2);
@@ -182,6 +202,7 @@ function start() {
     const an = wahl.m ? (wahl.zone === "abysso" || wahl.zone === "roots" ? 1 : 0) : z.zone === "bathy" ? 0 : f ? 1.9 : z.ort === "question" ? 1.4 : 0.35;
     lampe[0] = misch(lx, hx, h); lampe[1] = misch(ly, hy, h); lampe[2] = z.form === "wal" || z.ort === "question" ? 1.25 : wahl.m ? 1.1 : 0.95; lampe[3] = an * weich(420, 900, d);
   };
+  const X10 = () => (10 * TAN * see.w) / see.h;
   const lampe = [0, 0, 0.8, 0];
 
   // ---------- Standbild ----------
@@ -193,7 +214,7 @@ function start() {
     wahl.seit = wahl.m ? 8 : 99;
     lenke(y); z.lampe.set(lampe); texteLesen(); ton(); messer(performance.now() + 1e6, anzeige); messerZeit = 0;
     Object.assign(z.hand, { vx: 0, vy: 0, da: 0, still: 9, sx: 0, sy: 0 });
-    z.misch = true; z.weg = z.wegZiel; z.fahrt = 0; z.zug = 0; z.unruhe = 0; z.stoss[2] = -1; z.zeit = zeit;
+    z.misch = true; z.weg = z.wegZiel; z.fahrt = 0; z.strangFahrt = 0; z.zug = 0; z.unruhe = 0; z.stoss[2] = -1; z.zeit = zeit;
     regionen.forEach((_, i) => (z.region[i] = i === region ? 1 : 0));
     see.schritt(z, 0.033, true);
     z.misch = false;
@@ -253,7 +274,7 @@ function start() {
       const q = r * Math.sin(k * Math.PI) ** 2 * 13 * dt; fahrt = wahl.m ? q : fahrt + q; z.weg += q;
     }
     z.fahrt = fahrt;
-    z.zug = misch(klemme(fahrt / dt, -26, 26), z.zug, Math.exp(-dt * 9));
+    z.zug = misch(klemme(fahrt / dt, -9, 9), z.zug, Math.exp(-dt * 9));
     for (let i = 0; i < 4; i++) z.lampe[i] = misch(lampe[i], z.lampe[i], Math.exp(-dt * 2.4));
     for (let i = 0; i < 3; i++) z.region[i] = misch(i === region ? 1 : 0, z.region[i], Math.exp(-dt * 3.5));
     texteLesen();

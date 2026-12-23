@@ -32,19 +32,82 @@ vec4 zufall(uint i, uint s) { // pcg
 
 /** Dünung: fünf Wellenzüge mit Tiefwasser-Dispersion, Kämme spitzer als Täler */
 const WELLEN = `
+/** Böe 0..1: läuft mit der Dünung über das Wasser, kräuselt es und erreicht dann den Baum */
+float boe(vec2 p, float t) {
+  float s = dot(p, vec2(0.86, 0.51)) * 0.115 - t * 0.42, q = dot(p, vec2(-0.51, 0.86)) * 0.09;
+  float b = 0.5 + 0.5 * sin(s + 1.4 * sin(q + t * 0.07) + 0.8 * sin(s * 0.37 + 2.0));
+  return b * b * (0.65 + 0.35 * sin(q * 2.3 + s * 0.6));
+}
 float welle(vec2 p, float t, float att, out vec2 g) {
-  float h = 0.0; g = vec2(0.0);
+  float h = 0.0, b = 0.55 + 1.15 * boe(p, t); g = vec2(0.0);
   vec4 w[6];
   w[0] = vec4(0.86, 0.51, 0.42, 0.150); w[1] = vec4(-0.32, 0.95, 0.71, 0.075); w[2] = vec4(0.99, -0.14, 1.25, 0.040);
   w[3] = vec4(0.45, 0.89, 2.30, 0.020); w[4] = vec4(-0.77, 0.64, 4.10, 0.0095); w[5] = vec4(0.94, 0.34, 7.30, 0.0048);
   for (int i = 0; i < 6; i++) {
-    float a = w[i].w * exp(-att * w[i].z);
+    float a = w[i].w * exp(-att * w[i].z) * (i > 2 ? b : 1.0);
     float ph = dot(w[i].xy, p) * w[i].z - sqrt(9.81 * w[i].z) * t * 0.55 + float(i) * 1.7;
     float e = exp(sin(ph) - 1.0);
     h += a * (e * 2.0 - 0.84);
     g += w[i].xy * w[i].z * a * 2.0 * e * cos(ph);
   }
   return h;
+}`;
+
+/* ── Der Strang: die acht Wurzeln des Baums, von der Wasserlinie bis zum Grund ein Stück ─────────────
+   t = Weg den Strang hinab in m, 0 am Stamm. Die Zeichenplätze ab uAb gehören nur ihm. */
+const STRANG = `
+uniform uint uAb;           // erster Tropfen des Strangs
+uniform float uStrangWeg;   // t auf Augenhöhe
+uniform vec4 uStrangAt;     // x, z des Stamms, Größe des Baums, Maß (Telefon schmaler)
+uniform float uEnden[8];    // wie weit jede Wurzel reicht; die erste erreicht den Grund
+uniform float uZone;        // t, ab dem nur noch eine Wurzel weiterläuft
+uniform float uBlaetter[24]; // t der 24 Gefühle
+uniform int uBlatt;         // gewähltes Gefühl oder -1
+uniform float uBlattDa;     // 0..1
+// Winkel am Stamm (wie ANSATZ in formen.js), Auslage m, Halbmesser m, Phase
+const vec4 WURZ[8] = vec4[8](vec4(0.3, 0.55, 0.170, 0.0), vec4(1.25, 1.35, 0.120, 1.0), vec4(2.0, 0.95, 0.090, 2.4), vec4(2.9, 1.85, 0.150, 3.1),
+  vec4(3.75, 1.2, 0.100, 4.0), vec4(4.4, 1.5, 0.125, 5.2), vec4(5.15, 0.85, 0.080, 0.6), vec4(5.85, 1.75, 0.115, 1.9));
+float mass() { return uStrangAt.w; }
+vec2 achse(float t) {
+  float k = smoothstep(2.0, 16.0, t) * smoothstep(0.0, 5.0, uEnden[0] - t);
+  return vec2(0.50 * sin(t * 0.23 + 0.4) + 0.20 * sin(t * 0.61 + 1.0), 0.36 * sin(t * 0.19 + 2.0) + 0.14 * sin(t * 0.53)) * k * mass();
+}
+vec3 wurzel(int i, float t) {
+  vec4 w = WURZ[i]; float am = 0.42 * uStrangAt.z / 7.6, u = clamp(t, 0.0, 1e4);
+  float weit = mix(am, w.y * mass(), 1.0 - exp(-u / 1.9)) * mix(1.0, 0.20, smoothstep(6.0, uZone * 0.62, u));
+  if (i == 0) weit *= 1.0 - smoothstep(uZone * 0.25, uZone * 0.8, u);
+  float a = w.x + (0.42 * sin(u * 0.21 + w.w) + 0.16 * sin(u * 0.77 + w.w * 3.0)) * smoothstep(0.0, 3.0, u) + u * 0.022;
+  return vec3(achse(u) + vec2(cos(a), sin(a)) * weit, -t).xzy;
+}
+float halbmesser(int i, float t) {
+  float r = WURZ[i].z * (1.0 + 1.5 * exp(-max(t, 0.0) / 0.8));
+  if (i == 0) { r *= mix(1.0, 0.34, smoothstep(4.0, uZone, t)); r += smoothstep(uEnden[0] - 24.0, uEnden[0] - 1.5, t) * 0.20 + 0.22 * exp(-max(uEnden[0] - t, 0.0) / 0.7); }
+  else r *= sqrt(max(0.0, 1.0 - t / uEnden[i]));
+  return r * sqrt(mass());
+}
+/** Ort eines Strangtropfens relativ zum Stamm; d verschiebt ihn entlang der Faser (für die Strichrichtung).
+    n = Normale, q = Halbmesser der Faser, licht = Rille 0..1, da = 0 für Plätze ohne Wurzel */
+vec3 faser(uint id, vec4 h, vec4 j, float t, float d, out vec3 n, out float q, out float rille, out float da) {
+  da = t < -0.05 || t > uEnden[0] ? 0.0 : 1.0;
+  int i = h.y < 0.26 ? 0 : 1 + int((h.y - 0.26) / 0.74 * 6.999);
+  if (t > uEnden[i] * 0.985) i = 0;
+  float th = j.x * TAU; n = vec3(cos(th), 0.0, sin(th));
+  if (j.w < 0.30) { // Seitenwurzeln: gehen waagerecht ab, sinken, gabeln sich zweimal
+    float schritt = 0.55, m = floor(t / schritt), s = clamp(fract(t / schritt) + d * 1.3, 0.0, 1.0), tm = (m + 0.5) * schritt;
+    vec4 z = zufall(uint(int(m) * 8 + i) + 77u, 201u);
+    float tief = smoothstep(uZone * 0.8, uZone, tm) * (1.0 - smoothstep(uEnden[0] - 30.0, uEnden[0] - 6.0, tm));
+    if (z.x > mix(0.8, 0.35, tief) || tm > uEnden[0] - 0.8) { da = 0.0; return vec3(0.0); }
+    float gabel = floor(j.z * 4.0) - 1.5, l = (0.30 + 1.25 * z.y * z.y) * mass() * (1.0 - 0.12 * abs(gabel)) * mix(1.0, 0.7, tief);
+    float a = z.z * TAU + gabel * 0.42 * smoothstep(0.25, 1.0, s) + 0.25 * sin(s * 7.0 + z.w * 6.0);
+    q = halbmesser(i, tm) * 0.30 * (1.0 - s) + 0.0025; rille = 0.8;
+    return wurzel(i, tm) + vec3(cos(a) * l * s, -l * (0.12 * s + 0.85 * s * s) + 0.03 * sin(s * 11.0 + z.w * 9.0) * l, sin(a) * l * s) + n * q;
+  }
+  // jede Wurzel ist aus Strängen gedreht, mit Verdickungen; am Grund laufen sie auseinander
+  t += d; float ki = i == 0 ? 7.0 : 4.0, x = j.x * ki, s = floor(x), u = fract(s * 0.618 + float(i) * 0.31);
+  float r = halbmesser(i, t) * (1.0 + 0.16 * sin(t * 0.83 + float(i) * 2.0) + 0.10 * sin(t * 2.1 + float(i))), ende = i == 0 ? exp(-max(uEnden[0] - t, 0.0) / 0.55) : 0.0;
+  float w = s / ki * TAU + t * (0.34 + 0.22 * u) + 0.7 * sin(t * 0.47 + s * 2.1) + 0.3 * sin(t * 1.3 + s), weit = r * (0.62 + 0.16 * sin(t * 0.9 + s * 1.7)) + 1.1 * ende * mass(); vec3 m = vec3(cos(w), 0.0, sin(w));
+  th = fract(x) * TAU; n = vec3(cos(th), 0.0, sin(th)); q = r * (0.30 + 0.26 * u) * (1.0 - 0.55 * ende); rille = clamp(0.55 + 0.6 * dot(n, m), 0.0, 1.0);
+  vec3 p = wurzel(i, t) + m * weit + n * q; n = normalize(n + 0.7 * m); return p;
 }`;
 
 /** Lichtbündel: das Muster der Wellen, entlang der gebrochenen Sonne in die Tiefe gezogen */
@@ -112,6 +175,7 @@ void main() {
 /* ── Lage der Tropfen ──────────────────────────────────────── */
 export const LAGE_FS = `${KOPF}
 ${WELLEN}
+${STRANG}
 float hoch(float x, float n) { return x < 1e-6 ? 0.0 : pow(x, n); }
 // isnan() darf der Metal-Übersetzer wegkürzen, das Bitmuster nicht
 bool kaputt(float x) { return (floatBitsToUint(x) & 0x7f800000u) == 0x7f800000u; }
@@ -128,8 +192,7 @@ uniform int uForm, uArt;
 uniform float uDa;       // wie viele Tropfen der Form schon da sind
 uniform mat3 uM; uniform vec3 uAt;
 uniform float uFlaeche;  // Tropfen auf der Wasserfläche
-uniform float uStrang;   // Wurzelstrang am Rand
-uniform float uStrangX;
+uniform float uStrangFahrt; // Weg den Strang hinab in diesem Bild
 uniform int uGefuehl;    // 0 = Reise, 1..24 = Zustand des Wassers
 uniform float uSeit;     // s seit Beginn des Zustands
 uniform vec2 uMitte;     // Bildmitte des Zustands
@@ -159,7 +222,8 @@ vec3 bahn(float a, vec2 o) {
   return c + vec3(cos(a) * o.x * 0.9, o.y, sin(a) * o.x) * r;
 }
 
-vec3 form(vec3 q, vec4 h, uint id, vec3 rich, inout vec4 c, inout float gr) {
+bool gNeu = false; // die Form verlangt einen Platz ohne Weg dorthin
+vec3 form(vec3 q, vec4 h, uint id, vec4 rich, inout vec4 c, inout float gr) {
   float t = uTime;
   if (uArt == ${ART.schwarm}) {
     vec4 f = zufall(id / 16u, 5u);
@@ -239,17 +303,28 @@ vec3 form(vec3 q, vec4 h, uint id, vec3 rich, inout vec4 c, inout float gr) {
     q.y += z.y * 0.012 * atem;
     q.xy += dreh(vec2(0.007, 0.0), t * 0.7 + q.y * 9.0) * z.z * (1.0 + 2.2 * uRegion.z);
     q.xy += 0.0035 * vec2(sin(t * 5.0 + h.x * 40.0), cos(t * 4.3 + h.y * 40.0)) * z.x * (0.5 + 2.0 * uRegion.x);
-    if (!innen) { float f = fract(h.z + t * (0.10 + 0.07 * h.w)); q += rich * (f - 0.5) * 9.0; c.a *= sin(f * 3.1416) * 1.3; }
+    if (!innen) { float f = fract(h.z + t * (0.10 + 0.07 * h.w)); q += rich.xyz * (f - 0.5) * 9.0; c.a *= sin(f * 3.1416) * 1.3; }
     c.a *= mix(1.0, innen ? 0.28 + 1.0 * hell : 0.6, alle);
     c.rgb *= 1.0 + 0.5 * hell;
     gr *= 1.0 + 0.5 * hell * float(innen);
     return q;
   }
   if (uArt == ${ART.baum}) {
-    float o = max(q.y, 0.0);
-    q.x += (sin(t * 0.55 + q.y * 2.5) * 0.010 + sin(t * 1.7 + q.x * 13.0 + q.y * 9.0) * 0.0022) * o;
-    q.z += cos(t * 0.48 + q.x * 3.0) * 0.008 * o;
-    q.x += (sin(t * 0.8 + q.y * 8.0) * 0.02) * max(-q.y, 0.0);
+    float g = length(uM[0]), b = boe(uAt.xz + q.xz * g + vec2(0.0, uTime * 0.0), t), o = max(q.y, 0.0);
+    // Die Dünung wiegt den Stamm, die Böe biegt die Äste, die Blätter zittern in ihr
+    float ph = dot(vec2(0.86, 0.51), uAt.xz) * 0.42 - 1.116 * t;
+    q.x += (0.008 * sin(ph) + 0.030 * b * o + 0.006 * sin(t * 1.3 + q.y * 5.0) * b) * o; q.z += 0.010 * b * o * sin(t * 0.7 + q.x * 3.0);
+    if (rich.w > 0.004) { // Laub
+      float zit = 0.0012 + 0.0052 * b; q.xy += zit * vec2(sin(t * (5.0 + 4.0 * h.x) + h.y * 40.0), cos(t * (4.0 + 5.0 * h.z) + h.x * 40.0));
+      if (h.z < 0.022) { // ein paar lassen los: fallen, liegen auf dem Wasser, sinken an den Wurzeln hinab
+        float P = 52.0, f = fract(t / P + h.x), tl = (f - 0.62) * P; gr *= smoothstep(0.0, 0.10, f); gNeu = f < 0.004;
+        if (tl > 0.0) {
+          float hoch0 = q.y * g, v = 0.72 + 0.3 * h.y, ta = hoch0 / v, tr = min(tl, ta); vec2 w = vec2(0.42, 0.20) * tr + vec2(sin(tr * 2.1 + h.y * 9.0), cos(tr * 1.7 + h.x * 9.0)) * 0.30 * smoothstep(0.0, 1.0, tr);
+          float ruht = clamp(tl - ta, 0.0, 6.0); w += vec2(0.20, 0.12) * ruht; q.xz += w / g; q.y -= v * tr / g; gr *= 1.35;
+          if (tl > ta) { vec2 gg; q.y = (welle(uAt.xz + q.xz * g, t, 0.3, gg) + 0.02) / g; float sk = tl - ta - 6.0; if (sk > 0.0) { q.y -= sk * 0.42 / g; q.xz *= mix(1.0, 0.35, smoothstep(0.0, 9.0, sk)); q.xz += 0.35 / g * vec2(sin(sk * 1.1 + h.x * 9.0), cos(sk * 0.9)) * smoothstep(0.0, 2.0, sk); } }
+        }
+      }
+    }
     return q;
   }
   return q;
@@ -426,6 +501,58 @@ Zustand gefuehl(int m, vec4 h, vec4 j, vec3 p, float X, float Y) {
   return Zustand(g, k, clamp(l, 0.0, 1.0), s, e, hart);
 }
 
+/** Ein Tropfen des Strangs: folgt seinem Platz ohne Nachschwingen, gibt der Hand nach und kommt zurück. oV.xyz trägt die Strichrichtung. */
+void strangTropfen(uint id, vec4 h, vec4 j, vec3 p, vec4 V, vec4 C, float gr0, vec3 schub, float lebhaft) {
+  vec3 stamm = vec3(uStrangAt.x, uStrangWeg, uStrangAt.y), ziel, n, zug = vec3(0.0); float gr, eigen = 0.0, q = 0.01, rille = 1.0, da = 1.0, t; vec4 farbe;
+  float bio = smoothstep(700.0, 1300.0, uTiefe);
+  // Leuchten wandert als Welle hinab: Plankton, das an der Wurzel entlang geweckt wird
+  float front = 7.5 - fract(uTime / 12.0) * 26.0;
+  if (h.z < 0.075) { // das Blatt eines Gefühls, das auf seiner Tiefe an der Wurzel hängen blieb
+    uint gruppe = id % 3u; int k = -1; int z = 0;
+    for (int i = 0; i < 24; i++) if (abs(uBlaetter[i] - uStrangWeg) < 9.0) { if (uint(z) % 3u == gruppe) k = i; z++; }
+    if (uBlatt >= 0 && uBlattDa > 0.02 && gruppe != 1u) k = uBlatt;
+    if (k < 0) { ziel = stamm; da = 0.0; gr = 0.01; t = 0.0; farbe = vec4(0.0); }
+    else {
+      bool wahl = k == uBlatt; vec4 f = zufall(uint(k), 311u); t = uBlaetter[k]; float an = wahl ? uBlattDa : 0.0;
+      float seite = wahl || k % 2 == 0 ? -1.0 : 1.0, L = (0.34 + 0.10 * f.x) * mass() * (1.0 + 0.9 * an);
+      vec3 fuss = wurzel(0, t); float r = halbmesser(0, t) * 1.1;
+      vec2 aus = normalize(vec2(seite * 0.85, 0.75)); vec3 basis = fuss + vec3(aus.x, 0.0, aus.y) * (r + 0.10 * mass()) + vec3(0.0, 0.05, 0.0);
+      float wieg = 0.10 * sin(uTime * 0.6 + f.y * 6.0), a = -0.75 * seite - 1.5708 * (seite > 0.0 ? 0.0 : 2.0) + wieg; // hängt schräg nach unten außen
+      vec2 lang = vec2(cos(a), sin(a) - 0.25); lang = normalize(vec2(seite * abs(lang.x), -abs(lang.y))); vec2 quer = vec2(-lang.y, lang.x);
+      float u = j.x, breit = 0.235 * pow(sin(3.1416 * pow(clamp(u, 0.001, 0.999), 0.80)), 0.85), v = j.y * 2.0 - 1.0; bool stiel = j.z < 0.09;
+      if (stiel) { vec3 von = fuss + vec3(aus.x, 0.0, aus.y) * r * 0.8; ziel = mix(von, basis, u); zug = normalize(basis - von) * 0.03; v = 0.0; }
+      else { ziel = basis + vec3(lang * u + quer * v * breit, 0.10 * sin(u * 3.0) + 0.18 * v * v * breit) * L; zug = vec3(lang + quer * v * 0.55 * (1.0 - u), 0.0) * 0.045 * L / 0.4; }
+      ziel += stamm; float ader = max(1.0 - smoothstep(0.0, 0.10, abs(v)), 0.55 * pow(0.5 + 0.5 * sin((u + abs(v) * 0.22) * 46.0), 6.0));
+      farbe = vec4(mix(vec3(0.50, 0.68, 0.66), vec3(0.96, 0.99, 0.95), clamp(0.25 + 0.75 * ader + 0.35 * an, 0.0, 1.0)), 0.95); gr = (0.011 + 0.004 * j.w) * mass() * (1.0 + 0.6 * an);
+      eigen = an * (0.34 + 0.10 * sin(uTime * 0.9)) * (0.6 + 0.6 * ader) * mix(0.5, 1.0, bio);
+    }
+  } else {
+    // oben reicht der Strang bis zum Stamm, tiefer genügt das Fenster um die Augenhöhe
+    if (uGefuehl == 0 && uStrangWeg < mix(22.0, 42.0, h.w)) t = h.x * (uStrangWeg + 7.0); else { float F = 12.6; t = uStrangWeg + mod(h.x * F - uStrangWeg, F) - F * 0.5; }
+    ziel = faser(id, h, j, t, 0.0, n, q, rille, da) + stamm;
+    vec3 n2; float a, b, c; zug = faser(id, h, j, t, 0.06, n2, a, b, c) + stamm - ziel; zug *= (0.050 + 0.075 * j.y * j.y + min(q, 0.2) * 0.30) * mass() / max(length(zug), 1e-3);
+    float l = clamp(0.10 + 1.0 * pow(max(0.0, dot(n, normalize(vec3(0.50, 0.0, 0.62)))), 1.3) * (0.35 + 0.65 * rille) + 0.14 * max(0.0, -n.x) + (fract(j.z * 7.3) - 0.5) * 0.13, 0.0, 1.0);
+    if (uBlatt >= 0) l = mix(l, 0.30 + 0.70 * l, uBlattDa);
+    farbe = vec4(mix(vec3(0.050, 0.155, 0.185), vec3(0.80, 0.90, 0.86), l), 0.94); gr = 0.0095 * mix(1.0, 1.05, mass()) + 0.085 * min(q, 0.13);
+    farbe.a *= smoothstep(uEnden[0], uEnden[0] - 0.4, t) * mix(1.0, smoothstep(1.0, 11.0, t), smoothstep(17.0, 24.0, uStrangWeg));
+  }
+  float hoehe = ziel.y; ziel.y += 0.0;
+  if (da < 0.5) farbe.a = 0.0;
+  if (bio > 0.0 && da > 0.5) {
+    float s = hoehe - front, welle = smoothstep(-0.5, 0.0, s) * exp(-max(s, 0.0) / 2.1) * step(fract(j.z * 13.7), 0.5) * (0.35 + 0.65 * fract(h.z * 91.0));
+    float lampe = smoothstep(3900.0, 4300.0, uTiefe); eigen = max(eigen, bio * (welle * mix(0.62, 0.10, lampe) + 0.05 * (1.0 - lampe) * step(fract(j.y * 31.0), 0.12)));
+    if (uBlatt >= 0) eigen = max(eigen, uBlattDa * bio * 0.5 * exp(-abs(t - uBlaetter[uBlatt]) / 0.8) * step(fract(j.z * 13.7), 0.6));
+  }
+  bool weg = uSprung > 0.5 || abs(ziel.y - p.y) > 2.5 || distance(ziel.xz, p.xz) > 6.0 || kaputt(vec4(p, 0.0));
+  p = weg ? ziel : mix(p, ziel, 1.0 - exp(-uDt * 5.5)) + schub * uDt * 0.55;
+  if (uStoss.z >= 0.0 && uStoss.z < 2.5) { vec2 d = p.xy / max(-p.z, 1.0) * 10.0 - uStoss.xy; float l = length(d), ring = glocke(l - uStoss.z * 5.0, 0.8) * exp(-uStoss.z * 1.7); p.xy += d / max(l, 0.3) * ring * uDt * 3.0; lebhaft += ring; }
+  float a = uSprung > 0.5 ? 1.0 : 1.0 - exp(-uDt * 3.0);
+  if (weg && uSprung < 0.5) C = vec4(farbe.rgb, 0.0); C = mix(C, farbe, a); if (kaputt(C)) C = vec4(0.0);
+  float reiz = uBio * 1.7 * smoothstep(0.08, 0.5, lebhaft) * step(fract(h.z * 57.0), 0.75) * (0.35 + 0.65 * j.z) * da;
+  float w = max(eigen + (V.w - eigen) * exp(-uDt * (V.w > eigen ? 0.9 : 2.2)), reiz); if (weg || kaputt(w)) w = uSprung > 0.5 ? eigen : 0.0;
+  oP = vec4(p, uSprung > 0.5 ? gr : mix(gr0, gr, a)); oV = vec4(zug, w); oC = C;
+}
+
 void main() {
   ivec2 at = ivec2(gl_FragCoord.xy);
   uint id = uint(at.y * ${BREITE} + at.x);
@@ -433,7 +560,8 @@ void main() {
   vec4 h = zufall(id, 1u), j = zufall(id, 2u);
   vec3 p = P.xyz, v = V.xyz;
   float dt = uDt;
-  p.y += uFahrt;
+  bool strang = id >= uAb;
+  p.y += strang ? uStrangFahrt : uFahrt;
 
   vec3 blick = uRot * p;
   float z = max(-blick.z, 0.3);
@@ -441,6 +569,8 @@ void main() {
   vec2 fl = texture(uFluid, schirm * 0.5 + 0.5).xy;
   vec3 schub = transpose(uRot) * vec3(fl * 2.0 * uTan * z, 0.0) * exp(-z * 0.045);
   float lebhaft = length(fl);
+
+  if (strang) { strangTropfen(id, h, j, p, V, C, P.w, schub, lebhaft); return; }
 
   // freies Wasser
   float groesse = 0.008 + 0.016 * h.y * h.y * h.y + (h.x > 0.99 ? 0.012 : 0.0);
@@ -459,7 +589,8 @@ void main() {
     if (q.w > 0.0 && h.w < uDa) {
       vec4 fc = texelFetch(uFCol, fa, 0), fd = texelFetch(uFDir, fa, 0);
       eigen = fd.w; float gr = q.w;
-      ziel = uAt + uM * form(q.xyz, h, id, fd.xyz * 0.5, fc, gr);
+      ziel = uAt + uM * form(q.xyz, h, id, vec4(fd.xyz * 0.5, fd.w), fc, gr); weg = gNeu;
+      if (uArt == ${ART.baum}) eigen = 0.0;
       groesse = gr * length(uM[0]); farbe = fc; frei = false; feder = uArt == ${ART.schwarm} ? 5.0 : uArt == ${ART.baum} ? 9.0 : 3.6;
       if (uArt != ${ART.baum}) ziel += drift(ziel * 1.6, uTime * 2.2) * 0.075 * uUnruhe * (0.4 + h.x); // aufgewühltes Wasser verwischt die Form
       if (uArt == ${ART.raucher} && q.y > 10.0) { feder = 7.0; weg = fract((float(id % 220u) + zufall(id % 220u, 71u).x) / 220.0 + uTime * 0.036) < 0.012; }
@@ -479,12 +610,6 @@ void main() {
         float s = fract(uTime * 0.7 + h.z * 9.0); ziel.y += kamm * (s * 1.1 - s * s * 1.15) * 0.8; ziel.x += s * 0.3; farbe = vec4(1.0, 1.0, 1.0, kamm * 0.9); groesse *= 0.55;
       }
       frei = false; feder = 14.0;
-    } else if (id < 1500u && uStrang > h.w) {
-      // Der Wurzelstrang läuft die ganze Tiefe mit
-      float hoehe = 9.0 * uTan * 2.6, y = mod(h.x * hoehe + uWeg, hoehe) - hoehe * 0.5, Y = y - uWeg, a = j.y * TAU;
-      ziel = vec3(uStrangX + 0.22 * sin(Y * 0.31) + 0.09 * sin(Y * 0.83 + 1.0) + cos(a) * 0.035, y, -9.0 + 0.3 * cos(Y * 0.4) + sin(a) * 0.035);
-      if (j.x > 0.72) ziel.xy += vec2(sin(floor(Y * 1.4) * 5.0), -0.35) * fract(Y * 1.4) * 0.55 * vec2(1.0, 1.0);
-      farbe = vec4(mix(vec3(0.24, 0.38, 0.42), vec3(0.88, 0.92, 0.89), 0.5 + 0.5 * cos(a - 0.9)), 0.8); groesse = 0.026; frei = false; feder = 8.0; weg = abs(ziel.y - p.y) > 3.0;
     }
   }
 
@@ -502,9 +627,11 @@ void main() {
     if (id % 48u == 7u && uTiefe > 0.5 && h.w > blatt && uGefuehl == 0) {
       groesse = 0.030; farbe = vec4(mix(vec3(0.20, 0.42, 0.42), vec3(0.86, 0.93, 0.88), j.z), 0.9);
       v += vec3(sin(uTime * 0.9 + h.x * 30.0), -0.55, cos(uTime * 0.7 + h.y * 30.0)) * dt * 0.55;
+      vec2 zu = p.xz - uStrangAt.xy; float ab = length(zu) + 1e-3; // sie sinken an den Wurzeln entlang
+      v.xz += (vec2(-zu.y, zu.x) * 0.30 - zu * clamp(ab - 1.1 * mass(), -0.6, 1.2) * 0.45) / ab * dt * step(-zu.y - uStrangAt.y, 40.0);
     }
     p += v * dt;
-    if (uGefuehl == 0 && uCamY > -1.0) farbe.a *= 0.0;
+    if (uGefuehl == 0 && (uCamY > -1.0 || p.y + uCamY > -0.1)) farbe.a *= 0.0; // in der Luft gibt es keine freien Tropfen
     if (uGefuehl == 13) farbe.a *= 0.06;
     if (uMisch > 0.5) { vec4 n = zufall(id, 9u + uint(uTime * 60.0)); float zn = 1.0 + 29.0 * n.z; p = transpose(uRot) * vec3((n.xy * 2.0 - 1.0) * vec2(uTan * uAspect, uTan) * zn * 1.2, -zn); v = vec3(0.0); V.w = 0.0; }
     // Rand des Blickfelds: wer hinausläuft, kommt gegenüber wieder herein
@@ -513,6 +640,8 @@ void main() {
     if (zz < nah) zz += fern - nah; else if (zz > fern) zz -= fern - nah;
     vec2 r = vec2(uTan * uAspect, uTan) * zz * 1.22;
     vec3 n = vec3(mod(b.xy + r, 2.0 * r) - r, -zz);
+    // oben oder unten hinaus: an neuer Stelle wieder herein. So löst sich eine Wolke auf, statt als Vorhang mitzulaufen
+    if (abs(b.y) > r.y && uGefuehl == 0) { vec4 q = zufall(id, 400u + uint(uTime * 60.0)); zz = nah + (fern - nah) * q.z; r = vec2(uTan * uAspect, uTan) * zz * 1.22; n = vec3((q.x * 2.0 - 1.0) * r.x, -sign(b.y) * r.y * (0.9 + 0.1 * q.y), -zz); v = vec3(0.0); }
     if (distance(n, b) > 0.01) { p = transpose(uRot) * n; }
   } else {
     // gedämpfte Feder, geschlossen gelöst: bleibt bei jeder Bildrate stabil
@@ -532,6 +661,7 @@ void main() {
   // Farbe, Größe und Licht folgen langsam, Bewegungsreiz lässt Plankton aufleuchten und langsam verlöschen
   float a = hart > 0.5 ? 1.0 : 1.0 - exp(-dt * (uArt == ${ART.schwarm} && uGefuehl == 0 ? 6.0 : 2.2));
   C = mix(C, farbe, a); if (weg) C.a *= 0.2;
+  if (frei && uGefuehl == 0 && p.y + uCamY > -0.1) C.a *= exp(-dt * 10.0); // gelöst, aber noch in der Luft
   if (kaputt(C)) C = kaputt(farbe) ? vec4(0.0) : farbe;
   P.w = mix(P.w, groesse, a);
   // Biolumineszenz auf Berührung haben die Einzeller im freien Wasser, nicht die Tiere der Reise
@@ -628,36 +758,44 @@ uniform float uDpr;
 uniform int uForm;
 uniform float uDa;
 uniform mat3 uM;
-uniform int uSpiegel;    // 1 = Spiegelbild auf dem Wasser
+uniform uint uAb;        // ab hier gehören die Tropfen dem Strang
+uniform int uVersatz;    // erster Tropfen dieses Aufrufs
+uniform int uSpiegel;    // 1 = Spiegelbild auf dem Wasser, 2 = der Strang gespiegelt an der Unterseite der Fläche
 uniform vec3 uSonne;     // Tageslicht je Farbe in dieser Tiefe
 uniform float uTag;
 uniform vec4 uLampe;     // Mitte xy im Bild (-1..1), Halbmesser, Stärke
 uniform vec3 uKamera;    // scheinbare Fahrt der Tropfen, m/s
 uniform float uTiefe;
 uniform int uGefuehl;
+uniform float uLeise;    // 1 = ein Vers ist zu lesen, der Zustand tritt zurück
 uniform float uBelichtung; // s, wie lange ein Tropfen seinen Weg zeichnet
 uniform float uSelbst;   // 1 = die Form trägt ihr Licht schon in der Farbe
 uniform vec4 uRuhig[6];  // Textflächen, Pixel von oben links
-uniform float uRest[6];     // was davor noch zu sehen bleibt, je Fläche
+uniform float uRest[6];     // was davor noch zu sehen bleibt, je Fläche; 0 = Vers, dort und 30 px darum herum nichts
 uniform int uTexte;
 out vec2 vO;
 out vec4 vF;
 out float vWeich;
 bool unten(vec3 p) { vec3 b = uRot * p; if (b.z > -0.3) return true; return linse(b.xy / (-b.z * uTan * vec2(uAspect, 1.0))) < 0.0; }
 void main() {
-  ivec2 at = ivec2(gl_InstanceID % ${BREITE}, gl_InstanceID / ${BREITE});
-  uint id = uint(gl_InstanceID);
+  int nr = gl_InstanceID + uVersatz; ivec2 at = ivec2(nr % ${BREITE}, nr / ${BREITE});
+  uint id = uint(nr);
   vec4 P = texelFetch(uP, at, 0), C = texelFetch(uC, at, 0), V = texelFetch(uV, at, 0);
   vec3 p = P.xyz; float hoch = p.y + uCamY; // Höhe über der Wasserlinie
   gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vO = vec2(0.0); vF = vec4(0.0); vWeich = 1.0;
-  if (C.a < 0.012 || (uSpiegel == 1 && hoch < 0.06)) return;
+  if (C.a < 0.012 || (uSpiegel == 1 && hoch < 0.06) || (uSpiegel == 2 && hoch > -0.02)) return;
   float a = C.a, selbst = 0.0; bool gebrochen = false;
-  vec3 lang = V.xyz + uKamera;
+  bool strang = id >= uAb; vec3 lang = strang ? vec3(0.0) : V.xyz + (hoch > -0.8 ? vec3(0.0) : uKamera);
   if (uSpiegel == 1) {
     // Spiegelpunkt, von der Dünung am Auftreffpunkt verzogen
     float t = uCamY / (uCamY + hoch); vec2 xz = p.xz * t, g; welle(xz, uTime, length(xz) * 0.05, g);
     p.y = -hoch - uCamY; p.xy += vec2(g.x * 2.2, g.y * 6.0) * hoch * 0.55; lang.y = -lang.y;
     a *= 0.42 * smoothstep(0.0, 0.4, hoch) * mix(1.0, 0.55, smoothstep(0.0, 9.0, hoch));
+  } else if (uSpiegel == 2) {
+    // Außerhalb des Fensters (flacher als 41,4 Grad) spiegelt die Fläche: hier hängen die Wurzeln noch einmal, kopfüber
+    float t = uCamY / (uCamY + hoch); vec2 xz = p.xz * t, g; welle(xz, uTime, length(xz) * 0.05, g);
+    p.y = -hoch - uCamY; p.xy += vec2(g.x * 1.2, g.y * 1.6) * -hoch * 0.5; lang.y = -lang.y;
+    a *= 0.75 * (1.0 - smoothstep(0.80, 0.92, p.y / max(length(p.xz), 0.1))) * smoothstep(-14.0, -6.0, hoch);
   } else if (uCamY < 0.16 && uCamY > -90.0 && hoch > 0.0 && unten(p)) {
     // Über Wasser, von unten gesehen: Ort nach dem Brechungsgesetz auf der Fläche suchen
     float d = length(p.xz), h1 = max(-uCamY, 0.08), lo = 0.0, hi = d;
@@ -667,32 +805,32 @@ void main() {
     a *= smoothstep(0.05, 0.6, h1) * exp(-length(q) * 0.030) * (hoch < 0.3 ? smoothstep(30.0, 8.0, d) : 1.0);
     gebrochen = true;
   }
-  if (uCamY < 0.0 && uSpiegel == 0 && abs(hoch) < 0.4 && P.w < 0.09 && uGefuehl == 0) a *= smoothstep(13.0, 5.0, length(P.xz));
+  if (!strang && uCamY < 0.0 && uSpiegel == 0 && abs(hoch) < 0.4 && P.w < 0.09 && uGefuehl == 0) a *= smoothstep(13.0, 5.0, length(P.xz));
   vec3 b = uRot * p; float z = -b.z; if (z < 0.35) return;
   vec2 n = b.xy / (z * uTan * vec2(uAspect, 1.0));
   if (abs(n.x) > 1.15 || abs(n.y) > 1.15) return;
   if (abs(uCamY) < 9.0) { // geteilter Blick: jede Hälfte zeigt nur ihre Welt
     float l = linse(n); if (uSpiegel == 1 && l < 0.0) return;
-    if (l > 0.0 && hoch < -0.25 && uSpiegel == 0) return;
+    if (l > 0.0 && (hoch < -0.25 || strang) && uSpiegel == 0) return;
     if (l > 0.0 && gebrochen) return;
   }
   float px = uRes.y / (2.0 * uTan * z); // Pixel je m
   float gr = P.w * px;
   // Strich: Verwischung aus der Bewegung plus die Faser der Form
   vec3 zug = lang * uBelichtung;
-  uint blatt = id % 48u;
-  if (uForm >= 0 && uGefuehl == 0) { vec4 q = texelFetch(uFPos, ivec3(at, uForm), 0); vec4 h = zufall(id, 1u); if (q.w > 0.0 && h.w < uDa) { vec3 f = uM * (texelFetch(uFDir, ivec3(at, uForm), 0).xyz * 0.5); if (q.y < 10.0) zug += f * exp(-dot(V.xyz, V.xyz) * 0.05); blatt = 0u; selbst = uSelbst; } }
+  uint blatt = strang ? 0u : id % 48u; if (strang) zug = V.xyz;
+  if (!strang && uForm >= 0 && uGefuehl == 0) { vec4 q = texelFetch(uFPos, ivec3(at, uForm), 0); vec4 h = zufall(id, 1u); if (q.w > 0.0 && h.w < uDa) { vec3 f = uM * (texelFetch(uFDir, ivec3(at, uForm), 0).xyz * 0.5); if (q.y < 10.0) zug += f * exp(-dot(V.xyz, V.xyz) * 0.05); blatt = 0u; selbst = uSelbst; } }
   if (blatt == 7u && uTiefe > 0.5 && uGefuehl == 0 && P.w > 0.02) { vec4 h = zufall(id, 1u); float w = uTime * (0.5 + h.x) + h.y * 30.0; zug += vec3(cos(w), sin(w * 0.8), 0.0) * 0.075; }
   if (uGefuehl == 6) zug += vec3(0.0, 0.055, 0.0);
-  if (uSpiegel == 1) zug.y = -zug.y;
+  if (uSpiegel > 0) zug.y = -zug.y;
   vec2 s = (uRot * zug).xy * px;
-  if (hoch > -0.6 && hoch < 0.7 && uCamY > -6.0 && uGefuehl == 0 && zug == lang * uBelichtung) s = vec2(gr * 1.9, 0.0); // Tropfen der Fläche liegen flach
+  if (hoch > -0.6 && hoch < 0.7 && uCamY > -6.0 && uGefuehl == 0 && !strang && zug == lang * uBelichtung) s = vec2(gr * 1.9, 0.0); // Tropfen der Fläche liegen flach
   float len = min(length(s), 46.0 * uDpr); vec2 r = len > 0.01 ? s / max(length(s), 1e-4) : vec2(1.0, 0.0);
   // Schärfe: ganz nahe Tropfen werden weich und groß
   float unscharf = smoothstep(3.4, 0.9, z) * 4.0 * uDpr;
   if (uGefuehl == 0 && uCamY > -1.0) unscharf = 0.0;
   float dick = max(gr, 1.05 * uDpr) + unscharf;
-  a *= smoothstep(0.7, 2.6, z);
+  a *= uGefuehl == 0 && !strang ? smoothstep(1.2, 4.2, z) : smoothstep(0.7, 2.6, z);
   a *= min(1.0, gr / (1.05 * uDpr)) * (gr / (gr + unscharf * 0.85));
   a *= mix(1.0, 0.62, smoothstep(2.0, 24.0, len / dick)); vWeich = P.w > 0.07 ? 1.0 : clamp(0.35 + unscharf * 0.1, 0.35, 1.0);
   // Licht
@@ -701,6 +839,7 @@ void main() {
   else {
     float st = strahl(vec3(p.x, hoch, p.z), uTime);
     licht = uSonne * (0.62 + 1.5 * st * smoothstep(170.0, 30.0, uTiefe));
+    if (strang) licht *= 1.0 + 0.6 * smoothstep(14.0, 40.0, uTiefe) + 0.8 * smoothstep(60.0, 260.0, uTiefe); // der Faden bleibt auch im Dämmer zu sehen
     vec2 q = (n - uLampe.xy) * vec2(uAspect, 1.0); // Lampe: weiß, nach wenigen Metern verschluckt das Wasser zuerst Rot
     float kegel = uLampe.w * exp(-dot(q, q) / (uLampe.z * uLampe.z)) * 26.0 / (z * z * 0.16 + 10.0);
     licht = mix(licht + kegel * exp(-z * vec3(0.024, 0.011, 0.008)), vec3(1.0), selbst);
@@ -714,8 +853,9 @@ void main() {
   float e = V.w * exp(-z * 0.030) * mix(1.0, 0.25, uTag) * (gr + 0.4) / (gr + 0.4 + unscharf * 1.6);
   // Ruhe unter Texten
   float ruhe = 1.0; vec2 sp = vec2(n.x * 0.5 + 0.5, 0.5 - n.y * 0.5) * uRes / uDpr;
-  for (int i = 0; i < uTexte; i++) { vec2 q = max(uRuhig[i].xy - sp, sp - uRuhig[i].zw); float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0); float w = fract(sin(float(id)) * 4375.5); ruhe = min(ruhe, mix(uRest[i], 1.0, smoothstep(-10.0 + 90.0 * w * w, 16.0 + 130.0 * w * w, d))); }
+  for (int i = 0; i < uTexte; i++) { vec2 q = max(uRuhig[i].xy - sp, sp - uRuhig[i].zw); float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - (uRest[i] == 0.0 ? 40.0 : 0.0); float w = fract(sin(float(id)) * 4375.5); ruhe = min(ruhe, mix(uRest[i], 1.0, smoothstep(-10.0 + 90.0 * w * w, 16.0 + 130.0 * w * w, d))); }
   if (uCamY > 0.0 && hoch < 0.5) ruhe = 1.0;
+  if (uGefuehl > 0 && !strang && zufall(id, 2u).w > 0.13) ruhe *= 1.0 - uLeise;
   a *= ruhe; e *= ruhe;
   if (a < 0.008 && e < 0.01) return;
   vec2 ecke = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0 - 1.0;
