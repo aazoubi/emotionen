@@ -38,13 +38,14 @@ const quelle = (q) => {
 };
 const vers = (e) => {
   const b = mitVersen && beleg[e.id];
-  if (!b?.verse) return "";
+  if (!b?.verse || b.review === "pending") return "";
   const v = b.verse, noten = (v.footnotes ?? "").split("\n").filter(Boolean);
   const klein = (s) => esc(s).replace(/ﷺ/g, '<span class="segen">ﷺ</span>');
-  return `<section class="beleg" data-stelle="${v.surah}:${v.ayah}"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#${v.surah}:${v.ayah}">${v.arabic}</blockquote><p class="bedeutung">${esc(v.english)}</p>${noten.map((n) => `<p class="fussnote">${klein(n)}</p>`).join("")}<p class="stelle">Qur’an, ${esc(v.surahName)} ${v.surah}:${v.ayah}</p><p class="warum">${klein(b.why)}</p>${b.context ? `<p class="warum">${klein(b.context)}</p>` : ""}<p class="quelle">Linked to this feeling after ${quelle(b.source)}.</p></section>`;
+  return `<section class="beleg" data-stelle="${v.surah}:${v.ayah}"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#${v.surah}:${v.ayah}">${v.arabic}</blockquote><p class="bedeutung">${esc(v.english)}</p>${noten.map((n) => `<p class="fussnote">${klein(n)}</p>`).join("")}<p class="stelle">Qur’an, ${esc(v.surahName)} ${v.surah}:${v.ayah}</p><p class="warum">${klein(b.why)}</p>${b.context ? `<p class="warum">${klein(b.context)}</p>` : ""}<p class="quelle">Linked to this feeling after ${quelle(b.source)}. No scholar has reviewed the choice yet.</p></section>`;
 };
-const nachweis = mitVersen ? `<p>The verses are from the Qur’an. That a verse stands beside a feeling follows the source named under it, Amin Sabry or a classical commentary; no scholar has reviewed the selection yet. How the water moves is our own reading and has no source.</p>
+const nachweis = mitVersen ? `<p>The verses are from the Qur’an. That a verse stands beside a feeling follows the source named under it, Amin Sabry or a classical commentary; no scholar has reviewed the selection yet. For some feelings a verse is held back until one has. How the water moves is our own reading and has no source.</p>
 <p>Arabic text: <a href="https://tanzil.net">Tanzil Project</a>. English meaning: Saheeh International, Noor International Center, <a href="${belege.meta.english.url}">QuranEnc.com</a>, version ${belege.meta.english.version}. Typeface of the verses: Amiri Quran, <a href="schrift/OFL-AmiriQuran.txt">SIL Open Font License</a>.</p>` : "";
+const orte = nachSabry ? "<p>The places in the body follow Amin Sabry’s map wherever it names one. He puts compassion in the trunk of the tree; here it stands with the chest.</p>" : "";
 
 const bloecke = {
   wahl: ZONEN.map(([z, , tiefe]) => `<li><span class="wahl-tiefe">${tiefe}</span><ul>${emotionTree.filter((e) => e.zone === z).map((e) => `<li>${link(e)}</li>`).join("")}</ul></li>`).join("\n"),
@@ -53,7 +54,7 @@ const bloecke = {
     return `<article id="${e.id}" data-zone="${e.zone}"><h3 class="g-name">${e.name}</h3><p class="g-text">${esc(e.text)}</p><p class="g-ort">${name}, ${tiefe}. How the water moves: ${esc(e.motion)}.</p>${e.sea ? `<p class="g-fakt">${esc(e.sea)}</p>` : ""}${vers(e)}</article>`;
   }).join("\n"),
   koerper: REGIONEN.map(([r, name]) => `<li data-region="${r}"><h3><button type="button" aria-pressed="false">${name}</button></h3><p>${emotionTree.filter((e) => e.bodyRegion === r).map((e) => `<a href="#${e.id}" data-gefuehl="${e.id}">${e.name}</a>`).join(", ")}</p></li>`).join("\n"),
-  nachweis,
+  nachweis: orte + nachweis,
   zonen: ZONEN.map(([z, name, , k]) => {
     const zone = info[k], tiere = Object.entries(info).filter(([key, t]) => !key.startsWith("zone-") && t.meta === name);
     return `<section popover id="about-${z}" class="blatt" aria-labelledby="about-${z}-title">

@@ -19,6 +19,7 @@
     },
     "attribution": "Arabic text: Tanzil Project (tanzil.net). English meaning: Saheeh International, Noor International Center, QuranEnc.com, version 1.1.2.",
     "fields": {
+      "review": "pending = the verse stays hidden on the page until a scholar has looked at it. The entry is kept.",
       "verse.excerpt": "Optional shorter passage, cut only at a point where the sense is complete. If shown, mark it as part of the verse and link the full verse.",
       "source.type": "sabry = Amin Sabry himself links this verse to the feeling (or to the Arabic word named in the note). tafsir = classical commentary. scholarship = academic work (none used).",
       "source.says": "Summary by the editor, not a quotation. source.quote is a literal passage.",
@@ -29,6 +30,7 @@
   "feelings": [
     {
       "id": "lightness",
+      "review": "pending",
       "oldId": "leichtigkeit",
       "arabicName": "خفّة",
       "verse": {
@@ -211,6 +213,7 @@
     },
     {
       "id": "shame",
+      "review": "pending",
       "oldId": "scham",
       "arabicName": "خجل",
       "verse": {
@@ -275,6 +278,7 @@
     },
     {
       "id": "longing",
+      "review": "pending",
       "oldId": "sehnsucht",
       "arabicName": "حنين",
       "verse": {

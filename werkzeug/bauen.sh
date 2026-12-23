@@ -2,27 +2,28 @@
 # Legt genau die öffentlichen Dateien nach dist/. Übersetzt nichts: Skripte, Stil, Schrift und Bilder wandern nur
 # unter a/<Prüfsumme>/, damit sie dauerhaft im Cache bleiben dürfen, und die beiden HTML-Seiten zeigen dorthin.
 set -euo pipefail
+ziel=${1:-dist} # ein anderer Ordner, wenn dist/ gerade veröffentlicht wird
 cd "$(dirname "$0")/.."
 
 node werkzeug/inhalt.mjs --pruefen
 teile=(ozean.css js schrift bilder)
 summe=$(find "${teile[@]}" -type f ! -name .DS_Store -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256 | cut -c1-12)
 
-rm -rf dist
-mkdir -p "dist/a/$summe"
-cp -R "${teile[@]}" "dist/a/$summe/"
-cp icon.svg apple-touch-icon.png preview.jpg robots.txt sitemap.xml dist/
-find dist -name .DS_Store -delete
+rm -rf "$ziel"
+mkdir -p "$ziel/a/$summe"
+cp -R "${teile[@]}" "$ziel/a/$summe/"
+cp icon.svg apple-touch-icon.png preview.jpg robots.txt sitemap.xml "$ziel/"
+find "$ziel" -name .DS_Store -delete
 
 # Ohne Verse (SHOW_EVIDENCE in data.js) bleibt auch ihre Schrift hier
-grep -q 'class="vers"' index.html || rm -f "dist/a/$summe/schrift/"{amiri-quran.woff2,OFL-AmiriQuran.txt}
+grep -q 'class="vers"' index.html || rm -f "$ziel/a/$summe/schrift/"{amiri-quran.woff2,OFL-AmiriQuran.txt}
 
 for seite in index.html 404.html; do
-  SUMME=$summe perl -0pe 's/[ \t]*<!--.*?-->\n?//gs; s{(href|src)="/?(ozean\.css|js/|schrift/|bilder/)}{$1="/a/$ENV{SUMME}/$2}g' "$seite" > "dist/$seite"
+  SUMME=$summe perl -0pe 's/[ \t]*<!--.*?-->\n?//gs; s{(href|src)="/?(ozean\.css|js/|schrift/|bilder/)}{$1="/a/$ENV{SUMME}/$2}g' "$seite" > "$ziel/$seite"
 done
 
 # Hash des Inline-Skripts für die CSP, aus der fertigen Seite gelesen
-skript=$(perl -0ne 'print $1 if m{<script>(.*?)</script>}s' dist/index.html | openssl dgst -sha256 -binary | base64)
-sed "s|@SKRIPT@|sha256-$skript|; /^#/d" _headers > dist/_headers
+skript=$(perl -0ne 'print $1 if m{<script>(.*?)</script>}s' "$ziel/index.html" | openssl dgst -sha256 -binary | base64)
+sed "s|@SKRIPT@|sha256-$skript|; /^#/d" _headers > "$ziel/_headers"
 
-echo "dist/ fertig, a/$summe, $(find dist -type f | wc -l | tr -d ' ') Dateien, $(du -sk dist | cut -f1) KB"
+echo "$ziel/ fertig, a/$summe, $(find "$ziel" -type f | wc -l | tr -d ' ') Dateien, $(du -sk "$ziel" | cut -f1) KB"

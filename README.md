@@ -30,17 +30,12 @@ node werkzeug/inhalt.mjs
 
 `node werkzeug/inhalt.mjs --pruefen` ändert nichts und meldet Abweichungen, auch bei Tiefen, Druck und Temperatur.
 
-## Koranverse, noch nicht eingeschaltet
+## Koranverse
 
-`belege/evidence.json` enthält zu 20 Gefühlen einen Vers mit Quelle, `belege/PRUEFLISTE.md` erklärt die Auswahl. Solange
-`SHOW_EVIDENCE` in `data.js` auf `false` steht, kommt nichts davon in die Seite. Ansehen, ohne etwas umzuschalten:
-
-```bash
-node werkzeug/inhalt.mjs --vorschau
-```
-
-schreibt `vorschau.html` (nicht versioniert), mit `--sabry` auch die Körperorte nach Sabrys Karte (`BODY_PLACES`).
-Einschalten: Schalter in `data.js` umlegen, `node werkzeug/inhalt.mjs`, `werkzeug/bauen.sh`.
+`belege/evidence.json` enthält zu 20 Gefühlen einen Vers mit Quelle, `belege/PRUEFLISTE.md` erklärt die Auswahl. Gezeigt werden 17:
+Einträge mit `review: "pending"` (Leichtigkeit, Sehnsucht, Scham) bleiben verborgen, bis ein Gelehrter sie gesehen hat, und kommen
+nicht nach `dist/`. Die Seite sagt offen, dass noch kein Gelehrter die Auswahl geprüft hat. Schalter für alles: `SHOW_EVIDENCE`
+in `data.js`. Die Körperorte folgen Amin Sabrys Karte (`BODY_PLACES`).
 
 ## Veröffentlichen
 

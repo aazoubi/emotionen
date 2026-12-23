@@ -24,7 +24,7 @@ Emotionsprotokoll:
 - Der Wurzelstrang hat eigene Tropfen (die letzten Zeilen der Lagetexturen, `strangZeilen`) und keine Federn: Er wird aus dem Weg `t` gerechnet (`faser()`). `regie.js` sagt, wo er im Bild steht (`STRANG`), wie weit jede Wurzel reicht (`strecken`) und auf welcher Tiefe die 24 Blätter hängen. In der Mitternachtszone ist er dunkel und nur durch Plankton zu sehen.
 - Unter der Fläche spiegelt sich der Strang an ihr (Totalreflexion). Das ist richtig und verbindet zugleich den Baum im Fenster mit seinen Wurzeln.
 - Abstieg endet bei 18 m statt 30 m, damit Baum und Wurzeln im selben Maß vorbeiziehen.
-- Verse sind vorbereitet und aus (`SHOW_EVIDENCE`), ebenso Sabrys Körperorte (`BODY_PLACES`; seinen Ort „Stamm“ haben wir der Brust zugeschlagen). Beides entscheidet Ahmad.
+- Verse sind an (Ahmad, 23.12.2026), 94:2, 12:84 und 28:25 warten verborgen auf einen Gelehrten. Körperorte nach Sabrys Karte; seinen Ort „Stamm“ haben wir der Brust zugeschlagen und sagen das auf der Seite.
 - Nur Englisch (Ahmad, 23.12.2026). Die deutsch-arabische Fassung steht in 8fe0792. Schrift: nur noch Rosarivo.
 - Wörter mit Absicht: Playfulness (Heiterkeit, ihr Satz ist „Swimming for the sake of swimming“), Belonging (Verbundenheit), Anxiety statt Fear („even when nothing is chasing“), Comfort (Trost).
 - Anker heißen wie die englischen Wörter (`/#grief`). CSS-Klassen und Bezeichner im Code bleiben deutsch.

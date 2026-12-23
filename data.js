@@ -1,11 +1,11 @@
 /* Content: the feelings and the facts, in English. Source for werkzeug/inhalt.mjs, not loaded by the page.
    After a change run `node werkzeug/inhalt.mjs`, it writes the texts into index.html. */
 window.OCEAN_DATA = {
-  /* Verses from belege/evidence.json beside the feelings. false until Ahmad has approved them:
-     then no verse and no Arabic letter is written into index.html, and bauen.sh leaves the font out. */
-  SHOW_EVIDENCE: false,
+  /* Verses from belege/evidence.json beside the feelings, approved by Ahmad. Entries with review "pending" there
+     stay hidden. false: no verse and no Arabic letter in index.html, and bauen.sh leaves the font out. */
+  SHOW_EVIDENCE: true,
   /* Places in the body: 'ours' (bodyRegion below) or 'sabry' (sabry.place in belege/evidence.json, where it names one). */
-  BODY_PLACES: 'ours',
+  BODY_PLACES: 'sabry',
 
   /* Exactly ONE feeling per zone (AGENTS.md › Nordstern). Everything in the zone serves it. */
   emotions: {

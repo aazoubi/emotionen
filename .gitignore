@@ -9,5 +9,6 @@ review-*.png
 .preview/
 
 dist/
+dist-*/
 .wrangler/
 vorschau.html

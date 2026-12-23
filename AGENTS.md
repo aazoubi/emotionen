@@ -49,7 +49,7 @@ Licht, Farbe, Ton, Tempo und Textlänge dienen nur ihr.
 - Verboten: Pink/Rosa, Orange, Gelb als Fläche, Ticker. Edle Stein-/Tiefseetöne.
 - Akzent + Zonenfarben als zentrale CSS-Variablen.
 - Typografie ruhig, groß, viel Weißraum.
-- Koranverse: hinter `SHOW_EVIDENCE` in `data.js`, umlegen nur Ahmad. Immer der ganze Vers in Amiri Quran, volle Deckkraft, nie animiert, nie Schmuck. Vor dem Vers kommt das Wasser zur Ruhe, in seiner Fläche liegt kein Tropfen (`data-ruhig="0"`), kein Tier daneben. Der Vers ist das einzige Arabisch der Seite.
+- Koranverse: Schalter `SHOW_EVIDENCE` in `data.js` und `review: "pending"` je Eintrag in `belege/evidence.json`, beides ändert nur Ahmad. Immer der ganze Vers in Amiri Quran, volle Deckkraft, nie animiert, nie Schmuck. Vor dem Vers kommt das Wasser zur Ruhe, in seiner Fläche liegt kein Tropfen (`data-ruhig="0"`), kein Tier daneben. Der Vers ist das einzige Arabisch der Seite.
 
 ## Qualität
 
