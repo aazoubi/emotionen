@@ -1,6 +1,12 @@
 @font-face { font-family: Rosarivo; src: url(schrift/rosarivo.woff2) format("woff2"); font-display: swap; }
 /* Buchstaben mit Strich und Punkt (Allāh, Shuʿayb), die Rosarivo nicht hat */
 @font-face { font-family: Sounding; src: url(schrift/sounding.woff2) format("woff2"); font-display: swap; unicode-range: U+0100-0101, U+012B, U+016B, U+02BE-02BF, U+1E0D, U+1E24-1E25, U+1E63, U+1E6C-1E6D, U+1E93; }
+/* Die Handschrift der großen Worte: lateinisch Bad Script, arabisch ein leichtes Naskh (Auszug aus Lateef, umbenannt wegen der Lizenz) */
+@font-face { font-family: "Bad Script"; src: url(schrift/badscript.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Tiefenhand; src: url(schrift/tiefenhand.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Amiri; src: url(schrift/amiri.woff2) format("woff2"); font-display: swap; }
+/* Auf /de/ und / nur für das Wort العربية im Sprachwechsel, damit dort nicht die ganze Amiri lädt */
+@font-face { font-family: Sprachname; src: url(schrift/sprachname.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Amiri Quran"; src: url(schrift/amiri-quran.woff2) format("woff2"); font-display: swap; }
 
 :root {
@@ -16,14 +22,27 @@
   --gischt: #edf4f3;
   --schrift: var(--gischt);
   --rand: clamp(1.25rem, 4.6vw, 4.5rem);
-  --wort: clamp(3.4rem, 8.4vw, 8.2rem);
-  --satz: clamp(1.75rem, 3.5vw, 3.3rem);
+  --hand: "Bad Script", Rosarivo, cursive;
+  --hoch: 1; /* Größe der Handschrift gegenüber der lateinischen */
+  --wort: clamp(3.6rem, 9vw, 8.8rem);
+  --satz: clamp(1.9rem, 3.9vw, 3.7rem);
 }
+
+/* Arabisch: eigene Hand und Textschrift, mehr Luft zwischen den Zeilen, nie gesperrt */
+:lang(ar) { --hand: Tiefenhand, Amiri, serif; --hoch: 1.2; }
 
 * { box-sizing: border-box; }
 html { background: var(--meso); color: var(--schrift); font: 400 1.1875rem/1.5 Rosarivo, Sounding, Georgia, serif; -webkit-text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: #5b7f8c transparent; }
 html.hell #top { color: var(--tinte); }
 html.antwortet { overflow: hidden; }
+html:lang(ar) { font: 400 1.36rem/1.7 Amiri, Rosarivo, serif; }
+/* Arabisch steht wie die anderen Sprachen links vom Baum (Entscheidung von Ahmad): Die Anordnung bleibt, nur die Leserichtung in den Texten
+   und die Reihenfolge der Bedienelemente laufen von rechts nach links. */
+:lang(ar) > body { direction: ltr; text-align: left; }
+:lang(ar) > body :is(h1, h2, h3, p, ul, a, button, dl, .kopf-rechts, .antwort-wege, .abspann-wege, #depth, #readings, .wahl-tiefe) { direction: rtl; }
+:lang(ar) > body :is(.messer, .wahl > li, #depths ol a, .regionen h3) { direction: ltr; }
+:lang(ar) > body :is(.sprachen, .wahl ul, .antwort-wege, .abspann-wege) { justify-content: flex-end; }
+html:not(:lang(ar)) .sprachen :lang(ar) { font: 400 1.2em/1 Sprachname, Amiri, serif; }
 .kurz { display: none; }
 body { margin: 0; overflow-wrap: break-word; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; font-weight: 400; }
@@ -31,7 +50,7 @@ ul, ol { list-style: none; }
 h1, h2, h3 { text-wrap: balance; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.28em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 a:hover { text-decoration-color: currentColor; }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: start; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; }
 .wie-link, .antwort-wege button, #pause { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 .wie-link:hover, .antwort-wege button:hover, #pause:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 2px; }
@@ -70,33 +89,37 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .wasser #end { min-height: 135lvh; display: grid; align-content: end; padding-bottom: calc(1.6rem + env(safe-area-inset-bottom)); }
 
 .auftakt { position: absolute; left: var(--rand); top: 15vh; width: fit-content; max-width: min(36rem, 44vw); color: var(--tinte); }
-h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8rem); line-height: 1.02; }
+[data-wort], #answer-name, #answer-text, .w-name { font-family: var(--hand); line-height: 1.16; }
+:lang(ar) :is([data-wort], #answer-name, #answer-text, .w-name) { line-height: 1.3; }
+h1 { width: min-content; min-width: 5.1em; font-size: calc(clamp(3.2rem, 7.6vw, 7.5rem) * var(--hoch)); }
+:lang(ar) h1 { min-width: 3.6em; }
 .hinweis { position: absolute; left: var(--rand); top: 14lvh; font-size: 1.5rem; color: var(--gischt); }
 
 .kapitel { margin-left: var(--rand); width: min(31rem, 40vw); }
-.kapitel h2 { font-size: var(--wort); line-height: 0.98; width: max-content; max-width: calc(100vw - 2 * var(--rand)); }
-.kapitel > p { font-size: 1.6rem; line-height: 1.36; margin-top: 1.5rem; text-wrap: balance; }
-.fakt .nur-wasser, .zeile { display: block; }
+.kapitel h2 { font-size: calc(var(--wort) * var(--hoch)); width: max-content; max-width: calc(100vw - 2 * var(--rand)); }
+.kapitel > p { font-size: calc(2rem * var(--hoch)); margin-top: 1.1rem; text-wrap: balance; }
+.fakt .nur-wasser { display: block; }
 .kapitel > .fakt { font-size: 1.1875rem; line-height: 1.5; margin-top: 1rem; max-width: 26rem; }
 .kapitel .wie-link { margin-top: 1rem; min-height: 44px; }
 
 .frage-kopf { padding-inline: var(--rand); }
-.frage-kopf h2 { font-size: var(--satz); line-height: 1.12; }
+.frage-kopf h2 { font-size: calc(var(--satz) * var(--hoch)); }
 .frage-kopf > p { font-size: 1.3rem; margin-top: 0.5rem; text-wrap: balance; }
 .wahl { margin: 8vh var(--rand) 0; display: grid; gap: 1.9rem; }
 .wahl > li { display: grid; grid-template-columns: 10.5rem 1fr; align-items: baseline; }
 .wahl > li ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.7rem; }
 .wahl-tiefe { font-size: 1rem; }
 .wahl a { display: block; text-decoration: none; padding-block: 0.15rem; }
-.w-name { font-size: 1.6rem; line-height: 1.25; }
+.w-name { font-size: calc(1.85rem * var(--hoch)); }
 .wahl a:hover .w-name, .wahl a:focus-visible .w-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 
 .schluss { padding-inline: var(--rand); max-width: 62rem; }
-.schluss h2 { font-size: calc(var(--satz) * 1.12); line-height: 1.14; max-width: 24ch; width: fit-content; }
+.schluss h2 { font-size: calc(var(--satz) * 1.15 * var(--hoch)); max-width: 17em; width: fit-content; }
+:lang(ar) .schluss h2 { max-width: 8.6em; text-wrap: wrap; }
 
 .wasser .koerper-buehne { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .koerper-kopf { position: absolute; left: var(--rand); top: 15%; width: min(30rem, 42vw); }
-.koerper-kopf h2 { font-size: var(--satz); line-height: 1.1; }
+.koerper-kopf h2 { font-size: calc(var(--satz) * var(--hoch)); }
 .regionen { position: absolute; left: var(--rand); top: 42%; width: min(30rem, 42vw); display: grid; gap: 1.5rem; }
 .regionen button { display: flex; gap: 1.1rem; align-items: baseline; font-size: 1.55rem; line-height: 1.3; min-height: 44px; }
 .regionen button:hover, .regionen button[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
@@ -104,17 +127,17 @@ h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8re
 .anmerkung { position: absolute; left: var(--rand); bottom: calc(1.6rem + env(safe-area-inset-bottom)); font-size: 1rem; }
 
 .abspann { margin-left: var(--rand); width: min(33rem, calc(100vw - 2 * var(--rand))); display: grid; gap: 1rem; }
-.abspann p:last-child { display: flex; flex-wrap: wrap; gap: 0 2rem; }
-.abspann p:last-child > * { padding-block: 0.6rem; }
+.abspann-wege { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+.abspann-wege > * { padding-block: 0.6rem; }
 
 /* ── Antwort des Wassers ──────────────────────────────────── */
 #answer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: calc(1.5rem + env(safe-area-inset-top)) var(--rand) calc(1.6rem + env(safe-area-inset-bottom)); border: 0; background: none; color: var(--gischt); overflow: auto; overscroll-behavior: contain; }
 #answer-name:focus { outline: none; }
 #answer::backdrop { background: none; }
 .antwort-erst { min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
-#answer-name { font-size: clamp(3rem, 7.4vw, 7.2rem); line-height: 1; }
+#answer-name { font-size: calc(clamp(3.3rem, 8.4vw, 8.2rem) * var(--hoch)); }
 .antwort-text { width: fit-content; max-width: 31rem; }
-#answer-text { font-size: 1.75rem; line-height: 1.3; text-wrap: balance; }
+#answer-text { font-size: calc(2.15rem * var(--hoch)); text-wrap: balance; }
 .antwort-text p { width: fit-content; }
 .klein { font-size: 1.0625rem; margin-top: 0.7rem; text-wrap: balance; }
 .antwort-wege { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: 0.8rem; }
@@ -138,7 +161,7 @@ h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8re
 /* ── Blätter: zum Nachlesen, ruhiger Grund ────────────────── */
 .blatt { position: fixed; inset: 0 0 0 auto; width: min(41rem, 100vw); height: 100%; max-height: none; margin: 0; border: 0; padding: 4.6rem clamp(1.25rem, 4vw, 3.4rem) 4rem; background: #04202f; color: var(--gischt); overflow: auto; overscroll-behavior: contain; }
 .blatt::backdrop { background: rgb(0 8 14 / 0.5); }
-.blatt-zu { position: absolute; top: 1.1rem; inset-inline-end: clamp(1.25rem, 4vw, 3.4rem); min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em; }
+.blatt-zu { position: absolute; top: 1.1rem; right: clamp(1.25rem, 4vw, 3.4rem); min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em; }
 .blatt > p + p { margin-top: 1rem; }
 .blatt h2 { font-size: 2.3rem; line-height: 1.15; margin-bottom: 1rem; }
 .blatt h3 { font-size: 1.6rem; line-height: 1.3; }
@@ -147,15 +170,41 @@ h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8re
 .blatt .g-ort, .blatt .g-fakt { font-size: 1.0625rem; }
 .blatt dl { margin-top: 0.8rem; font-size: 1.0625rem; }
 .blatt dl div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; }
+:lang(ar) .blatt p { text-wrap: balance; }
+:lang(ar) .blatt dl div { display: block; }
+:lang(ar) .blatt :is(dt, dd) { display: inline; }
+:lang(ar) .blatt dt::after { content: ": "; }
 #depths { inset: 0 auto 0 0; width: min(31rem, 100vw); }
-#depths li a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.55rem; font-size: 1.6rem; text-decoration: none; }
-#depths li a span { font-size: 1.0625rem; }
-#depths li a:hover, #depths li a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+#depths ol a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.55rem; font-size: 1.6rem; text-decoration: none; }
+#depths ol a span { font-size: 1.0625rem; }
+#depths ol a:hover, #depths ol a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 #depths .wie-link { margin-top: 1.6rem; min-height: 44px; }
+
+/* ── Sprachen: leise, jede in ihrem eigenen Namen ─────────── */
+.sprachen { display: flex; gap: 1.5rem; font-size: 1.0625rem; }
+:lang(ar) > body .sprachen { font-size: 0.95rem; }
+.sprachen li > * { display: inline-flex; align-items: center; min-height: 44px; }
+.sprachen [aria-current] { opacity: 0.72; }
+.auftakt .sprachen { display: none; margin-top: 0.7rem; }
+.kopf-rechts .sprachen { padding-block: 0; margin-inline-end: 1.4rem; align-items: center; }
+#depths .sprachen { margin-top: 1.2rem; }
+
+/* ── Worte aus Tropfen (js/worte.js) ──────────────────────────
+   Bis das Skript übernimmt, ist der Schriftzug kurz verborgen, damit er sich schreiben kann; kommt es nicht, steht er nach 2,5 s da. */
+@property --p { syntax: "<number>"; inherits: false; initial-value: 0; }
+@keyframes schreiben { from { --p: 0; } to { --p: 1; } }
+@keyframes da { from, 99% { opacity: 0; } to { opacity: 1; } }
+.wasser:not(.gefuehrt) [data-wort] { animation: da 2.5s both; }
+.leer .w { opacity: 0; }
+.schreibt .w, .loch .w { padding: 0.55em 0.3em; margin: -0.55em -0.3em; }
+.schreibt .w { --nach: to right; mask-image: linear-gradient(var(--nach), #000 calc(var(--p) * 135% - 35%), transparent calc(var(--p) * 135%)); animation: schreiben 0.4s linear both; }
+:lang(ar) .schreibt .w { --nach: to left; }
+.loch .w { mask-image: radial-gradient(circle var(--lr) at var(--lx) var(--ly), rgb(0 0 0 / var(--la)) 45%, #000 100%); }
+.ruht .w { transition: opacity 0.45s; }
 
 /* ── Schmal: eigene Aufteilung, Wasser oben, Wort unten ───── */
 @media (max-width: 47.99rem), (max-aspect-ratio: 1/1) {
-  :root { --wort: clamp(2.7rem, 15vw, 7rem); --satz: clamp(2.1rem, 9vw, 4rem); }
+  :root { --wort: clamp(3rem, 16.5vw, 7.6rem); --satz: clamp(2.3rem, 10vw, 4.4rem); }
   #top { padding-top: calc(0.7rem + env(safe-area-inset-top)); }
   #readings { display: none; }
   #depth { font-size: 1.35rem; }
@@ -163,11 +212,13 @@ h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8re
   .kopf-rechts { gap: 1rem; font-size: 1rem; }
   .lang { display: none; }
   .kurz { display: inline; }
+  .kopf-rechts .sprachen { display: none; }
+  .auftakt .sprachen { display: flex; }
   .auftakt { width: auto; max-width: none; right: var(--rand); top: 11svh; }
-  h1 { font-size: clamp(2.3rem, 10.2vw, 5rem); }
+  h1 { font-size: calc(clamp(2.6rem, 11.6vw, 5.6rem) * var(--hoch)); }
   .kapitel { width: auto; margin-inline: var(--rand); }
   .kapitel h2 { width: auto; }
-  .kapitel > p { font-size: 1.42rem; margin-top: 1rem; }
+  .kapitel > p { font-size: calc(1.72rem * var(--hoch)); margin-top: 0.7rem; }
   .hinweis { top: 26lvh; }
   .wasser #sunlight { padding-top: 72lvh; }
   .wasser #twilight { padding-top: 70lvh; }
@@ -179,7 +230,7 @@ h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8re
   .wahl > li { grid-template-columns: 1fr; }
   .wahl > li ul { gap: 0 1.5rem; margin-top: 0.2rem; }
   .wahl a { min-height: 44px; display: flex; align-items: center; }
-  .w-name { font-size: 1.75rem; line-height: 1.3; }
+  .w-name { font-size: calc(1.85rem * var(--hoch)); }
   .wasser #body { height: auto; }
   .wasser .koerper-buehne { position: static; height: auto; padding: 9svh var(--rand) 30svh; }
   .koerper-kopf, .regionen, .anmerkung { position: static; width: auto; }
@@ -188,8 +239,8 @@ h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8re
   .anmerkung { margin-top: 1.6rem; }
   .wasser #end { min-height: 150lvh; }
   .abspann { font-size: 1rem; gap: 0.7rem; }
-  #answer-name { font-size: clamp(2.7rem, 13vw, 6rem); }
-  #answer-text { font-size: 1.5rem; }
+  #answer-name { font-size: calc(clamp(3rem, 15vw, 6.6rem) * var(--hoch)); }
+  #answer-text { font-size: calc(1.8rem * var(--hoch)); }
   #answer-evidence { margin-top: 30vh; }
   .vers { font-size: 1.75rem; }
   .bedeutung { font-size: 1.35rem; }
@@ -198,18 +249,18 @@ h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8re
 
 /* ── Quer gehaltenes Telefon und sehr flache Fenster ──────── */
 @media (max-height: 35rem) and (min-aspect-ratio: 1/1) {
-  :root { --wort: clamp(2.6rem, 8vw, 4.4rem); --satz: 1.9rem; }
+  :root { --wort: clamp(2.8rem, 8.6vw, 4.8rem); --satz: 2.1rem; }
   html { font-size: 1.0625rem; }
-  .auftakt { top: 17vh; }
-  h1 { font-size: 2.2rem; }
-  .kapitel > p { font-size: 1.3rem; margin-top: 0.8rem; }
+  .auftakt { top: max(21vh, 5.2rem); }
+  h1 { font-size: calc(2.5rem * var(--hoch)); }
+  .kapitel > p { font-size: calc(1.6rem * var(--hoch)); margin-top: 0.6rem; }
   .wasser #body { height: auto; }
   .wasser .koerper-buehne { position: static; height: auto; padding: 14vh 0 60vh; }
   .koerper-kopf, .regionen, .anmerkung { position: static; margin-left: var(--rand); }
   .regionen { margin-top: 24vh; }
   .anmerkung { margin-top: 1.4rem; }
-  #answer-name { font-size: 2.7rem; }
-  #answer-text { font-size: 1.35rem; }
+  #answer-name { font-size: calc(3rem * var(--hoch)); }
+  #answer-text { font-size: calc(1.6rem * var(--hoch)); }
   .klein { font-size: 1rem; margin-top: 0.4rem; }
 }
 
@@ -220,7 +271,7 @@ h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8re
 .still main > section { display: grid; align-content: end; min-height: 100vh; padding-block: 6rem; background: var(--meso) center / cover no-repeat; }
 .still #surface { background: var(--himmel) url(bilder/wasserlinie.webp) 60% center / cover; align-content: start; }
 .still .auftakt { position: static; margin-left: var(--rand); }
-.still h1 { font-size: clamp(2.3rem, 6vw, 5.4rem); }
+.still h1 { font-size: calc(clamp(2.6rem, 6.6vw, 5.8rem) * var(--hoch)); }
 .still .hinweis, .still .nur-wasser, .still #passage { display: none; }
 .still #sunlight { background-color: var(--epi); background-image: url(bilder/sonne.webp); }
 .still #twilight { background-image: url(bilder/daemmerung.webp); }
@@ -237,7 +288,7 @@ h1 { width: min-content; min-width: 5.4em; font-size: clamp(2.9rem, 6.9vw, 6.8re
 .still #feelings .blatt-zu { display: none; }
 /* ── 404 ──────────────────────────────────────────────────── */
 .verloren { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; padding: 3rem var(--rand); background: #000 url(bilder/mitternacht.webp) center / cover no-repeat; }
-.verloren h1 { font-size: clamp(2.6rem, 6vw, 5.6rem); min-width: 0; width: auto; max-width: 9em; }
+.verloren h1 { font: 400 calc(clamp(2.9rem, 6.6vw, 6rem) * var(--hoch))/1.2 var(--hand); min-width: 0; width: auto; max-width: 7em; }
 .verloren p { margin-top: 1.4rem; font-size: 1.3rem; max-width: 24rem; }
 @media (max-width: 47.99rem) { .verloren { align-content: end; background-position: 100% 12%; background-size: auto 50%; } }
 @media print { #water, #top { display: none; } }

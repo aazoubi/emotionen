@@ -4,6 +4,7 @@
  *
  *   Arabisch   zeichengenau gegen Tanzil (Uthmani), dazu die Buchstaben gegen quran.com
  *   Englisch   zeichengenau gegen QuranEnc (Saheeh International) mit Fußnoten und Version
+ *   Deutsch    ebenso (Bubenheim und Elias, dieselbe Ausgabe wie bei Athar)
  *   Auszüge    müssen wörtlich im ganzen Vers stehen
  *   Tafsir     das Zitat muss im Kommentar zu genau diesem Vers stehen
  *   Adressen   müssen antworten
@@ -43,12 +44,15 @@ for (const zeile of (await (await hole(TANZIL)).text()).split("\n")) {
 }
 pruefe(tanzil.size === 6236, `Tanzil: ${tanzil.size} statt 6236 Verse`);
 
-const ausgabe = (await json("https://quranenc.com/api/v1/translations/list")).translations.find((t) => t.key === meta.english.key);
-pruefe(ausgabe?.version === meta.english.version, `QuranEnc: Version ${ausgabe?.version}, hier steht ${meta.english.version}`);
+const ausgaben = (await json("https://quranenc.com/api/v1/translations/list")).translations;
+for (const q of [meta.english, meta.german]) {
+  const ausgabe = ausgaben.find((t) => t.key === q.key);
+  pruefe(ausgabe?.version === q.version, `QuranEnc ${q.key}: Version ${ausgabe?.version}, hier steht ${q.version}`);
+}
 
 pruefe(feelings.length === 24 && new Set(feelings.map((f) => f.id)).size === 24, "Es müssen 24 verschiedene Gefühle sein");
 
-const adressen = new Set([meta.arabic.url, meta.arabic.licence, meta.english.url]);
+const adressen = new Set([meta.arabic.url, meta.arabic.licence, meta.english.url, meta.german.url]);
 for (const f of feelings) {
   if (f.sabry.place) adressen.add(f.sabry.place.url);
   if (!f.verse) {
@@ -66,6 +70,10 @@ for (const f of feelings) {
   const en = (await json(`https://quranenc.com/api/v1/translation/aya/${meta.english.key}/${v.surah}/${v.ayah}`)).result;
   pruefe(v.english === en.translation, `${name}: Englisch weicht von QuranEnc ab`);
   pruefe((v.footnotes ?? "") === (en.footnotes ?? ""), `${name}: Fußnoten weichen von QuranEnc ab`);
+
+  const de = (await json(`https://quranenc.com/api/v1/translation/aya/${meta.german.key}/${v.surah}/${v.ayah}`)).result;
+  pruefe(v.german === de.translation, `${name}: Deutsch weicht von QuranEnc ab`);
+  pruefe((v.germanFootnotes ?? "") === (de.footnotes ?? ""), `${name}: deutsche Fußnoten weichen von QuranEnc ab`);
 
   if (v.excerpt) pruefe(v.arabic.includes(v.excerpt.arabic) && v.english.includes(v.excerpt.english), `${name}: Auszug steht nicht wörtlich im Vers`);
   pruefe(f.why && f.context && ["high", "medium", "low"].includes(f.confidence), `${name}: why, context oder confidence fehlt`);
@@ -90,4 +98,4 @@ if (fehler) {
   console.error(`\n${fehler} Fehler`);
   process.exit(1);
 }
-console.log(`✓ ${feelings.filter((f) => f.verse).length} Verse stimmen mit Tanzil, quran.com und QuranEnc (Version ${meta.english.version}) überein, ${adressen.size} Adressen antworten`);
+console.log(`✓ ${feelings.filter((f) => f.verse).length} Verse stimmen mit Tanzil, quran.com und QuranEnc (Englisch ${meta.english.version}, Deutsch ${meta.german.version}) überein, ${adressen.size} Adressen antworten`);

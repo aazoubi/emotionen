@@ -36,7 +36,8 @@ export function wasser(canvas, { zeilen: formZeilen = 256, strangZeilen = 56, dp
   const zeilen = formZeilen + strangZeilen, N = BREITE * zeilen, AB = BREITE * formZeilen; // die letzten Zeilen gehören dem Wurzelstrang
   const [fluss, divergenz, druck, gleich, lage, anfang, grund, tropfen] = [[VOLL_VS, FLUSS_FS], [VOLL_VS, DIVERGENZ_FS], [VOLL_VS, DRUCK_FS], [VOLL_VS, GLEICH_FS], [VOLL_VS, LAGE_FS], [VOLL_VS, ANFANG_FS], [VOLL_VS, GRUND_FS], [TROPFEN_VS, TROPFEN_FS]]
     .map(([v, f]) => programm(gl, v, f)).map((q) => fertig(gl, q));
-  gl.bindVertexArray(gl.createVertexArray());
+  const leer = gl.createVertexArray(); // die Tropfen holen ihre Lage aus Texturen, nicht aus Puffern
+  gl.bindVertexArray(leer);
 
   // ---------- Texturen: feste Plätze, damit nichts umgebunden werden muss ----------
   const textur = (w, h, intern, filter) => {
@@ -251,7 +252,10 @@ export function wasser(canvas, { zeilen: formZeilen = 256, strangZeilen = 56, dp
   };
 
   return {
-    n: N, schritt, bild, messen, formen,
+    n: N, gl, schritt, bild, messen, formen,
+    /** Für js/worte.js: eigenen Zustand der Attribute zurückgeben, Strömung auf Platz 3 binden */
+    vao: () => gl.bindVertexArray(leer),
+    strom: () => binde(3, v0.t[0]),
     get w() { return W; },
     get h() { return H; },
     get dpr() { return dpr; },

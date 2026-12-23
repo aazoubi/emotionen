@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://emotion.zoubicloud.com/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://emotion.zoubicloud.com/</loc><xhtml:link rel="alternate" hreflang="en" href="https://emotion.zoubicloud.com/"/><xhtml:link rel="alternate" hreflang="de" href="https://emotion.zoubicloud.com/de/"/><xhtml:link rel="alternate" hreflang="ar" href="https://emotion.zoubicloud.com/ar/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://emotion.zoubicloud.com/"/></url>
+  <url><loc>https://emotion.zoubicloud.com/de/</loc><xhtml:link rel="alternate" hreflang="en" href="https://emotion.zoubicloud.com/"/><xhtml:link rel="alternate" hreflang="de" href="https://emotion.zoubicloud.com/de/"/><xhtml:link rel="alternate" hreflang="ar" href="https://emotion.zoubicloud.com/ar/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://emotion.zoubicloud.com/"/></url>
+  <url><loc>https://emotion.zoubicloud.com/ar/</loc><xhtml:link rel="alternate" hreflang="en" href="https://emotion.zoubicloud.com/"/><xhtml:link rel="alternate" hreflang="de" href="https://emotion.zoubicloud.com/de/"/><xhtml:link rel="alternate" hreflang="ar" href="https://emotion.zoubicloud.com/ar/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://emotion.zoubicloud.com/"/></url>
 </urlset>

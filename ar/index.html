@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="still">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ماذا يبقى حين يرحل الضوء؟ محيطٌ من ٢٤ شعورًا</title>
+  <meta name="description" content="محيطٌ من سربٍ واحدٍ من القطرات، من خطّ الماء حتى عمق ١٠٬٩٣٥ م. كلّ شعورٍ فيه طريقةٌ يتحرّك بها الماء.">
+  <link rel="canonical" href="https://emotion.zoubicloud.com/ar/">
+  <link rel="alternate" hreflang="en" href="https://emotion.zoubicloud.com/">
+  <link rel="alternate" hreflang="de" href="https://emotion.zoubicloud.com/de/">
+  <link rel="alternate" hreflang="ar" href="https://emotion.zoubicloud.com/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://emotion.zoubicloud.com/">
+  <meta name="theme-color" content="#0a3246">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:url" content="https://emotion.zoubicloud.com/ar/">
+  <meta property="og:title" content="ماذا يبقى حين يرحل الضوء؟">
+  <meta property="og:description" content="محيطٌ من سربٍ واحدٍ من القطرات. كلّ شعورٍ فيه طريقةٌ يتحرّك بها الماء.">
+  <meta property="og:image" content="https://emotion.zoubicloud.com/preview-ar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="شجرةٌ من القطرات تقف عند خطّ الماء في بحرٍ هادئ، وتحتها صورتها.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/schrift/tiefenhand.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/schrift/amiri.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Ohne WebGL2 oder JavaScript bleibt die Klasse "still": Standbilder und einfacher Lesefluss -->
+  <script>if (window.WebGL2RenderingContext) document.documentElement.className = "wasser hell";</script>
+  <link rel="stylesheet" href="/ozean.css">
+  <link rel="modulepreload" href="/js/wasser.js">
+  <link rel="modulepreload" href="/js/shader.js">
+  <link rel="modulepreload" href="/js/regie.js">
+  <link rel="modulepreload" href="/js/worte.js">
+  <script type="module" src="/js/seite.js"></script>
+</head>
+<body>
+  <a class="sprung" href="#sunlight">انتقل إلى المحتوى</a>
+  <canvas id="water" aria-hidden="true"></canvas>
+
+  <header id="top">
+    <button type="button" class="messer" popovertarget="depths">
+      <span class="nur-vorlesen">افتح الأعماق. أنت الآن عند: </span><span id="depth">خطّ الماء</span>
+      <span id="readings">ضوء ١٠٠٪، ١ بار، ٢٢ °م</span>
+    </button>
+    <div class="kopf-rechts">
+      <ul class="sprachen" aria-label="اللغة"><li><a href="/" lang="en" hreflang="en" dir="ltr">English</a></li><li><a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch</a></li><li><span lang="ar" aria-current="true">العربية</span></li></ul>
+      <a href="#question">المشاعر</a>
+      <button type="button" id="pause" hidden>أوقف الماء</button>
+    </div>
+  </header>
+
+  <nav popover id="depths" class="blatt" aria-label="الأعماق">
+    <button type="button" class="blatt-zu" popovertarget="depths" popovertargetaction="hide">إغلاق</button>
+    <ol>
+      <li><a href="#surface">خطّ الماء<span>٠ م</span></a></li>
+      <li><a href="#sunlight">منطقة ضوء الشمس<span>حتى ٢٠٠ م</span></a></li>
+      <li><a href="#twilight">منطقة الشفق<span>حتى ١٬٠٠٠ م</span></a></li>
+      <li><a href="#midnight">منطقة منتصف الليل<span>حتى ٤٬٠٠٠ م</span></a></li>
+      <li><a href="#abyss">السهل السحيق<span>حتى ٦٬٠٠٠ م</span></a></li>
+      <li><a href="#trench">منطقة الخنادق<span>حتى ١٠٬٩٣٥ م</span></a></li>
+      <li><a href="#floor">أعمق نقطة<span>١٠٬٩٣٥ م</span></a></li>
+      <li><a href="#body">عودةٌ إلى الأعلى، إليك</a></li>
+    </ol>
+    <button type="button" class="wie-link" popovertarget="feelings">المشاعر كلّها نصًّا</button>
+    <ul class="sprachen" aria-label="اللغة"><li><a href="/" lang="en" hreflang="en" dir="ltr">English</a></li><li><a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch</a></li><li><span lang="ar" aria-current="true">العربية</span></li></ul>
+  </nav>
+
+  <main>
+    <section id="surface" data-von="0" data-bis="18">
+      <div class="auftakt">
+        <h1 data-ruhig data-wort="0">ماذا يبقى حين يرحل الضوء؟</h1>
+        <ul class="sprachen" aria-label="اللغة"><li><a href="/" lang="en" hreflang="en" dir="ltr">English</a></li><li><a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch</a></li><li><span lang="ar" aria-current="true">العربية</span></li></ul>
+      </div>
+    </section>
+
+    <section id="sunlight" data-zone="epi" data-von="18" data-bis="200">
+      <p class="hinweis" data-ruhig>مرّر يدك في الماء.</p>
+      <div class="kapitel" data-ruhig>
+        <h2 data-wort="1">خفّة</h2>
+        <p data-wort="1">كلّ شيءٍ هنا يطفو. الضوء، والماء، وأنت.</p>
+        <p class="fakt">بعد نحو ١٠ م يكون الماء قد ابتلع معظم الأحمر، ويصير العالم أزرق.</p>
+        <button type="button" class="wie-link" popovertarget="about-epi">عن منطقة ضوء الشمس</button>
+      </div>
+    </section>
+
+    <section id="twilight" data-zone="meso" data-von="200" data-bis="500">
+      <div class="kapitel" data-ruhig>
+        <h2 data-wort="6">صمت</h2>
+        <p data-wort="6">ليس فراغًا، بل هدوء. لأوّل مرّةٍ تسمع نفسك.</p>
+        <p class="fakt">عند ٢٠٠ م لا يبقى من ضوء الشمس إلّا نحو ١٪.</p>
+        <button type="button" class="wie-link" popovertarget="about-meso">عن منطقة الشفق</button>
+      </div>
+    </section>
+
+    <section id="question" data-zone="meso" data-von="500" data-bis="560" aria-labelledby="question-title">
+      <div class="frage-kopf" data-ruhig>
+        <h2 id="question-title" data-wort="20">ماذا تحمل معك اليوم؟</h2>
+        <p>اختر شعورًا، والماء يجيبك.</p>
+      </div>
+      <ul class="wahl" data-ruhig="0.4">
+<li><span class="wahl-tiefe">من ٠ إلى ٢٠٠ م</span><ul><li><a href="#lightness" data-gefuehl="lightness"><span class="w-name">خفّة</span></a></li><li><a href="#curiosity" data-gefuehl="curiosity"><span class="w-name">فضول</span></a></li><li><a href="#joy" data-gefuehl="joy"><span class="w-name">فرح</span></a></li><li><a href="#playfulness" data-gefuehl="playfulness"><span class="w-name">بهجة</span></a></li><li><a href="#excitement" data-gefuehl="excitement"><span class="w-name">حماس</span></a></li></ul></li>
+<li><span class="wahl-tiefe">من ٢٠٠ إلى ١٬٠٠٠ م</span><ul><li><a href="#stillness" data-gefuehl="stillness"><span class="w-name">صمت</span></a></li><li><a href="#shame" data-gefuehl="shame"><span class="w-name">خجل</span></a></li><li><a href="#melancholy" data-gefuehl="melancholy"><span class="w-name">حزن خفيف</span></a></li><li><a href="#longing" data-gefuehl="longing"><span class="w-name">حنين</span></a></li><li><a href="#love" data-gefuehl="love"><span class="w-name">حب</span></a></li><li><a href="#compassion" data-gefuehl="compassion"><span class="w-name">تعاطف</span></a></li><li><a href="#belonging" data-gefuehl="belonging"><span class="w-name">ترابط</span></a></li></ul></li>
+<li><span class="wahl-tiefe">من ١٬٠٠٠ إلى ٤٬٠٠٠ م</span><ul><li><a href="#loneliness" data-gefuehl="loneliness"><span class="w-name">وحدة</span></a></li><li><a href="#grief" data-gefuehl="grief"><span class="w-name">حزن</span></a></li><li><a href="#pain" data-gefuehl="pain"><span class="w-name">ألم</span></a></li><li><a href="#shock" data-gefuehl="shock"><span class="w-name">ذعر</span></a></li><li><a href="#anxiety" data-gefuehl="anxiety"><span class="w-name">خوف</span></a></li><li><a href="#anger" data-gefuehl="anger"><span class="w-name">غضب</span></a></li></ul></li>
+<li><span class="wahl-tiefe">من ٤٬٠٠٠ إلى ٦٬٠٠٠ م</span><ul><li><a href="#awe" data-gefuehl="awe"><span class="w-name">خشوع</span></a></li><li><a href="#wonder" data-gefuehl="wonder"><span class="w-name">دهشة</span></a></li><li><a href="#humility" data-gefuehl="humility"><span class="w-name">تواضع</span></a></li><li><a href="#gratitude" data-gefuehl="gratitude"><span class="w-name">امتنان</span></a></li><li><a href="#trust" data-gefuehl="trust"><span class="w-name">ثقة</span></a></li></ul></li>
+<li><span class="wahl-tiefe">من ٦٬٠٠٠ إلى ١٠٬٩٣٥ م</span><ul><li><a href="#comfort" data-gefuehl="comfort"><span class="w-name">عزاء</span></a></li></ul></li>
+      </ul>
+    </section>
+
+    <section id="passage" data-zone="meso" data-von="560" data-bis="1000" aria-hidden="true"></section>
+
+    <section id="midnight" data-zone="bathy" data-von="1000" data-bis="4000">
+      <div class="kapitel" data-ruhig>
+        <h2 data-wort="13">وحدة</h2>
+        <p data-wort="13">من أراد أن يُرى هنا، فعليه أن يصنع نوره.</p>
+        <p class="fakt">نحو ٧٦٪ من الحيوانات التي رُصدت في عمود الماء تستطيع أن تضيء. <span class="nur-wasser">حرّك يدك.</span></p>
+        <button type="button" class="wie-link" popovertarget="about-bathy">عن منطقة منتصف الليل</button>
+      </div>
+    </section>
+
+    <section id="abyss" data-zone="abysso" data-von="4000" data-bis="6000">
+      <div class="kapitel" data-ruhig>
+        <h2 data-wort="19">خشوع</h2>
+        <p data-wort="19">حياةٌ لم تحتج إلى الشمس يومًا.</p>
+        <p class="fakt">عند ٥٬٠٠٠ م يقع على كلّ سنتيمترٍ مربّعٍ ثقل نحو ٥٠٠ كغ.</p>
+        <button type="button" class="wie-link" popovertarget="about-abysso">عن السهل السحيق</button>
+      </div>
+    </section>
+
+    <section id="trench" data-zone="roots" data-von="6000" data-bis="10935">
+      <div class="kapitel" data-ruhig>
+        <h2 data-wort="24">عزاء</h2>
+        <p data-wort="24">تركت الشجرة كلّ شيء، وبقيت الجذور.</p>
+        <button type="button" class="wie-link" popovertarget="about-roots">عن منطقة الخنادق</button>
+      </div>
+    </section>
+
+    <section id="floor" data-zone="roots" data-von="10935" data-bis="10935">
+      <div class="schluss">
+        <h2 data-ruhig data-wort="24">هنا في الأعماق لا يسقط شيء. وما يبقى… يثبت.</h2>
+      </div>
+    </section>
+
+    <section id="ascent" data-zone="roots" data-von="10935" data-bis="60" aria-hidden="true"></section>
+
+    <section id="body" data-zone="epi" data-von="60" data-bis="30" aria-labelledby="body-title">
+      <div class="koerper-buehne">
+        <div class="koerper-kopf" data-ruhig>
+          <h2 id="body-title" data-wort="12">الماء نفسه، فيك.</h2>
+          <p>ما كان يسبح في البحر يعيش فيك أيضًا.</p>
+        </div>
+        <ul class="regionen" data-ruhig="0.05">
+<li data-region="face_neck"><h3><button type="button" aria-pressed="false">الوجه والرقبة</button></h3><p><a href="#curiosity" data-gefuehl="curiosity">فضول</a>، <a href="#shame" data-gefuehl="shame">خجل</a></p></li>
+<li data-region="chest"><h3><button type="button" aria-pressed="false">الصدر</button></h3><p><a href="#lightness" data-gefuehl="lightness">خفّة</a>، <a href="#excitement" data-gefuehl="excitement">حماس</a>، <a href="#stillness" data-gefuehl="stillness">صمت</a>، <a href="#longing" data-gefuehl="longing">حنين</a>، <a href="#love" data-gefuehl="love">حب</a>، <a href="#compassion" data-gefuehl="compassion">تعاطف</a>، <a href="#belonging" data-gefuehl="belonging">ترابط</a>، <a href="#loneliness" data-gefuehl="loneliness">وحدة</a>، <a href="#pain" data-gefuehl="pain">ألم</a>، <a href="#shock" data-gefuehl="shock">ذعر</a>، <a href="#anxiety" data-gefuehl="anxiety">خوف</a>، <a href="#anger" data-gefuehl="anger">غضب</a>، <a href="#awe" data-gefuehl="awe">خشوع</a>، <a href="#wonder" data-gefuehl="wonder">دهشة</a>، <a href="#gratitude" data-gefuehl="gratitude">امتنان</a>، <a href="#trust" data-gefuehl="trust">ثقة</a></p></li>
+<li data-region="abdomen"><h3><button type="button" aria-pressed="false">البطن</button></h3><p><a href="#joy" data-gefuehl="joy">فرح</a>، <a href="#playfulness" data-gefuehl="playfulness">بهجة</a>، <a href="#melancholy" data-gefuehl="melancholy">حزن خفيف</a>، <a href="#grief" data-gefuehl="grief">حزن</a>، <a href="#humility" data-gefuehl="humility">تواضع</a>، <a href="#comfort" data-gefuehl="comfort">عزاء</a></p></li>
+        </ul>
+        <p class="anmerkung" data-ruhig>خريطةٌ شعريّة، لا طبّيّة.</p>
+      </div>
+    </section>
+
+    <section id="end" data-zone="epi" data-von="30" data-bis="1">
+      <div class="abspann" data-ruhig>
+        <p>مستوحًى من «شجرة المشاعر» لأمين صبري.</p>
+        <p class="abspann-wege"><a href="#surface">اغطس من جديد</a> <button type="button" class="wie-link" popovertarget="feelings">المشاعر كلّها نصًّا</button> <button type="button" class="wie-link" popovertarget="about">عن هذه الصفحة</button></p>
+        <ul class="sprachen" aria-label="اللغة"><li><a href="/" lang="en" hreflang="en" dir="ltr">English</a></li><li><a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch</a></li><li><span lang="ar" aria-current="true">العربية</span></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="answer" aria-labelledby="answer-name">
+    <div class="antwort-erst">
+      <h2 id="answer-name" data-ruhig tabindex="-1"></h2>
+      <div class="antwort-text" aria-live="polite">
+        <p id="answer-text" data-ruhig="0.12"></p>
+        <p class="klein" id="answer-place" data-ruhig="0.12"></p>
+        <p class="klein" id="answer-fact" data-ruhig="0.12"></p>
+        <p class="antwort-vers"><button type="button" class="wie-link" id="answer-verse" hidden></button></p>
+        <p class="antwort-wege"><button type="button" data-zu>رجوع</button> <button type="button" data-weiter></button></p>
+      </div>
+    </div>
+    <div id="answer-evidence" data-ruhig="0" hidden>
+      <div></div>
+      <p class="antwort-wege"><button type="button" data-zu>رجوع</button> <button type="button" data-weiter></button></p>
+    </div>
+  </dialog>
+
+<section popover id="about-epi" class="blatt" aria-labelledby="about-epi-title">
+<button type="button" class="blatt-zu" popovertarget="about-epi" popovertargetaction="hide">إغلاق</button>
+<h2 id="about-epi-title">منطقة ضوء الشمس</h2><p>تصل إلى الطبقة العليا من المحيط كميّةٌ من الضوء تكفي للتمثيل الضوئيّ، وفيها تنتج العوالق النباتيّة نحو نصف أكسجين الأرض. لا تشغل هذه الطبقة إلّا جزءًا ضئيلًا من حجم المحيط، ومع ذلك يعيش فيها معظم ما نعرفه من حيوانات البحر.</p><dl><div><dt>الضوء</dt><dd>من ١٠٠٪ إلى نحو ١٪</dd></div><div><dt>الحرارة</dt><dd>حتى نحو ٣٠ °م، بحسب خطّ العرض</dd></div><div><dt>الضغط</dt><dd>من ١ إلى ٢١ بار</dd></div></dl>
+<article><h3>سرب السردين</h3><p>السرب يربك المفترس: آلاف الأجساد المتشابهة تجعل من الصعب أن يثبّت بصره على واحدٍ منها. تتبع كلّ سمكةٍ أقرب جيرانها بعينيها وبخطّ الإحساس على جانبيها. ولا قائد للسرب.</p><dl><div><dt>العمق</dt><dd>من ٠ إلى نحو ١٠٠ م</dd></div><div><dt>الحيلة</dt><dd>الأمان في الكثرة</dd></div></dl></article>
+<article><h3>السلحفاة الخضراء</h3><p>تقطع السلحفاة الخضراء آلاف الكيلومترات بين المراعي ومواضع التعشيش، وكثيرًا ما تعود لتضع بيضها على الشاطئ الذي فقست فيه. وتعيش البالغة منها على الأعشاب البحريّة والطحالب في المقام الأوّل.</p><dl><div><dt>العمق</dt><dd>غالبًا أقلّ من ٥٠ م</dd></div><div><dt>العمر</dt><dd>قد تتجاوز ٧٠ عامًا</dd></div></dl></article>
+<article><h3>الشعاب المرجانية</h3><p>تعيش المراجين البانية للشعاب متكافلةً مع طحالب دقيقةٍ تمدّها بالطاقة عن طريق التمثيل الضوئيّ، ولذلك تحتاج إلى الضوء. تغطّي الشعاب أقلّ من ١٪ من قاع البحر، لكنّها موطن نحو ربع الأنواع البحريّة كلّها.</p><dl><div><dt>العمق</dt><dd>غالبًا أقلّ من ٥٠ م</dd></div><div><dt>الخطر</dt><dd>ابيضاض المرجان مع ارتفاع الحرارة</dd></div></dl></article>
+</section>
+<section popover id="about-meso" class="blatt" aria-labelledby="about-meso-title">
+<button type="button" class="blatt-zu" popovertarget="about-meso" popovertargetaction="hide">إغلاق</button>
+<h2 id="about-meso-title">منطقة الشفق</h2><p>الضوء هنا أقلّ من أن يكفي للتمثيل الضوئيّ، لكنّه يكفي للرؤية. هنا تجري الهجرة العموديّة كلّ يوم: مليارات الحيوانات تصعد ليلًا لتأكل وتعود إلى الأسفل صباحًا. وكثيرٌ منها يضيء بطنه ليخفي ظلّه عمّن ينظر إليه من تحت.</p><dl><div><dt>الضوء</dt><dd>من نحو ١٪ إلى ٠</dd></div><div><dt>الحرارة</dt><dd>من نحو ٤ إلى ١٥ °م</dd></div><div><dt>الضغط</dt><dd>من ٢١ إلى ١٠١ بار</dd></div></dl>
+<article><h3>حوت العنبر</h3><p>أكبر الحيتان المسنّنة، يغوص عادةً إلى ما دون ١٬٠٠٠ م ليصطاد الحبّار، وقد تدوم غوصته أكثر من ساعة. يهتدي في طريقه بصدى صوته، ونقراته من أعلى الأصوات في عالم الحيوان.</p><dl><div><dt>عمق الغوص</dt><dd>غالبًا من ٤٠٠ إلى ١٬٢٠٠ م، وقد يزيد</dd></div><div><dt>الطول</dt><dd>حتى نحو ١٦ م (الذكور)</dd></div></dl></article>
+<article><h3>قنديل المستعمرة</h3><p>ليس حيوانًا واحدًا، بل مستعمرةٌ من أفرادٍ لكلٍّ منها عمله: بعضها يسبح، وبعضها يأكل، وبعضها يتكاثر. ويزيد طول بعض الأنواع على ٤٠ م، فتكون من أطول الكائنات الحيّة على الأرض.</p><dl><div><dt>العمق</dt><dd>من السطح إلى الأعماق</dd></div><div><dt>ما يميّزه</dt><dd>«نحن» بدل «أنا»</dd></div></dl></article>
+<article><h3>أسماك الفانوس</h3><p>من أكثر الفقاريّات عددًا على الأرض. ترسم أعضاؤها المضيئة نقوشًا يختصّ بها كلّ نوع. في الليل تصعد قرب السطح لتأكل، فتحمل بذلك الكربون إلى الأعماق.</p><dl><div><dt>العمق</dt><dd>من نحو ٣٠٠ إلى ١٬٥٠٠ م نهارًا</dd></div><div><dt>الحجم</dt><dd>غالبًا من ٢ إلى ١٥ سم</dd></div></dl></article>
+</section>
+<section popover id="about-bathy" class="blatt" aria-labelledby="about-bathy-title">
+<button type="button" class="blatt-zu" popovertarget="about-bathy" popovertargetaction="hide">إغلاق</button>
+<h2 id="about-bathy-title">منطقة منتصف الليل</h2><p>لا ضوء من الشمس بعد الآن. الضوء الوحيد تصنعه الأحياء نفسها، من تفاعل مادّة اللوسيفيرين مع إنزيم اللوسيفيراز. وجدت دراسةٌ أمام ساحل كاليفورنيا أنّ نحو ٧٦٪ من الحيوانات التي رُصدت في عمود الماء قادرةٌ على الإضاءة. الغذاء قليل، ولذلك لكثيرٍ من الحيوانات أفواهٌ ضخمةٌ ومعدٌ تتمدّد.</p><dl><div><dt>الضوء</dt><dd>ضوء الأحياء وحده</dd></div><div><dt>الحرارة</dt><dd>نحو ٤ °م</dd></div><div><dt>الضغط</dt><dd>من ١٠١ إلى ٤٠١ بار</dd></div></dl>
+<article><h3>سمكة أبو الشص</h3><p>تحمل الأنثى طُعمًا مضيئًا تصنع نورَه بكتيريا تعيش فيه. وفي بعض الأنواع يعضّ الذكر الضئيل على جسد الأنثى ويلتحم بها إلى الأبد، ويسمّي علماء الأحياء ذلك التطفّل الجنسيّ.</p><dl><div><dt>العمق</dt><dd>غالبًا من ١٬٠٠٠ إلى ٤٬٠٠٠ م</dd></div><div><dt>الضوء</dt><dd>مستعارٌ من البكتيريا</dd></div></dl></article>
+<article><h3>قنديل أتولا</h3><p>حين يُهاجَم يطلق أمواجًا من الضوء الأزرق تدور حول مظلّته، ويُسمّى ذلك إنذار اللصّ. والفكرة أنّ الضوء يجذب مفترسًا أكبر يلتهم المهاجم.</p><dl><div><dt>العمق</dt><dd>من نحو ١٬٠٠٠ إلى ٤٬٠٠٠ م</dd></div><div><dt>الإشارة</dt><dd>أمواج ضوءٍ زرقاء تدور</dd></div></dl></article>
+<article><h3>الحبار مصاص الدماء</h3><p>ليس مصّاص دماءٍ ولا حبّارًا حقيقيًّا، بل فرعٌ قديمٌ قائمٌ بذاته. وإذا خاف أطلق بدل الحبر سحابةً من مخاطٍ مضيء. يعيش حيث يقلّ الأكسجين، ويتغذّى بهدوءٍ على الثلج البحريّ.</p><dl><div><dt>العمق</dt><dd>من نحو ٦٠٠ إلى ١٬٢٠٠ م</dd></div><div><dt>الغذاء</dt><dd>الثلج البحريّ</dd></div></dl></article>
+<article><h3>قنديل الأمشاط</h3><p>ليس قنديل بحرٍ حقيقيًّا، بل ينتمي إلى واحدةٍ من أقدم سلالات الحيوان على الأرض. الصفائح التي يجدّف بها تكسر الضوء إلى ألوان قوس قزح. وإذا أحسّت أنواعٌ كثيرةٌ منه بالخطر أطلقت ومضاتٍ زرقاء نابضة. لا دماغ له، لكنّ له جهازًا عصبيًّا معقّدًا منتشرًا في جسده.</p><dl><div><dt>العمق</dt><dd>من ٠ إلى نحو ٣٬٠٠٠ م</dd></div><div><dt>ما يميّزه</dt><dd>من أقدم السلالات المضيئة</dd></div></dl></article>
+</section>
+<section popover id="about-abysso" class="blatt" aria-labelledby="about-abysso-title">
+<button type="button" class="blatt-zu" popovertarget="about-abysso" popovertargetaction="hide">إغلاق</button>
+<h2 id="about-abysso-title">السهل السحيق</h2><p>تغطّي السهول الواسعة في أعماق البحر جزءًا كبيرًا من الكوكب. الماء قريبٌ من درجة التجمّد، ولا يكاد يصل من الغذاء إلّا ما يهبط من الأعلى ثلجًا بحريًّا. أمّا عند الينابيع الحارّة، وأكثرها على امتداد أعراف وسط المحيط، فتنشأ واحاتٌ تقوم على التمثيل الكيميائيّ بدل ضوء الشمس.</p><dl><div><dt>الضوء</dt><dd>لا ضوء</dd></div><div><dt>الحرارة</dt><dd>من نحو ٢ إلى ٣ °م</dd></div><div><dt>الضغط</dt><dd>من ٤٠١ إلى ٦٠١ بار</dd></div></dl>
+<article><h3>أخطبوط دامبو</h3><p>أخذ اسمه من زعنفتين تشبهان الأذنين، يطير بهما في الماء. وهو من أعمق الأخطبوطات عيشًا، وقد شوهد على عمق نحو ٧٬٠٠٠ م.</p><dl><div><dt>العمق</dt><dd>من نحو ١٬٠٠٠ إلى ٧٬٠٠٠ م</dd></div><div><dt>الحجم</dt><dd>غالبًا من ٢٠ إلى ٣٠ سم</dd></div></dl></article>
+<article><h3>المدخنة السوداء</h3><p>يتسرّب ماء البحر في القاع، فتسخّنه الصهارة ويندفع عائدًا محمّلًا بالمعادن. تبلغ حرارته نحو ٤٠٠ °م، ويبقى سائلًا مع ذلك لشدّة الضغط. ثمّ تترسّب كبريتيدات المعادن الذائبة فتصبغ الماء بالأسود.</p><dl><div><dt>حرارة الماء</dt><dd>حتى نحو ٤٠٠ °م</dd></div><div><dt>اكتُشفت</dt><dd>عام ١٩٧٧ (صدع غالاباغوس، الغوّاصة «ألفين»)</dd></div></dl></article>
+<article><h3>الدودة الأنبوبية العملاقة</h3><p>يزيد طولها على ٢ م، ولا فم لها ولا أمعاء. تحوّل بكتيريا في جسدها كبريتيد الهيدروجين الخارج من الينابيع إلى غذاء. أمّا حمرة ريشها فمن الهيموغلوبين.</p><dl><div><dt>الطول</dt><dd>أكثر من ٢ م</dd></div><div><dt>الطاقة</dt><dd>تمثيلٌ كيميائيّ</dd></div></dl></article>
+<article><h3>خيار البحر</h3><p>يسود خيار البحر قاع الأعماق، ويبلغ في بعض المناطق السحيقة ٩٠٪ ممّا يعيش على القاع من حيوان. بعض أنواعه يسبح، وبعضها يلفظ أحشاءه إذا هُدّد ثمّ تنمو له من جديدٍ كاملة. وفضلاته جزءٌ أساسيّ من دورة الغذاء في الأعماق.</p><dl><div><dt>العمق</dt><dd>من ٤٬٠٠٠ إلى ٩٬٠٠٠ م</dd></div><div><dt>نصيبه من حيوان القاع</dt><dd>حتى ٩٠٪ في بعض المناطق</dd></div></dl></article>
+</section>
+<section popover id="about-roots" class="blatt" aria-labelledby="about-roots-title">
+<button type="button" class="blatt-zu" popovertarget="about-roots" popovertargetaction="hide">إغلاق</button>
+<h2 id="about-roots-title">منطقة الخنادق</h2><p>تنشأ الخنادق حيث تنزلق صفيحةٌ من قشرة الأرض تحت أخرى. وأعمق نقطةٍ معروفةٍ هي «تشالنجر ديب» في خندق ماريانا، على نحو ١٠٬٩٣٥ م. في عام ١٩٦٠ بلغها جاك بيكار ودون والش لأوّل مرّةٍ على متن الغوّاصة «ترييستا».</p><dl><div><dt>الضوء</dt><dd>لا ضوء</dd></div><div><dt>الحرارة</dt><dd>من نحو ١ إلى ٤ °م</dd></div><div><dt>الضغط</dt><dd>حتى نحو ١٬١٠٠ بار</dd></div></dl>
+<article><h3>سمكة الحلزون</h3><p>تعيش في خندق ماريانا على عمقٍ من نحو ٧٬٠٠٠ إلى ٨٬٠٠٠ م. جسدها هلاميّ، وهيكلها لم يتعظّم إلّا بعضه. ويبدو أنّ للأسماك حدًّا في أجسامها لا تتجاوزه، بين نحو ٨٬٢٠٠ و٨٬٤٠٠ م.</p><dl><div><dt>العمق</dt><dd>من نحو ٦٬٩٠٠ إلى ٨٬٠٠٠ م</dd></div><div><dt>الرقم القياسيّ</dt><dd>أعمق سمكةٍ صُوّرت، نحو ٨٬٣٣٦ م (عام ٢٠٢٢، سمكة حلزون)</dd></div></dl></article>
+<article><h3>مزدوجات الأرجل</h3><p>يعيش هذا القشريّ الصغير حتى قاع أعمق نقطةٍ في المحيط. له إنزيمٌ خاصٌّ يهضم به الخشب، ممّا هبط من بقايا النبات، ويحمي درعه بالألمنيوم من ماء الأعماق الأكّال.</p><dl><div><dt>العمق</dt><dd>حتى نحو ١٠٬٩٠٠ م</dd></div><div><dt>الحجم</dt><dd>بضعة سنتيمترات</dd></div></dl></article>
+</section>
+
+  <section popover id="about" class="blatt" aria-labelledby="about-title">
+    <button type="button" class="blatt-zu" popovertarget="about" popovertargetaction="hide">إغلاق</button>
+    <h2 id="about-title">عن هذه الصفحة</h2>
+    <p>الشجرة والحيوانات والماء تُحسب كلّها في متصفّحك، من سربٍ واحدٍ من القطرات. لا صور هنا ولا نماذج مستعارة.</p>
+    <p>إنّها شجرةٌ واحدة. جذورها تمتدّ حتى القاع، وكلّ شعورٍ من المشاعر الأربعة والعشرين ورقةٌ استقرّت عليها في عمقها.</p>
+    <p>الأعماق مقرّبة. والضوء والضغط والحرارة قيمٌ تقريبيّةٌ واقعيّةٌ لماء بحرٍ صافٍ. أمّا عمق الشعور وحركته وموضعه من الجسد فشعرٌ لا طبّ.</p>
+    <p>فكرة أن تُروى المشاعر في صورة شجرةٍ هي فكرة أمين صبري في «شجرة المشاعر».</p>
+    <p>مواضع المشاعر في الجسد تتبع خريطة أمين صبري حيث يذكر موضعًا. التعاطف عنده في ساق الشجرة، وهو هنا مع الصدر.</p>
+    <p>الآيات من القرآن الكريم. أمّا وضع آيةٍ بجانب شعورٍ فيتبع المصدر المذكور تحتها: أمين صبري أو أحد كتب التفسير. لم يراجع هذا الاختيار عالمٌ بعد، وقد أخّرنا بعض الآيات حتى يُراجَع. أمّا حركة الماء فقراءتنا نحن، ولا مصدر لها.</p>
+    <p>نصّ القرآن: <a href="https://tanzil.net">Tanzil Project</a>. خطّ الآيات: Amiri Quran، <a href="/schrift/OFL-AmiriQuran.txt">SIL Open Font License</a>.</p>
+    <p>لا تستعمل هذه الصفحة ملفّات تعريف الارتباط ولا أدوات إحصاء، ولا تحمّل شيئًا من خوادم أخرى.</p>
+    <p>خطّ اليد: <a href="/schrift/OFL-Lateef.txt">Lateef (SIL)</a>. خطّ النصّ: <a href="/schrift/OFL-Amiri.txt">Amiri</a>. كلاهما بترخيص SIL Open Font License.</p>
+    <p>صنعها <a href="https://profile.zoubicloud.com/ar">أحمد الزعبي</a>.</p>
+  </section>
+
+  <section popover id="feelings" class="blatt" aria-labelledby="feelings-title">
+    <button type="button" class="blatt-zu" popovertarget="feelings" popovertargetaction="hide">إغلاق</button>
+    <h2 id="feelings-title">المشاعر الأربعة والعشرون</h2>
+<article id="lightness" data-zone="epi"><h3 class="g-name">خفّة</h3><p class="g-text">تحملك ولا تمسك بك.</p><p class="g-ort">منطقة ضوء الشمس، من ٠ إلى ٢٠٠ م. هكذا يتحرّك الماء: انسيابٌ ناعم.</p><p class="g-fakt">تنتج العوالق النباتيّة نحو نصف أكسجين الأرض.</p></article>
+<article id="curiosity" data-zone="epi"><h3 class="g-name">فضول</h3><p class="g-text">النظرة الأولى، قبل أن يأتي الحكم.</p><p class="g-ort">منطقة ضوء الشمس، من ٠ إلى ٢٠٠ م. هكذا يتحرّك الماء: يقترب، ثمّ يتوقّف.</p></article>
+<article id="joy" data-zone="epi"><h3 class="g-name">فرح</h3><p class="g-text">نورٌ لا يحتاج إلى سبب.</p><p class="g-ort">منطقة ضوء الشمس، من ٠ إلى ٢٠٠ م. هكذا يتحرّك الماء: يتفتّح مرّةً بعد مرّة.</p><section class="beleg" data-stelle="سورة يونس، الآية ٥٨"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#10:58">قُلْ بِفَضْلِ ٱللَّهِ وَبِرَحْمَتِهِۦ فَبِذَٰلِكَ فَلْيَفْرَحُوا۟ هُوَ خَيْرٌ مِّمَّا يَجْمَعُونَ</blockquote><p class="stelle">سورة يونس، الآية ٥٨</p><p class="warum">تدعو الآية إلى الفرح بفضل الله وبرحمته. وهو فرحٌ بالهدى والقرآن، لا كلّ فرح.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://quran.com/10:58/tafsirs/ar-tafsir-ibn-kathir">ابن كثير، تفسير القرآن العظيم، عند الآية ٥٨</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="playfulness" data-zone="epi"><h3 class="g-name">بهجة</h3><p class="g-text">أن تسبح لأنّ السباحة جميلة.</p><p class="g-ort">منطقة ضوء الشمس، من ٠ إلى ٢٠٠ م. هكذا يتحرّك الماء: دوائر على مهل.</p></article>
+<article id="excitement" data-zone="epi"><h3 class="g-name">حماس</h3><p class="g-text">طاقةٌ تشدّك إلى الأعلى.</p><p class="g-ort">منطقة ضوء الشمس، من ٠ إلى ٢٠٠ م. هكذا يتحرّك الماء: يندفع صاعدًا ويتّسع.</p><p class="g-fakt">قد يضمّ السرب ملايين الأسماك، ومع ذلك يتحرّك كجسدٍ واحد.</p></article>
+<article id="stillness" data-zone="meso"><h3 class="g-name">صمت</h3><p class="g-text">ليس فراغًا، بل هدوء.</p><p class="g-ort">منطقة الشفق، من ٢٠٠ إلى ١٬٠٠٠ م. هكذا يتحرّك الماء: نفَسٌ واحدٌ بطيء.</p><section class="beleg" data-stelle="سورة الفتح، الآية ٤"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#48:4">هُوَ ٱلَّذِىٓ أَنزَلَ ٱلسَّكِينَةَ فِى قُلُوبِ ٱلْمُؤْمِنِينَ لِيَزْدَادُوٓا۟ إِيمَٰنًا مَّعَ <span class="halt">إِيمَٰنِهِمْ ۗ</span> وَلِلَّهِ جُنُودُ ٱلسَّمَٰوَٰتِ <span class="halt">وَٱلْأَرْضِ ۚ</span> وَكَانَ ٱللَّهُ عَلِيمًا حَكِيمًا</blockquote><p class="stelle">سورة الفتح، الآية ٤</p><p class="warum">أنزل الله السكينة في قلوب المؤمنين. وهي طمأنينةٌ في القلب، لا سكوتٌ عن الكلام. نزلت الآية في شأن الحديبية.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://www.youtube.com/watch?v=sF5Eg7nmN50&amp;t=248s">أمين صبري، «تجربة نزول السكينة وأشجار البيانات»، مقطعٌ بتاريخ ٣ يونيو ٢٠١٨، من ٠:٤:٠٨ إلى ٠:٤:٢٩</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="shame" data-zone="meso"><h3 class="g-name">خجل</h3><p class="g-text">وجهٌ يودّ أن يتوارى.</p><p class="g-ort">منطقة الشفق، من ٢٠٠ إلى ١٬٠٠٠ م. هكذا يتحرّك الماء: يلتفت مبتعدًا.</p></article>
+<article id="melancholy" data-zone="meso"><h3 class="g-name">حزن خفيف</h3><p class="g-text">صدًى خافتٌ لشيءٍ مضى.</p><p class="g-ort">منطقة الشفق، من ٢٠٠ إلى ١٬٠٠٠ م. هكذا يتحرّك الماء: هبوطٌ لا يتغيّر إيقاعه.</p><p class="g-fakt">تهبط أسماك الفانوس عند الفجر، كأنّ الأعماق تسترد ضوءها.</p></article>
+<article id="longing" data-zone="meso"><h3 class="g-name">حنين</h3><p class="g-text">خيطٌ يمتدّ إلى مكانٍ لم يعد هناك.</p><p class="g-ort">منطقة الشفق، من ٢٠٠ إلى ١٬٠٠٠ م. هكذا يتحرّك الماء: شدٌّ طويلٌ واحد.</p></article>
+<article id="love" data-zone="meso"><h3 class="g-name">حب</h3><p class="g-text">تيّاران يجدان وجهةً واحدة.</p><p class="g-ort">منطقة الشفق، من ٢٠٠ إلى ١٬٠٠٠ م. هكذا يتحرّك الماء: مدارٌ مشترك.</p><section class="beleg" data-stelle="سورة الروم، الآية ٢١"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#30:21">وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً <span class="halt">وَرَحْمَةً ۚ</span> إِنَّ فِى ذَٰلِكَ لَـَٔايَٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</blockquote><p class="stelle">سورة الروم، الآية ٢١</p><p class="warum">جعل الله بين الزوجين مودّةً ورحمة. وفسّر ابن كثير المودّة بالمحبّة.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://quran.com/30:21/tafsirs/ar-tafsir-ibn-kathir">ابن كثير، تفسير القرآن العظيم، عند الآية ٢١</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="compassion" data-zone="meso"><h3 class="g-name">تعاطف</h3><p class="g-text">أن تكون قرب أحدهم، دون أن تحاول إصلاح شيء.</p><p class="g-ort">منطقة الشفق، من ٢٠٠ إلى ١٬٠٠٠ م. هكذا يتحرّك الماء: يمشي بخطاك في هدوء.</p><section class="beleg" data-stelle="سورة آل عمران، الآية ١٥٩"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#3:159">فَبِمَا رَحْمَةٍ مِّنَ ٱللَّهِ لِنتَ <span class="halt">لَهُمْ ۖ</span> وَلَوْ كُنتَ فَظًّا غَلِيظَ ٱلْقَلْبِ لَٱنفَضُّوا۟ مِنْ <span class="halt">حَوْلِكَ ۖ</span> فَٱعْفُ عَنْهُمْ وَٱسْتَغْفِرْ لَهُمْ وَشَاوِرْهُمْ فِى <span class="halt">ٱلْأَمْرِ ۖ</span> فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى <span class="halt">ٱللَّهِ ۚ</span> إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُتَوَكِّلِينَ</blockquote><p class="stelle">سورة آل عمران، الآية ١٥٩</p><p class="warum">برحمةٍ من الله لان النبيّ <span class="segen">ﷺ</span> لأصحابه، ولو كان غليظ القلب لتفرّقوا عنه. واللفظ في الآية هو الرحمة.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://www.youtube.com/watch?v=yGyuwuxWVLQ&amp;t=663s">أمين صبري، «اكتشاف القرن | الخريطة المُعجزة»، مقطعٌ بتاريخ ٣ نوفمبر ٢٠٢٦، من ٠:١١:٠٣ إلى ٠:١٢:٠٧</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="belonging" data-zone="meso"><h3 class="g-name">ترابط</h3><p class="g-text">حين تشعر أجسادٌ كثيرةٌ بالشيء نفسه.</p><p class="g-ort">منطقة الشفق، من ٢٠٠ إلى ١٬٠٠٠ م. هكذا يتحرّك الماء: انسيابٌ على إيقاعٍ واحد.</p><section class="beleg" data-stelle="سورة الأنفال، الآية ٦٣"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#8:63">وَأَلَّفَ بَيْنَ <span class="halt">قُلُوبِهِمْ ۚ</span> لَوْ أَنفَقْتَ مَا فِى ٱلْأَرْضِ جَمِيعًا مَّآ أَلَّفْتَ بَيْنَ قُلُوبِهِمْ وَلَٰكِنَّ ٱللَّهَ أَلَّفَ <span class="halt">بَيْنَهُمْ ۚ</span> إِنَّهُۥ عَزِيزٌ حَكِيمٌ</blockquote><p class="stelle">سورة الأنفال، الآية ٦٣</p><p class="warum">ألّف الله بين القلوب، وما كان مال الأرض كلّه ليؤلّف بينها. والمقصود الأوس والخزرج في المدينة بعد عداوتهم.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://quran.com/8:63/tafsirs/ar-tafsir-al-baghawi">البغوي، معالم التنزيل، عند الآية ٦٣</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="loneliness" data-zone="bathy"><h3 class="g-name">وحدة</h3><p class="g-text">من أراد أن يُرى هنا، فعليه أن يصنع نوره.</p><p class="g-ort">منطقة منتصف الليل، من ١٬٠٠٠ إلى ٤٬٠٠٠ م. هكذا يتحرّك الماء: يبتعد على مهل.</p><section class="beleg" data-stelle="سورة الأنبياء، الآية ٨٩"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#21:89">وَزَكَرِيَّآ إِذْ نَادَىٰ رَبَّهُۥ رَبِّ لَا تَذَرْنِى فَرْدًا وَأَنتَ خَيْرُ ٱلْوَٰرِثِينَ</blockquote><p class="stelle">سورة الأنبياء، الآية ٨٩</p><p class="warum">دعا زكريّا ربّه ألّا يتركه فردًا، أي وحيدًا بلا ولدٍ ولا وارث.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://quran.com/21:89/tafsirs/ar-tafsir-al-baghawi">البغوي، معالم التنزيل، عند الآية ٨٩</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="grief" data-zone="bathy"><h3 class="g-name">حزن</h3><p class="g-text">وداعٌ يأخذ وقته.</p><p class="g-ort">منطقة منتصف الليل، من ١٬٠٠٠ إلى ٤٬٠٠٠ م. هكذا يتحرّك الماء: ثقلٌ يهبط.</p><section class="beleg" data-stelle="سورة يوسف، الآية ٨٦"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#12:86">قَالَ إِنَّمَآ أَشْكُوا۟ بَثِّى وَحُزْنِىٓ إِلَى ٱللَّهِ وَأَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ</blockquote><p class="stelle">سورة يوسف، الآية ٨٦</p><p class="warum">يسمّي يعقوب حزنه باسمه، ولا يشكوه إلّا إلى الله.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://quran.com/12:86/tafsirs/ar-tafsir-al-baghawi">البغوي، معالم التنزيل، عند الآية ٨٦</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="pain" data-zone="bathy"><h3 class="g-name">ألم</h3><p class="g-text">جسدٌ لا يقدر أن ينسى.</p><p class="g-ort">منطقة منتصف الليل، من ١٬٠٠٠ إلى ٤٬٠٠٠ م. هكذا يتحرّك الماء: انقباض.</p><section class="beleg" data-stelle="سورة الأنبياء، الآية ٨٣"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#21:83"><span class="halt">۞ وَأَيُّوبَ</span> إِذْ نَادَىٰ رَبَّهُۥٓ أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ</blockquote><p class="stelle">سورة الأنبياء، الآية ٨٣</p><p class="warum">نادى أيّوب ربّه وقد مسّه الضرّ. ويذكر المفسّرون مرضًا شديدًا وفقدًا.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://quran.com/21:83/tafsirs/ar-tafseer-al-saddi">السعدي، تيسير الكريم الرحمن، عند الآية ٨٣</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="shock" data-zone="bathy"><h3 class="g-name">ذعر</h3><p class="g-text">لحظةٌ يعرفها الجسد قبلك.</p><p class="g-ort">منطقة منتصف الليل، من ١٬٠٠٠ إلى ٤٬٠٠٠ م. هكذا يتحرّك الماء: انفجارٌ مفاجئ.</p><section class="beleg" data-stelle="سورة هود، الآية ٧٤"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#11:74">فَلَمَّا ذَهَبَ عَنْ إِبْرَٰهِيمَ ٱلرَّوْعُ وَجَآءَتْهُ ٱلْبُشْرَىٰ يُجَٰدِلُنَا فِى قَوْمِ لُوطٍ</blockquote><p class="stelle">سورة هود، الآية ٧٤</p><p class="warum">ذهب عن إبراهيم الرَّوع، وهو الفزع الذي يقع في النفس فجأة.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://quran.com/11:74/tafsirs/ar-tafsir-al-tabari">الطبري، جامع البيان، عند الآية ٧٤</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="anxiety" data-zone="bathy"><h3 class="g-name">خوف</h3><p class="g-text">متأهّبٌ للفرار، وإن لم يلحق به أحد.</p><p class="g-ort">منطقة منتصف الليل، من ١٬٠٠٠ إلى ٤٬٠٠٠ م. هكذا يتحرّك الماء: يتفرّق في كلّ اتّجاه.</p><section class="beleg" data-stelle="سورة يونس، الآية ٦٢"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#10:62">أَلَآ إِنَّ أَوْلِيَآءَ ٱللَّهِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ</blockquote><p class="stelle">سورة يونس، الآية ٦٢</p><p class="warum">لا خوفٌ على أولياء الله ولا هم يحزنون. وحملها ابن كثير على أهوال يوم القيامة. هي بشارة، وليست لومًا لمن يشعر بالخوف.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://www.youtube.com/watch?v=jOI82_LN9qA&amp;t=3967s">أمين صبري، «المشاعر مرتبطة بالعرش»، مقطعٌ بتاريخ ١٨ يونيو ٢٠٢٥، من ١:٠٦:٠٧ إلى ١:٠٧:٣٩</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="anger" data-zone="bathy"><h3 class="g-name">غضب</h3><p class="g-text">طاقةٌ لا تجد مخرجًا.</p><p class="g-ort">منطقة منتصف الليل، من ١٬٠٠٠ إلى ٤٬٠٠٠ م. هكذا يتحرّك الماء: انعطافاتٌ حادّة.</p><section class="beleg" data-stelle="سورة الشورى، الآية ٣٧"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#42:37">وَٱلَّذِينَ يَجْتَنِبُونَ كَبَٰٓئِرَ ٱلْإِثْمِ وَٱلْفَوَٰحِشَ وَإِذَا مَا غَضِبُوا۟ هُمْ يَغْفِرُونَ</blockquote><p class="stelle">سورة الشورى، الآية ٣٧</p><p class="warum">يغفر المؤمنون إذا غضبوا. فالآية لا تنفي الغضب، بل تمدح ما يصنعونه به.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://quran.com/42:37/tafsirs/ar-tafsir-al-baghawi">البغوي، معالم التنزيل، عند الآية ٣٧</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="awe" data-zone="abysso"><h3 class="g-name">خشوع</h3><p class="g-text">حياةٌ لم تحتج إلى الشمس يومًا.</p><p class="g-ort">السهل السحيق، من ٤٬٠٠٠ إلى ٦٬٠٠٠ م. هكذا يتحرّك الماء: وقفةٌ واسعة.</p><section class="beleg" data-stelle="سورة المؤمنون، الآية ٢"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#23:2">ٱلَّذِينَ هُمْ فِى صَلَاتِهِمْ خَٰشِعُونَ</blockquote><p class="stelle">سورة المؤمنون، الآية ٢</p><p class="warum">يصف الله المؤمنين بالخشوع في صلاتهم. وفسّره ابن عبّاس، فيما نقل ابن كثير، بأنّهم «خائفون ساكنون». والحديث عن الصلاة، لا عن التأمّل في الطبيعة.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://www.youtube.com/watch?v=p4Z0uuQ2G2w&amp;t=753s">أمين صبري، «الصلاة | كيف تُصلي ركعة بخشوع الجبال»، مقطعٌ بتاريخ ٢٤ يونيو ٢٠٢١، من ٠:١٢:٣٣ إلى ٠:١٦:٢٩</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="wonder" data-zone="abysso"><h3 class="g-name">دهشة</h3><p class="g-text">حين لا يعود المجهول بحاجةٍ إلى اسم.</p><p class="g-ort">السهل السحيق، من ٤٬٠٠٠ إلى ٦٬٠٠٠ م. هكذا يتحرّك الماء: يحوم في مكانه.</p><p class="g-fakt">شوهد أخطبوط دامبو دون عمق ٧٬٠٠٠ م، أعمق من أيّ أخطبوطٍ آخر معروف.</p><section class="beleg" data-stelle="سورة هود، الآية ٧٢"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#11:72">قَالَتْ يَٰوَيْلَتَىٰٓ ءَأَلِدُ وَأَنَا۠ عَجُوزٌ وَهَٰذَا بَعْلِى <span class="halt">شَيْخًا ۖ</span> إِنَّ هَٰذَا لَشَىْءٌ عَجِيبٌ</blockquote><p class="stelle">سورة هود، الآية ٧٢</p><p class="warum">بُشّرت امرأة إبراهيم بالولد وهي عجوز، فقالت إنّه شيءٌ عجيب.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://quran.com/11:72/tafsirs/ar-tafsir-ibn-kathir">ابن كثير، تفسير القرآن العظيم، عند الآية ٧٢</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="humility" data-zone="abysso"><h3 class="g-name">تواضع</h3><p class="g-text">أن تصغر دون أن تختفي.</p><p class="g-ort">السهل السحيق، من ٤٬٠٠٠ إلى ٦٬٠٠٠ م. هكذا يتحرّك الماء: الأنا تهبط.</p><section class="beleg" data-stelle="سورة الفرقان، الآية ٦٣"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#25:63">وَعِبَادُ ٱلرَّحْمَٰنِ ٱلَّذِينَ يَمْشُونَ عَلَى ٱلْأَرْضِ هَوْنًا وَإِذَا خَاطَبَهُمُ ٱلْجَٰهِلُونَ قَالُوا۟ سَلَٰمًا</blockquote><p class="stelle">سورة الفرقان، الآية ٦٣</p><p class="warum">عباد الرحمن يمشون على الأرض هونًا، أي متواضعين غير متكبّرين كما قال البغوي.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://quran.com/25:63/tafsirs/ar-tafsir-al-baghawi">البغوي، معالم التنزيل، عند الآية ٦٣</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="gratitude" data-zone="abysso"><h3 class="g-name">امتنان</h3><p class="g-text">لِما أُعطي دون أن يُطلب له مقابل.</p><p class="g-ort">السهل السحيق، من ٤٬٠٠٠ إلى ٦٬٠٠٠ م. هكذا يتحرّك الماء: يلمس القاع برفق.</p><section class="beleg" data-stelle="سورة البقرة، الآية ١٧٢"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#2:172">يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُلُوا۟ مِن طَيِّبَٰتِ مَا رَزَقْنَٰكُمْ وَٱشْكُرُوا۟ لِلَّهِ إِن كُنتُمْ إِيَّاهُ تَعْبُدُونَ</blockquote><p class="stelle">سورة البقرة، الآية ١٧٢</p><p class="warum">أُمر المؤمنون أن يأكلوا من الطيّبات وأن يشكروا الله عليها.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://www.youtube.com/watch?v=xtzoFIYlFGg&amp;t=2623s">أمين صبري، «شجرة المشاعر | لماذا خرج آدم من الجنة بسبب شجرة؟»، مقطعٌ بتاريخ ١٦ أكتوبر ٢٠٢٦، من ٠:٤٣:٤٣ إلى ٠:٤٨:٢٩</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="trust" data-zone="abysso"><h3 class="g-name">ثقة</h3><p class="g-text">ألّا تغوص وحدك.</p><p class="g-ort">السهل السحيق، من ٤٬٠٠٠ إلى ٦٬٠٠٠ م. هكذا يتحرّك الماء: حملٌ مشترك.</p><section class="beleg" data-stelle="سورة الطلاق، الآية ٣"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#65:3">وَيَرْزُقْهُ مِنْ حَيْثُ لَا <span class="halt">يَحْتَسِبُ ۚ</span> وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ <span class="halt">حَسْبُهُۥٓ ۚ</span> إِنَّ ٱللَّهَ بَٰلِغُ <span class="halt">أَمْرِهِۦ ۚ</span> قَدْ جَعَلَ ٱللَّهُ لِكُلِّ شَىْءٍ قَدْرًا</blockquote><p class="stelle">سورة الطلاق، الآية ٣</p><p class="warum">من توكّل على الله كفاه. وهي ثقةٌ بالله، لا ثقة الناس بعضهم ببعض. وقد وردت الآية في سياق أحكام الطلاق.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://www.youtube.com/watch?v=xtzoFIYlFGg&amp;t=2368s">أمين صبري، «شجرة المشاعر | لماذا خرج آدم من الجنة بسبب شجرة؟»، مقطعٌ بتاريخ ١٦ أكتوبر ٢٠٢٦، من ٠:٣٩:٢٨ إلى ٠:٤٠:١١</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+<article id="comfort" data-zone="roots"><h3 class="g-name">عزاء</h3><p class="g-text">ما يبقى… يثبت.</p><p class="g-ort">منطقة الخنادق، من ٦٬٠٠٠ إلى ١٠٬٩٣٥ م. هكذا يتحرّك الماء: احتضان.</p><p class="g-fakt">حتى في أعمق نقطةٍ، تحت أكثر من ١٬٠٠٠ بار، تعيش قشريّاتٌ صغيرةٌ وكائناتٌ من خليّةٍ واحدة.</p><section class="beleg" data-stelle="سورة القصص، الآية ١٣"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#28:13">فَرَدَدْنَٰهُ إِلَىٰٓ أُمِّهِۦ كَىْ تَقَرَّ عَيْنُهَا وَلَا تَحْزَنَ وَلِتَعْلَمَ أَنَّ وَعْدَ ٱللَّهِ حَقٌّ وَلَٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ</blockquote><p class="stelle">سورة القصص، الآية ١٣</p><p class="warum">رُدّ موسى إلى أمّه كي تقرّ عينها ولا تحزن. ويرى أمين صبري في الآية علامةً على أنّ الله يراعي المشاعر.</p><p class="quelle">رُبطت الآية بهذا الشعور استنادًا إلى: <a href="https://www.youtube.com/watch?v=jOI82_LN9qA&amp;t=3196s">أمين صبري، «المشاعر مرتبطة بالعرش»، مقطعٌ بتاريخ ١٨ يونيو ٢٠٢٥، من ٠:٥٣:١٦ إلى ٠:٥٤:٤٥</a>. لم يراجع هذا الربط عالمٌ بعد.</p></section></article>
+  </section>
+  <script type="application/json" id="worte">{"zahlen":"ar-EG","m":"{n} م","wasserlinie":"خطّ الماء","halt":"أوقف الماء","haltKurz":"إيقاف","weiter":"دع الماء يجري","weiterKurz":"متابعة","naechstes":"التالي: {name}","licht":"ضوء {n}٪","keinLicht":"لا ضوء","druck":"{n} بار","grad":"{n} °م","kaumLicht":"ضوء أقلّ من ٠٫٠١٪"}</script>
+</body>
+</html>

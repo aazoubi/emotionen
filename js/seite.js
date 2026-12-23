@@ -1,6 +1,7 @@
 /* Die Seite: verbindet Scrollstand, Hand und Text mit dem Wasser. */
 import { GEFUEHLE } from "./shader.js";
 import { TAN, wasser } from "./wasser.js";
+import { setze as schriftzug, worte } from "./worte.js";
 import { HALTE, druck, klemme, licht, misch, regie, temperatur, weich } from "./regie.js";
 
 const html = document.documentElement;
@@ -13,10 +14,11 @@ const STANDZEIT = 40; // Uhrzeit der Standbilder
 
 function start() {
   const canvas = $("#water");
-  const schmal = Math.min(innerWidth, screen.width) < 760;
+  const schmal = Math.min(innerWidth, screen.width) < 760, W = JSON.parse($("#worte").textContent), rtl = html.dir === "rtl";
+  const mit = (s, n) => s.replace("{n}", n);
   let gezeichnet = false;
   const see = wasser(canvas, { zeilen: schmal ? 144 : 256, strangZeilen: schmal ? 36 : 60, dprMax: schmal ? 2 : 1.75, bereit: (name) => { if (name === "baum") baumSeit = zeit; if (still) standbild(); } });
-  const plan = regie();
+  const plan = regie(), feder = worte(see, { richtung: rtl ? -1 : 1, strom: see.strom });
   let zeit = 0, letzte = 0, raf = 0, baumSeit = Infinity;
 
   const z = {
@@ -30,7 +32,7 @@ function start() {
   const wunsch = matchMedia("(prefers-reduced-motion: reduce)");
   let still = wunsch.matches;
   const schalter = $("#pause");
-  const zeigeSchalter = () => { const [lang, kurz] = still ? ["Let the water flow", "Resume"] : ["Pause the water", "Pause"]; schalter.setAttribute("aria-label", lang); schalter.innerHTML = `<span class="lang">${lang}</span><span class="kurz">${kurz}</span>`; html.classList.toggle("ruht", still); };
+  const zeigeSchalter = () => { const [lang, kurz] = still ? [W.weiter, W.weiterKurz] : [W.halt, W.haltKurz]; schalter.setAttribute("aria-label", lang); schalter.innerHTML = `<span class="lang">${lang}</span><span class="kurz">${kurz}</span>`; html.classList.toggle("ruht", still); };
 
   // ---------- Hand ----------
   const zeiger = { x: 0, y: 0, lx: 0, ly: 0, neu: true, da: false };
@@ -53,26 +55,32 @@ function start() {
   const amStrang = () => [z.strangWeg, z.strangAt[0], z.strangAt[1]];
   plan.setzeZonen(GEFUEHLE.map((id) => document.getElementById(id).dataset.zone));
   let zurueckZu = null;
+  const name = feder.kennen($("#answer-name"), 0), satz = feder.kennen($("#answer-text"), 0);
+  /** Das Gefühl geht, wie es ist. Steht ein Vers im Bild, geht es still: kein Tropfen darf in ihn hineinfallen. */
+  const gehe = (eile = 0) => { for (const w of [name, satz]) if (z.leise > 0.01 || still) feder.leere(w); else feder.loese(w, wahl.m, zeiger, eile); };
   const oeffne = (id) => {
     const text = document.getElementById(id), i = GEFUEHLE.indexOf(id);
     if (!text || i < 0) return;
-    $("#answer-name").textContent = $(".g-name", text).textContent;
+    const war = antwort.open;
+    if (war) gehe(1); else if (!still) for (const w of kapitel) feder.loese(w, i + 1, zeiger);
+    schriftzug(name.el, $(".g-name", text).textContent);
     $("#answer-place").textContent = $(".g-ort", text).textContent;
-    $("#answer-text").textContent = $(".g-text", text).textContent;
+    schriftzug(satz.el, $(".g-text", text).textContent);
     const fakt = $(".g-fakt", text);
     $("#answer-fact").textContent = fakt?.textContent ?? "";
     $("#answer-fact").hidden = !fakt;
     const next = GEFUEHLE[(i + 1) % GEFUEHLE.length];
-    for (const w of $$("[data-weiter]", antwort)) { w.textContent = `Next: ${$(".g-name", document.getElementById(next)).textContent}`; w.dataset.weiter = next; }
+    for (const w of $$("[data-weiter]", antwort)) { w.textContent = W.naechstes.replace("{name}", $(".g-name", document.getElementById(next)).textContent); w.dataset.weiter = next; }
     const vers = $(".beleg", text);
     beleg.hidden = zumVers.hidden = !vers;
     beleg.firstElementChild.replaceChildren(...(vers ? [vers.cloneNode(true)] : []));
-    if (vers) zumVers.textContent = `Qur’an ${vers.dataset.stelle}`;
+    if (vers) zumVers.textContent = vers.dataset.stelle;
     antwort.scrollTop = 0;
     Object.assign(wahl, { m: i + 1, zone: text.dataset.zone, tiefe: ORT[text.dataset.zone], von: anzeige, seit: 0, strang: amStrang() });
     history.replaceState(null, "", `#${id}`);
     if (!antwort.open) { zurueckZu = document.activeElement; antwort.showModal(); html.classList.add("antwortet"); }
     $("#answer-name").focus({ preventScroll: true });
+    if (still) { feder.stehe(name); feder.stehe(satz); } else { feder.schreibe(name, quelle(), war ? 0.08 : 0); feder.schreibe(satz, quelle(), war ? 0.12 : 0.06); }
     if (still) standbild();
   };
   const zu = () => {
@@ -86,8 +94,9 @@ function start() {
   antwort.addEventListener("close", zu);
   antwort.addEventListener("click", (e) => {
     const w = e.target.closest("[data-weiter]");
-    if (w) oeffne(w.dataset.weiter); else if (e.target.closest("[data-zu]")) antwort.close();
+    if (w) oeffne(w.dataset.weiter); else if (e.target.closest("[data-zu]")) { gehe(); antwort.close(); }
   });
+  antwort.addEventListener("cancel", () => gehe());
   antwort.addEventListener("scroll", () => { if (still && gezeichnet) { texteLesen(); see.bild(z); } }, { passive: true });
   zumVers.addEventListener("click", () => beleg.scrollIntoView({ behavior: still ? "instant" : "smooth" }));
   $("#depths").addEventListener("click", (e) => { if (e.target.closest("a")) $("#depths").hidePopover(); });
@@ -143,18 +152,18 @@ function start() {
   };
 
   // ---------- Tiefenmesser ----------
-  const zahl = new Intl.NumberFormat("en-US"), eine = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), zwei = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+  const zahl = new Intl.NumberFormat(W.zahlen), eine = new Intl.NumberFormat(W.zahlen, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), zwei = new Intl.NumberFormat(W.zahlen, { maximumFractionDigits: 2 });
   const feld = { m: $("#depth"), w: $("#readings") };
   let alt = "", altZone = "", messerZeit = 0;
   const messer = (jetzt, d) => {
     if (jetzt - messerZeit < 90) return;
     messerZeit = jetzt;
     const m = d < 1000 ? Math.round(d) : Math.round(d / 5) * 5, l = licht(d), t = temperatur(d);
-    const text = d < 0.5 ? "Waterline" : `${zahl.format(m)} m`;
+    const text = d < 0.5 ? W.wasserlinie : mit(W.m, zahl.format(m));
     if (text !== alt) {
       alt = text;
       feld.m.textContent = text;
-      feld.w.textContent = `${l === 0 ? "no" : l >= 1 ? `${zahl.format(Math.round(l))}%` : l >= 0.01 ? `${zwei.format(l)}%` : "under 0.01%"} light, ${zahl.format(Math.round(druck(d)))} bar, ${t < 10 ? eine.format(t) : zahl.format(Math.round(t))} °C`;
+      feld.w.textContent = [l === 0 ? W.keinLicht : l >= 1 ? mit(W.licht, zahl.format(Math.round(l))) : l >= 0.01 ? mit(W.licht, zwei.format(l)) : W.kaumLicht, mit(W.druck, zahl.format(Math.round(druck(d)))), mit(W.grad, t < 10 ? eine.format(t) : zahl.format(Math.round(t)))].join(rtl ? "، " : ", ");
     }
     if (z.ort !== altZone) {
       altZone = z.ort;
@@ -164,6 +173,28 @@ function start() {
   const ton = () => { // dunkle Schrift, solange der Kopf vor dem Himmel steht
     const hell = !wahl.m && z.camY > -20 && (z.camY > -0.12 || z.pitch > 0.5);
     if (hell !== html.classList.contains("hell")) html.classList.toggle("hell", hell);
+  };
+
+  // ---------- Worte aus Tropfen ----------
+  const kapitel = $$("[data-wort]").map((el) => feder.kennen(el, +el.dataset.wort));
+  /** Woher die Tropfen eines Worts kommen: aus dem Tier im Bild, beim Gefühl von der Wurzel, sonst aus dem Wasser ringsum */
+  const quelle = () => {
+    const a = see.w / see.h, ort = wahl.m ? [z.strangAt[0], 0, z.strangAt[1]] : z.form && z.da > 0.3 ? z.at : null;
+    const x = ort ? klemme(ort[0] / (-ort[2] * TAN * a), -0.95, 0.95) : 0, y = ort ? klemme(ort[1] / (-ort[2] * TAN), -0.8, 0.8) : 0;
+    return [(x * 0.5 + 0.5) * see.w, (0.5 - y * 0.5) * see.h, see.h * (ort ? 0.22 : 0.7), see.h * (ort ? 0.3 : 0.5)];
+  };
+  /** Kleine Texte im Bild: Fakten, Wege, Knöpfe */
+  const klein = $$("main p:not([data-wort]), main button, main .wahl, #answer .klein, #answer .antwort-vers, #answer .antwort-wege, #answer-evidence");
+  const kleine = () => klein.filter((el) => antwort.contains(el) === antwort.open).map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.bottom > 0 && r.top < see.h);
+  /** Auf der Reise: Ein Wort schreibt sich, wenn es ins Bild kommt, und löst sich, bevor es oben hinausgeht */
+  const worteFuehren = (dt, tempo) => {
+    if (!antwort.open) for (const w of kapitel) {
+      const r = w.el.getBoundingClientRect(), mitte = (r.top + r.bottom) / 2;
+      const drin = r.top < see.h * 0.93 && mitte > see.h * (w.stand === "leer" ? 0.13 : 0.09);
+      if (drin && w.stand === "leer") feder.schreibe(w, quelle(), (w.el.tagName === "P" ? 0.1 : 0) + (feder.fort.length ? 0.3 : 0));
+      else if (!drin && w.stand !== "leer") { if (r.bottom > 0 && r.top < see.h) feder.loese(w, w.gesetz, zeiger); else feder.leere(w); }
+    }
+    feder.takt(dt, { x: zeiger.x, y: zeiger.y, da: zeiger.da, tempo });
   };
 
   // ---------- Zustand für einen Scrollstand ----------
@@ -204,6 +235,14 @@ function start() {
   };
   const X10 = () => (10 * TAN * see.w) / see.h;
   const lampe = [0, 0, 0.8, 0];
+
+  // ---------- Sprachwechsel: Gefühl oder Tiefe bleiben ----------
+  const verweise = () => {
+    for (const a of $$(".sprachen a")) a.addEventListener("click", () => {
+      const orte = Object.entries(plan.von).filter(([, y]) => y <= scrollY + 2).sort((p, q) => q[1] - p[1])[0];
+      a.hash = wahl.m ? GEFUEHLE[wahl.m - 1] : orte && scrollY > 40 ? `${orte[0]}/${((scrollY - orte[1]) / see.h).toFixed(2)}` : "";
+    });
+  };
 
   // ---------- Standbild ----------
   let bildNr = -1, blende = 0;
@@ -282,6 +321,8 @@ function start() {
     messer(jetzt, anzeige);
     see.schritt(z, dt, false);
     see.bild(z);
+    worteFuehren(dt, v);
+    feder.bild(kleine());
   };
   const los = () => { if (still || raf || document.hidden) return; letzte = 0; raf = requestAnimationFrame(lauf); };
   const halt = () => { cancelAnimationFrame(raf); raf = 0; };
@@ -290,12 +331,13 @@ function start() {
   const setze = (wert) => {
     still = wert;
     zeigeSchalter();
-    if (still) { halt(); standbild(); } else { canvas.style.opacity = "1"; wahl.seit = wahl.m ? wahl.seit : 99; erstes = true; los(); }
+    if (still) { halt(); feder.ruhe(); for (const w of feder.liste) if (antwort.open === antwort.contains(w.el) || !antwort.contains(w.el)) feder.stehe(w); standbild(); } else { canvas.style.opacity = "1"; wahl.seit = wahl.m ? wahl.seit : 99; erstes = true; los(); }
   };
   schalter.addEventListener("click", () => setze(!still));
   wunsch.addEventListener("change", () => setze(wunsch.matches));
 
-  const vermessen = () => { see.messen(); plan.messen(scrollY, see.h); if (still) standbild(); };
+  const vermessen = () => { see.messen(); plan.messen(scrollY, see.h); if (breite !== innerWidth) { breite = innerWidth; feder.neu(); feder.vorab(); } if (still) standbild(); };
+  let breite = innerWidth;
   new ResizeObserver(vermessen).observe($("main"));
   addEventListener("resize", vermessen);
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); halt(); html.className = "still"; });
@@ -304,10 +346,19 @@ function start() {
   plan.messen(scrollY, see.h);
   zeigeSchalter();
   schalter.hidden = false;
-  const ausAdresse = () => { const id = location.hash.slice(1); if (GEFUEHLE.includes(id)) oeffne(id); };
+  html.classList.add("gefuehrt");
+  if (still) for (const w of kapitel) feder.stehe(w);
+  verweise();
+  const ausAdresse = () => {
+    const [id, s] = location.hash.slice(1).split("/");
+    if (GEFUEHLE.includes(id)) oeffne(id);
+    else if (s && plan.von[id] !== undefined) { scrollTo({ top: plan.von[id] + s * see.h, behavior: "instant" }); history.replaceState(null, "", location.pathname + location.search); }
+  };
   addEventListener("hashchange", ausAdresse);
   ausAdresse();
-  if (still) standbild(); else los();
+  // Der Browser springt beim Laden noch zum Anker und nimmt den Fokus mit
+  if (antwort.open) addEventListener("load", () => setTimeout(() => $("#answer-name").focus({ preventScroll: true })), { once: true });
+  if (still) standbild(); else { los(); feder.vorab(); }
 }
 
 try {

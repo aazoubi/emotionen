@@ -4,24 +4,26 @@
 **Zuerst lesen:** `MEMORY.md` – aktueller Arbeitsstand, Entscheidungen und nächste Schritte. Nach jeder Session aktualisieren.
 
 **Projekt:** "What stays when the light goes?", https://emotion.zoubicloud.com. Ein Ozean aus einem einzigen Schwarm von Tropfen, von der Wasserlinie bis ins Challenger-Tief (10.935 m). Gefühle sind Zustände des Wassers.
-**Sprache:** Alles Sichtbare ist Englisch (auch `alt`, `aria`, Titel, Ankernamen). Code, Kommentare, Commits und Notizen sind deutsch.
+**Sprache:** Drei Sprachen: `/` Englisch, `/de/`, `/ar/`. Alles Sichtbare (auch `alt`, `aria`, Titel) steht in der Sprache der Seite, Ankernamen überall englisch. Neue arabische Zeilen liest Ahmad gegen. Code, Kommentare, Commits und Notizen sind deutsch.
 **Stack (fix):** Vanilla HTML/CSS/JS (ES-Module), WebGL2 ohne Bibliothek, kein Build, kein Framework, keine Abhängigkeiten.
 **Start:** `python3 -m http.server 8765` → http://localhost:8765
 
 | Datei | Inhalt |
 |---|---|
-| `data.js` | Quelle aller Gefühle (24, englisch: Satz, Zone, Körperregion, Bewegung) und Fakten; wird zur Laufzeit nicht geladen |
-| `index.html` | Struktur und Texte. Blöcke zwischen `<!-- inhalt:… -->` schreibt `werkzeug/inhalt.mjs`, nie von Hand ändern. `data-von`/`data-bis` = Tiefe je Abschnitt, `data-ruhig` = Text, vor dem das Wasser zurücktritt |
+| `sprache/en.js`, `de.js`, `ar.js` | Alle Texte, eine Quelle je Sprache; werden zur Laufzeit nicht geladen |
+| `data.js` | Aufbau: Sprachen, Zonen, Tiere, 24 Gefühle mit Zone und Körperregion, Schalter |
+| `werkzeug/vorlage.html`, `vorlage-404.html` | Gerüst der Seiten. `index.html`, `404.html`, `de/`, `ar/` und `sitemap.xml` schreibt `werkzeug/inhalt.mjs`, nie von Hand ändern. `data-wort` = großes Wort aus Tropfen, `data-von`/`data-bis` = Tiefe je Abschnitt, `data-ruhig` = Text, vor dem das Wasser zurücktritt |
 | `ozean.css` | Zonenfarben als Variablen, Satz, eigene Aufteilung für Telefon hoch und quer, Fassung ohne WebGL (`.still`) |
 | `js/seite.js` | Verbindet Scrollstand, Hand, Gefühlswahl und Tiefenmesser mit dem Wasser; Standbilder bei reduzierter Bewegung |
 | `js/regie.js` | Dramaturgie: welche Form wann, wo und wie groß; Kamera; Licht, Druck, Temperatur |
 | `js/wasser.js` | WebGL-Laufzeit: Strömungsgitter, Simulation, Bild |
+| `js/worte.js` | Worte aus Tropfen: schreiben, stehen, sich in der Art eines Gefühls auflösen (`gehen()`). Der echte Text bleibt immer im HTML |
 | `js/shader.js` | GLSL. `form()` = Eigenbewegung der Formen, `gefuehl()` = die 24 Zustände, `STRANG` = die Wurzeln des Baums von der Wasserlinie bis zum Grund |
 | `js/formen.js` | Worker, der Baum, Tiere, Raucher, Wurzeln und Mensch rechnet |
-| `werkzeug/inhalt.mjs` | Schreibt `data.js` in `index.html`, `--pruefen` vergleicht Texte, Tiefen, Druck, Temperatur |
+| `werkzeug/inhalt.mjs` | Schreibt die Seiten aller Sprachen, `--pruefen` vergleicht Sprachen, Zahlen, Verse, Tiefen, Druck, Temperatur |
 | `belege/` | Koranverse zu den Gefühlen mit Quellen und Prüfliste. Text nie von Hand ändern, nur mit `belege/pruefen.mjs` prüfen |
 | `werkzeug/bauen.sh`, `_headers` | Legt `dist/` für Cloudflare Pages an, Cache und CSP |
-| `404.html`, `robots.txt`, `sitemap.xml`, `icon.svg`, `apple-touch-icon.png`, `preview.jpg` | Beiwerk der Veröffentlichung, stabile Adressen |
+| `robots.txt`, `icon.svg`, `apple-touch-icon.png`, `preview*.jpg` | Beiwerk der Veröffentlichung, stabile Adressen |
 | `bilder/`, `schrift/` | Standbilder ohne WebGL, Schrift mit Lizenztext |
 
 Branch `variant/fotos`: Alternative mit echten Fotos (Wikimedia/NOAA) statt SVG.
@@ -49,7 +51,8 @@ Licht, Farbe, Ton, Tempo und Textlänge dienen nur ihr.
 - Verboten: Pink/Rosa, Orange, Gelb als Fläche, Ticker. Edle Stein-/Tiefseetöne.
 - Akzent + Zonenfarben als zentrale CSS-Variablen.
 - Typografie ruhig, groß, viel Weißraum.
-- Koranverse: Schalter `SHOW_EVIDENCE` in `data.js` und `review: "pending"` je Eintrag in `belege/evidence.json`, beides ändert nur Ahmad. Immer der ganze Vers in Amiri Quran, volle Deckkraft, nie animiert, nie Schmuck. Vor dem Vers kommt das Wasser zur Ruhe, in seiner Fläche liegt kein Tropfen (`data-ruhig="0"`), kein Tier daneben. Der Vers ist das einzige Arabisch der Seite.
+- Koranverse: Schalter `SHOW_EVIDENCE` in `data.js` und `review: "pending"` je Eintrag in `belege/evidence.json`, beides ändert nur Ahmad. Immer der ganze Vers in Amiri Quran, volle Deckkraft, nie animiert, nie Schmuck. Vor dem Vers kommt das Wasser zur Ruhe, in seiner Fläche liegt kein Tropfen (`data-ruhig="0"`), kein Tier daneben. Der Vers steht in jeder Sprache an derselben linken Kante wie der Text darunter (Ahmad). Vers, Bedeutung, Stelle und die Namen Allahs werden nie zerstreut, aus Tropfen gesetzt oder Buchstabe für Buchstabe gezeigt; solange ein Vers im Bild ist, löst sich auch kein anderes Wort auf.
+- Arabisch: gleiche Anordnung wie die anderen Sprachen, Text links, Baum rechts, nichts gespiegelt (Ahmad). Leserichtung im Text und Reihenfolge der Bedienelemente laufen von rechts nach links, Ziffern arabisch-indisch, nie gesperrt, Worte bewegen sich nur in verbundenen Stücken.
 
 ## Qualität
 

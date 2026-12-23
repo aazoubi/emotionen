@@ -17,6 +17,14 @@
       "url": "https://quranenc.com/en/browse/english_saheeh",
       "terms": "Unaltered including footnotes, name publisher and QuranEnc.com, show the version number, keep it up to date."
     },
+    "german": {
+      "key": "german_bubenheim",
+      "title": "Frank Bubenheim und Nadim Elias",
+      "source": "QuranEnc.com",
+      "version": "1.1.6",
+      "url": "https://quranenc.com/en/browse/german_bubenheim",
+      "terms": "Unaltered including footnotes, name publisher and QuranEnc.com, show the version number, keep it up to date. Same edition as Athar."
+    },
     "attribution": "Arabic text: Tanzil Project (tanzil.net). English meaning: Saheeh International, Noor International Center, QuranEnc.com, version 1.1.2.",
     "fields": {
       "review": "pending = the verse stays hidden on the page until a scholar has looked at it. The entry is kept.",
@@ -40,6 +48,8 @@
         "arabic": "وَوَضَعْنَا عَنكَ وِزْرَكَ",
         "english": "And We removed from you your burden[1945]",
         "footnotes": "[1945] By forgiving any errors which you may have committed previously or might commit consequently. \"Burden\" can also refer to the anxiety experienced by the Prophet (ﷺ) at the beginning of his mission.",
+        "german": "und dir deine Last abgenommen,",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "The verse says that Allah took the Prophet's burden from him; the next verse describes it as a weight that had pressed upon his back.",
@@ -100,6 +110,8 @@
         "arabic": "قُلْ بِفَضْلِ ٱللَّهِ وَبِرَحْمَتِهِۦ فَبِذَٰلِكَ فَلْيَفْرَحُوا۟ هُوَ خَيْرٌ مِّمَّا يَجْمَعُونَ",
         "english": "Say, \"In the bounty of Allāh and in His mercy - in that let them rejoice; it is better than what they accumulate.\"",
         "footnotes": null,
+        "german": "Sag: Über die Huld Allahs und über Seine Barmherzigkeit, ja darüber sollen sie froh sein. Das ist besser als das, was sie zusammentragen.",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "The verse tells people to rejoice in the bounty and mercy of Allah, using the Arabic word for joy (faraḥ).",
@@ -175,6 +187,8 @@
         "arabic": "هُوَ ٱلَّذِىٓ أَنزَلَ ٱلسَّكِينَةَ فِى قُلُوبِ ٱلْمُؤْمِنِينَ لِيَزْدَادُوٓا۟ إِيمَٰنًا مَّعَ إِيمَٰنِهِمْ ۗ وَلِلَّهِ جُنُودُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ وَكَانَ ٱللَّهُ عَلِيمًا حَكِيمًا",
         "english": "It is He who sent down tranquility into the hearts of the believers that they would increase in faith along with their [present] faith. And to Allāh belong the soldiers of the heavens and the earth, and ever is Allāh Knowing and Wise.",
         "footnotes": null,
+        "german": "Er ist es, der die innere Ruhe in die Herzen der Gläubigen herabgesandt hat, damit sie in ihrem Glauben noch an Glauben zunehmen. Und Allah gehören die Heerscharen der Himmel und der Erde. Und Allah ist Allwissend und Allweise.",
+        "germanFootnotes": null,
         "partial": false,
         "excerpt": {
           "arabic": "هُوَ ٱلَّذِىٓ أَنزَلَ ٱلسَّكِينَةَ فِى قُلُوبِ ٱلْمُؤْمِنِينَ لِيَزْدَادُوٓا۟ إِيمَٰنًا مَّعَ إِيمَٰنِهِمْ",
@@ -223,6 +237,8 @@
         "arabic": "فَجَآءَتْهُ إِحْدَىٰهُمَا تَمْشِى عَلَى ٱسْتِحْيَآءٍ قَالَتْ إِنَّ أَبِى يَدْعُوكَ لِيَجْزِيَكَ أَجْرَ مَا سَقَيْتَ لَنَا ۚ فَلَمَّا جَآءَهُۥ وَقَصَّ عَلَيْهِ ٱلْقَصَصَ قَالَ لَا تَخَفْ ۖ نَجَوْتَ مِنَ ٱلْقَوْمِ ٱلظَّٰلِمِينَ",
         "english": "Then one of the two women came to him walking with shyness. She said, \"Indeed, my father invites you that he may reward you for having watered for us.\" So when he came to him[1099] and related to him the story, he said, \"Fear not. You have escaped from the wrongdoing people.\"",
         "footnotes": "[1099] Prophet Shuʿayb, the father of the two women.",
+        "german": "Da kam die eine von den beiden zu ihm, indem sie verschämt einherging. Sie sagte: „Mein Vater ruft dich, um dir den Lohn dafür zu entrichten, daß du uns (die Tiere) getränkt hast. Nachdem er zu ihm gekommen war und ihm die Geschichte berichtet hatte, sagte er: „Fürchte dich nicht; du bist dem ungerechten Volk entkommen.",
+        "germanFootnotes": null,
         "partial": false,
         "excerpt": {
           "arabic": "فَجَآءَتْهُ إِحْدَىٰهُمَا تَمْشِى عَلَى ٱسْتِحْيَآءٍ",
@@ -288,6 +304,8 @@
         "arabic": "وَتَوَلَّىٰ عَنْهُمْ وَقَالَ يَٰٓأَسَفَىٰ عَلَىٰ يُوسُفَ وَٱبْيَضَّتْ عَيْنَاهُ مِنَ ٱلْحُزْنِ فَهُوَ كَظِيمٌ",
         "english": "And he turned away from them and said, \"Oh, my sorrow over Joseph,\" and his eyes became white[614] from grief, for he was [of that] a suppressor.[615]",
         "footnotes": "[614] i.e., he lost his sight.\n[615] He did not express the extent of his grief or his anger at what he suspected his sons had done but was patient, depending only upon Allāh for help.",
+        "german": "Und er kehrte sich von ihnen ab und sagte: O mein Kummer um Yusuf! Und seine Augen wurden weiß vor Trauer, und so hielt er (seinen Kummer) zurück.",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "Jacob turns away and calls out for his lost son Joseph; al-Saʿdī says that an old grief and a lasting longing came to the surface.",
@@ -319,6 +337,8 @@
         "arabic": "وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَـَٔايَٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ",
         "english": "And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought.",
         "footnotes": null,
+        "german": "Und es gehört zu Seinen Zeichen, daß Er euch aus euch selbst Gattinnen erschaffen hat, damit ihr bei ihnen Ruhe findet; und Er hat Zuneigung und Barmherzigkeit zwischen euch gesetzt. Darin sind wahrlich Zeichen für Leute, die nachdenken.",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "The verse counts it among the signs of Allah that He placed affection and mercy between spouses; Ibn Kathīr explains affection (mawadda) as love.",
@@ -354,6 +374,8 @@
         "arabic": "فَبِمَا رَحْمَةٍ مِّنَ ٱللَّهِ لِنتَ لَهُمْ ۖ وَلَوْ كُنتَ فَظًّا غَلِيظَ ٱلْقَلْبِ لَٱنفَضُّوا۟ مِنْ حَوْلِكَ ۖ فَٱعْفُ عَنْهُمْ وَٱسْتَغْفِرْ لَهُمْ وَشَاوِرْهُمْ فِى ٱلْأَمْرِ ۖ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى ٱللَّهِ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُتَوَكِّلِينَ",
         "english": "So by mercy from Allāh, [O Muḥammad], you were lenient with them. And if you had been rude [in speech] and harsh in heart, they would have disbanded from about you. So pardon them and ask forgiveness for them and consult them in the matter. And when you have decided, then rely upon Allāh. Indeed, Allāh loves those who rely [upon Him].",
         "footnotes": null,
+        "german": "Durch Erbarmen von Allah bist du mild zu ihnen gewesen; wärst du aber schroff und hartherzig, so würden sie wahrlich rings um dich auseinanderlaufen. So verzeihe ihnen, bitte für sie um Vergebung und ziehe sie in den Angelegenheiten zu Rate. Und wenn du dich entschlossen hast, dann verlasse dich auf Allah! Gewiß, Allah liebt die sich (auf Ihn) Verlassenden.",
+        "germanFootnotes": null,
         "partial": false,
         "excerpt": {
           "arabic": "فَبِمَا رَحْمَةٍ مِّنَ ٱللَّهِ لِنتَ لَهُمْ ۖ وَلَوْ كُنتَ فَظًّا غَلِيظَ ٱلْقَلْبِ لَٱنفَضُّوا۟ مِنْ حَوْلِكَ",
@@ -406,6 +428,8 @@
         "arabic": "وَأَلَّفَ بَيْنَ قُلُوبِهِمْ ۚ لَوْ أَنفَقْتَ مَا فِى ٱلْأَرْضِ جَمِيعًا مَّآ أَلَّفْتَ بَيْنَ قُلُوبِهِمْ وَلَٰكِنَّ ٱللَّهَ أَلَّفَ بَيْنَهُمْ ۚ إِنَّهُۥ عَزِيزٌ حَكِيمٌ",
         "english": "And brought together their hearts. If you had spent all that is in the earth, you could not have brought their hearts together; but Allāh brought them together. Indeed, He is Exalted in Might and Wise.",
         "footnotes": null,
+        "german": "Und Er hat ihre Herzen zusammengefügt. Wenn du alles, was auf der Erde ist, (dafür) ausgegeben hättest, hättest du ihre Herzen nicht zusammenfügen können. Aber Allah hat sie zusammengefügt. Gewiß, Er ist Allmächtig und Allweise.",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "The verse says that Allah brought people's hearts together, which no wealth on earth could have done.",
@@ -442,6 +466,8 @@
         "arabic": "وَزَكَرِيَّآ إِذْ نَادَىٰ رَبَّهُۥ رَبِّ لَا تَذَرْنِى فَرْدًا وَأَنتَ خَيْرُ ٱلْوَٰرِثِينَ",
         "english": "And [mention] Zechariah, when he called to his Lord, \"My Lord, do not leave me alone [with no heir], while You are the best of inheritors.\"",
         "footnotes": null,
+        "german": "Und (auch) Zakariyya, als er zu seinem Herrn rief: „Mein Herr, lasse mich nicht kinderlos bleiben, und Du bist der beste Erbe.",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "Zechariah asks his Lord not to leave him alone; al-Baghawī explains the word as being alone, without a child.",
@@ -477,6 +503,8 @@
         "arabic": "قَالَ إِنَّمَآ أَشْكُوا۟ بَثِّى وَحُزْنِىٓ إِلَى ٱللَّهِ وَأَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ",
         "english": "He said, \"I only complain of my suffering and my grief to Allāh, and I know from Allāh that which you do not know.",
         "footnotes": null,
+        "german": "Er sagte: Ich klage meinen unerträglichen Kummer und meine Trauer nur Allah (allein), und ich weiß von Allah her, was ihr nicht wißt.",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "Jacob names his grief and says that he brings it only to Allah.",
@@ -512,6 +540,8 @@
         "arabic": "۞ وَأَيُّوبَ إِذْ نَادَىٰ رَبَّهُۥٓ أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ",
         "english": "And [mention] Job, when he called to his Lord, \"Indeed, adversity has touched me, and You are the most merciful of the merciful.\"",
         "footnotes": null,
+        "german": "Und (auch) Ayyub, als er zu seinem Herrn rief: „Mir ist gewiß Unheil widerfahren, doch Du bist der Barmherzigste der Barmherzigen.",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "Job calls to his Lord that harm has touched him; the commentators explain it as severe illness of the body and loss.",
@@ -543,6 +573,8 @@
         "arabic": "فَلَمَّا ذَهَبَ عَنْ إِبْرَٰهِيمَ ٱلرَّوْعُ وَجَآءَتْهُ ٱلْبُشْرَىٰ يُجَٰدِلُنَا فِى قَوْمِ لُوطٍ",
         "english": "And when the fright had left Abraham and the good tidings had reached him, he began to argue [i.e., plead] with Us[566] concerning the people of Lot.",
         "footnotes": "[566] i.e., with Our angels.",
+        "german": "Als die Angst von Ibrahim gewichen und die frohe Botschaft zu ihm gekommen war, begann er mit Uns über das Volk Luts zu streiten.",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "The verse says that the fright left Abraham, using a direct word for sudden fear (rawʿ).",
@@ -579,6 +611,8 @@
         "arabic": "أَلَآ إِنَّ أَوْلِيَآءَ ٱللَّهِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ",
         "english": "Unquestionably, [for] the allies of Allāh there will be no fear concerning them, nor will they grieve -",
         "footnotes": null,
+        "german": "Sicherlich, über Allahs Gefolgsleute soll keine Furcht kommen, noch sollen sie traurig sein,",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "The verse says of those close to Allah that no fear will be upon them and that they will not grieve.",
@@ -634,6 +668,8 @@
         "arabic": "وَٱلَّذِينَ يَجْتَنِبُونَ كَبَٰٓئِرَ ٱلْإِثْمِ وَٱلْفَوَٰحِشَ وَإِذَا مَا غَضِبُوا۟ هُمْ يَغْفِرُونَ",
         "english": "And those who avoid the major sins and immoralities, and when they are angry, they forgive,",
         "footnotes": null,
+        "german": "und diejenigen, die schwerwiegende Sünden und Abscheulichkeiten meiden und, wenn sie zornig sind, (doch) vergeben,",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "The verse describes believers who forgive when they are angry.",
@@ -669,6 +705,8 @@
         "arabic": "ٱلَّذِينَ هُمْ فِى صَلَاتِهِمْ خَٰشِعُونَ",
         "english": "They who are during their prayer humbly intent",
         "footnotes": null,
+        "german": "denjenigen, die in ihrem Gebet demütig sind,",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "The verse describes believers in prayer with the word khushūʿ; Ibn Kathīr reports from Ibn ʿAbbās that it means “fearful and still”.",
@@ -715,6 +753,8 @@
         "arabic": "قَالَتْ يَٰوَيْلَتَىٰٓ ءَأَلِدُ وَأَنَا۠ عَجُوزٌ وَهَٰذَا بَعْلِى شَيْخًا ۖ إِنَّ هَٰذَا لَشَىْءٌ عَجِيبٌ",
         "english": "She said, \"Woe to me![565] Shall I give birth while I am an old woman and this, my husband, is an old man? Indeed, this is an amazing thing!\"",
         "footnotes": "[565] An expression of surprise and amazement.",
+        "german": "Sie sagte: O wehe mir, soll ich noch gebären, wo ich doch alt bin, und dies ist doch mein Ehemann, schon ein Greis? Das ist fürwahr eine verwunderliche Sache.",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "Abraham's wife is told that she will have a child in old age and calls it an amazing thing.",
@@ -750,6 +790,8 @@
         "arabic": "وَعِبَادُ ٱلرَّحْمَٰنِ ٱلَّذِينَ يَمْشُونَ عَلَى ٱلْأَرْضِ هَوْنًا وَإِذَا خَاطَبَهُمُ ٱلْجَٰهِلُونَ قَالُوا۟ سَلَٰمًا",
         "english": "And the servants of the Most Merciful are those who walk upon the earth easily,[1035] and when the ignorant address them [harshly], they say [words of] peace,[1036]",
         "footnotes": "[1035] i.e., gently, with dignity but without arrogance.\n[1036] Or \"safety,\" i.e., words free from fault or evil.",
+        "german": "Die Diener des Allerbarmers sind diejenigen, die maßvoll auf der Erde umhergehen und die, wenn die Toren sie ansprechen, sagen: „Frieden!",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "The verse describes the servants of the Most Merciful as those who walk gently on the earth; al-Baghawī explains this as being humble and not arrogant.",
@@ -781,6 +823,8 @@
         "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُلُوا۟ مِن طَيِّبَٰتِ مَا رَزَقْنَٰكُمْ وَٱشْكُرُوا۟ لِلَّهِ إِن كُنتُمْ إِيَّاهُ تَعْبُدُونَ",
         "english": "O you who have believed, eat from the good [i.e., lawful] things which We have provided for you and be grateful to Allāh if it is [indeed] Him that you worship.",
         "footnotes": null,
+        "german": "O die ihr glaubt, eßt von den guten Dingen, mit denen Wir euch versorgt haben, und seid Allah dankbar, wenn ihr Ihm (allein) dient!",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "The verse asks the believers to eat of the good things given to them and to be grateful to Allah.",
@@ -836,6 +880,8 @@
         "arabic": "وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥٓ ۚ إِنَّ ٱللَّهَ بَٰلِغُ أَمْرِهِۦ ۚ قَدْ جَعَلَ ٱللَّهُ لِكُلِّ شَىْءٍ قَدْرًا",
         "english": "And will provide for him from where he does not expect. And whoever relies upon Allāh - then He is sufficient for him. Indeed, Allāh will accomplish His purpose. Allāh has already set for everything a [decreed] extent.",
         "footnotes": null,
+        "german": "und gewährt ihm Versorgung, von wo (aus) er damit nicht rechnet. Und wer sich auf Allah verläßt, dem ist Er seine Genüge. Allah wird gewiß (die Durchführung) seine(r) Angelegenheit erreichen. Allah legt ja für alles ein Maß fest.",
+        "germanFootnotes": null,
         "partial": false,
         "excerpt": {
           "arabic": "وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥٓ",
@@ -897,6 +943,8 @@
         "arabic": "فَرَدَدْنَٰهُ إِلَىٰٓ أُمِّهِۦ كَىْ تَقَرَّ عَيْنُهَا وَلَا تَحْزَنَ وَلِتَعْلَمَ أَنَّ وَعْدَ ٱللَّهِ حَقٌّ وَلَٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ",
         "english": "So We restored him to his mother that she might be content and not grieve and that she would know that the promise of Allāh is true. But most of them [i.e., the people] do not know.",
         "footnotes": null,
+        "german": "So brachten Wir ihn zu seiner Mutter zurück, damit sie frohen Mutes und nicht mehr traurig sei und damit sie wissen sollte, daß Allahs Versprechen wahr ist. Aber die meisten von ihnen wissen nicht.",
+        "germanFootnotes": null,
         "partial": false
       },
       "why": "The verse says that Moses was returned to his mother so that she might be comforted and not grieve.",

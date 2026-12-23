@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="{{code}}" dir="{{dir}}" class="still">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{kopf.titel}}</title>
+  <meta name="description" content="{{kopf.beschreibung}}">
+  <link rel="canonical" href="{{adresse}}">
+{{>sprachlinks}}
+  <meta name="theme-color" content="#0a3246">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{og}}">
+  <meta property="og:url" content="{{adresse}}">
+  <meta property="og:title" content="{{kopf.ogTitel}}">
+  <meta property="og:description" content="{{kopf.ogText}}">
+  <meta property="og:image" content="{{bild}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{kopf.ogBild}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{{>schriften}}
+  <!-- Ohne WebGL2 oder JavaScript bleibt die Klasse "still": Standbilder und einfacher Lesefluss -->
+  <script>if (window.WebGL2RenderingContext) document.documentElement.className = "wasser hell";</script>
+  <link rel="stylesheet" href="/ozean.css">
+  <link rel="modulepreload" href="/js/wasser.js">
+  <link rel="modulepreload" href="/js/shader.js">
+  <link rel="modulepreload" href="/js/regie.js">
+  <link rel="modulepreload" href="/js/worte.js">
+  <script type="module" src="/js/seite.js"></script>
+</head>
+<body>
+  <a class="sprung" href="#sunlight">{{ui.sprung}}</a>
+  <canvas id="water" aria-hidden="true"></canvas>
+
+  <header id="top">
+    <button type="button" class="messer" popovertarget="depths">
+      <span class="nur-vorlesen">{{ui.tiefenJetzt}}</span><span id="depth">{{ui.wasserlinie}}</span>
+      <span id="readings">{{startwerte}}</span>
+    </button>
+    <div class="kopf-rechts">
+      {{>sprachen}}
+      <a href="#question">{{ui.gefuehle}}</a>
+      <button type="button" id="pause" hidden>{{ui.halt}}</button>
+    </div>
+  </header>
+
+  <nav popover id="depths" class="blatt" aria-label="{{ui.tiefen}}">
+    <button type="button" class="blatt-zu" popovertarget="depths" popovertargetaction="hide">{{ui.schliessen}}</button>
+    <ol>
+{{>tiefen}}
+    </ol>
+    <button type="button" class="wie-link" popovertarget="feelings">{{ui.alle}}</button>
+    {{>sprachen}}
+  </nav>
+
+  <main>
+    <section id="surface" data-von="0" data-bis="18">
+      <div class="auftakt">
+        <h1 data-ruhig data-wort="0">{{ui.frageOben}}</h1>
+        {{>sprachen}}
+      </div>
+    </section>
+
+    <section id="sunlight" data-zone="epi" data-von="18" data-bis="200">
+      <p class="hinweis" data-ruhig>{{ui.hinweis}}</p>
+{{>kapitel.epi}}
+    </section>
+
+    <section id="twilight" data-zone="meso" data-von="200" data-bis="500">
+{{>kapitel.meso}}
+    </section>
+
+    <section id="question" data-zone="meso" data-von="500" data-bis="560" aria-labelledby="question-title">
+      <div class="frage-kopf" data-ruhig>
+        <h2 id="question-title" data-wort="20">{{ui.frage}}</h2>
+        <p>{{ui.frageDazu}}</p>
+      </div>
+      <ul class="wahl" data-ruhig="0.4">
+{{>wahl}}
+      </ul>
+    </section>
+
+    <section id="passage" data-zone="meso" data-von="560" data-bis="1000" aria-hidden="true"></section>
+
+    <section id="midnight" data-zone="bathy" data-von="1000" data-bis="4000">
+{{>kapitel.bathy}}
+    </section>
+
+    <section id="abyss" data-zone="abysso" data-von="4000" data-bis="6000">
+{{>kapitel.abysso}}
+    </section>
+
+    <section id="trench" data-zone="roots" data-von="6000" data-bis="10935">
+{{>kapitel.roots}}
+    </section>
+
+    <section id="floor" data-zone="roots" data-von="10935" data-bis="10935">
+      <div class="schluss">
+{{>schluss}}
+      </div>
+    </section>
+
+    <section id="ascent" data-zone="roots" data-von="10935" data-bis="60" aria-hidden="true"></section>
+
+    <section id="body" data-zone="epi" data-von="60" data-bis="30" aria-labelledby="body-title">
+      <div class="koerper-buehne">
+        <div class="koerper-kopf" data-ruhig>
+          <h2 id="body-title" data-wort="12">{{ui.koerper}}</h2>
+{{>koerperDazu}}
+        </div>
+        <ul class="regionen" data-ruhig="0.05">
+{{>regionen}}
+        </ul>
+        <p class="anmerkung" data-ruhig>{{ui.koerperHinweis}}</p>
+      </div>
+    </section>
+
+    <section id="end" data-zone="epi" data-von="30" data-bis="1">
+      <div class="abspann" data-ruhig>
+        <p>{{ui.inspiriert}}</p>
+        <p class="abspann-wege"><a href="#surface">{{ui.nochmal}}</a> <button type="button" class="wie-link" popovertarget="feelings">{{ui.alle}}</button> <button type="button" class="wie-link" popovertarget="about">{{ui.ueberSeite}}</button></p>
+        {{>sprachen}}
+      </div>
+    </section>
+  </main>
+
+  <dialog id="answer" aria-labelledby="answer-name">
+    <div class="antwort-erst">
+      <h2 id="answer-name" data-ruhig tabindex="-1"></h2>
+      <div class="antwort-text" aria-live="polite">
+        <p id="answer-text" data-ruhig="0.12"></p>
+        <p class="klein" id="answer-place" data-ruhig="0.12"></p>
+        <p class="klein" id="answer-fact" data-ruhig="0.12"></p>
+        <p class="antwort-vers"><button type="button" class="wie-link" id="answer-verse" hidden></button></p>
+        <p class="antwort-wege"><button type="button" data-zu>{{ui.zurueck}}</button> <button type="button" data-weiter></button></p>
+      </div>
+    </div>
+    <div id="answer-evidence" data-ruhig="0" hidden>
+      <div></div>
+      <p class="antwort-wege"><button type="button" data-zu>{{ui.zurueck}}</button> <button type="button" data-weiter></button></p>
+    </div>
+  </dialog>
+
+{{>zonen}}
+
+  <section popover id="about" class="blatt" aria-labelledby="about-title">
+    <button type="button" class="blatt-zu" popovertarget="about" popovertargetaction="hide">{{ui.schliessen}}</button>
+    <h2 id="about-title">{{ui.ueberSeite}}</h2>
+{{>ueber}}
+  </section>
+
+  <section popover id="feelings" class="blatt" aria-labelledby="feelings-title">
+    <button type="button" class="blatt-zu" popovertarget="feelings" popovertargetaction="hide">{{ui.schliessen}}</button>
+    <h2 id="feelings-title">{{ui.alleTitel}}</h2>
+{{>liste}}
+  </section>
+  <script type="application/json" id="worte">{{>worte}}</script>
+</body>
+</html>

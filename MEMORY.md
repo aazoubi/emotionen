@@ -20,14 +20,17 @@ Emotionsprotokoll:
 
 ## Entscheidungen
 - Jacaranda-GLB (6,8 MB), three.js, GSAP und alle SVG-Tiere sind raus. Der Baum wächst per Raumbesiedelung aus Tropfen, das Laub schattiert sich selbst (Raster in `formen.js`), Böen laufen über das Wasser und erreichen dann die Krone (`boe()`).
-- `data.js` bleibt Quelle, wird aber nicht mehr geladen: die Texte stehen im HTML (ohne JS lesbar).
+- Texte stehen in `sprache/*.js`, werden aber nicht geladen: sie stehen fertig im HTML (ohne JS lesbar).
 - Der Wurzelstrang hat eigene Tropfen (die letzten Zeilen der Lagetexturen, `strangZeilen`) und keine Federn: Er wird aus dem Weg `t` gerechnet (`faser()`). `regie.js` sagt, wo er im Bild steht (`STRANG`), wie weit jede Wurzel reicht (`strecken`) und auf welcher Tiefe die 24 Blätter hängen. In der Mitternachtszone ist er dunkel und nur durch Plankton zu sehen.
 - Unter der Fläche spiegelt sich der Strang an ihr (Totalreflexion). Das ist richtig und verbindet zugleich den Baum im Fenster mit seinen Wurzeln.
 - Abstieg endet bei 18 m statt 30 m, damit Baum und Wurzeln im selben Maß vorbeiziehen.
 - Verse sind an (Ahmad, 23.12.2026), 94:2, 12:84 und 28:25 warten verborgen auf einen Gelehrten. Körperorte nach Sabrys Karte; seinen Ort „Stamm“ haben wir der Brust zugeschlagen und sagen das auf der Seite.
-- Nur Englisch (Ahmad, 23.12.2026). Die deutsch-arabische Fassung steht in 8fe0792. Schrift: nur noch Rosarivo.
+- Drei Sprachen (Ahmad, 23.12.2026), Englisch zuerst. Das Deutsche hält Ahmads Wortlaut, das Arabische ist neu geschrieben; was darin von Ahmad ist, steht oben in `sprache/ar.js`.
+- Arabisch und alle Verse stehen links (Ahmad, 23.12.2026), nichts gespiegelt. Die erste, gespiegelte Fassung ist verworfen.
+- Handschrift: Bad Script (leicht, erwachsen, schmal genug für große Grade; gegen Playwrite IT Moderna, La Belle Aurore, Kalam) und Lateef ExtraLight als „Tiefenhand“ (gleicher Strich, klare Punkte; gegen Aref Ruqaa, Playpen Sans Arabic, Gulzar). Fakten bleiben in Rosarivo, arabisch in Amiri.
+- Worte aus Tropfen: Beim Lesen steht immer der echte Schriftzug, Tropfen gibt es nur beim Kommen und Gehen und unter der Hand. Vor kleinen Texten treten sie zurück (`uKlein`).
 - Wörter mit Absicht: Playfulness (Heiterkeit, ihr Satz ist „Swimming for the sake of swimming“), Belonging (Verbundenheit), Anxiety statt Fear („even when nothing is chasing“), Comfort (Trost).
-- Anker heißen wie die englischen Wörter (`/#grief`). CSS-Klassen und Bezeichner im Code bleiben deutsch.
+- Anker heißen in allen Sprachen wie die englischen Wörter (`/#grief`), damit der Sprachwechsel Gefühl und Tiefe behält (`#abschnitt/anteil`). CSS-Klassen und Bezeichner im Code bleiben deutsch.
 - Kein Ton: ohne Hörprobe war nicht zu beurteilen, ob er gut ist.
 - Biolumineszenz nur als Berührungsleuchten des Planktons und bei Tieren, die sie haben. Unter etwa 500 m sonst Lampenlicht.
 - Beim Aufblicken kurz unter der Fläche und zwischen 12 und 26 m blendet der Kopf kurz aus: das Wasser ist dort weder für helle noch für dunkle Schrift kontrastreich genug.
@@ -37,7 +40,9 @@ Emotionsprotokoll:
 - `python3 -m http.server` lässt Chrome Module kurz aus dem Cache nehmen: beim Entwickeln hart neu laden.
 - Im Dialog `#answer` kommt `close` verzögert, darum prüft `zu()` erneut `antwort.open`.
 - Neue Form: Eintrag in `ART` (Reihenfolge = Texturebene), `BAU` in `formen.js`, Bewegung in `form()`, Bühne in `regie.js`.
-- Neues Gefühl: `data.js`, `GEFUEHLE` und `gefuehl()` in `shader.js`, danach `node werkzeug/inhalt.mjs`.
+- WebKit verschiebt eine Spanne, die auf ein Tanwin endet, aus der Zeile: das Leerzeichen gehört mit hinein (`setze()` in `worte.js`).
+- Worte erst vermessen, wenn die Handschrift geladen ist, höchstens eines je Bild, sonst stockt es.
+- Neues Gefühl: `data.js`, `sprache/*.js`, `gehen()` in `worte.js`, `GEFUEHLE` und `gefuehl()` in `shader.js`, danach `node werkzeug/inhalt.mjs`.
 
 ## Offen
 - Impressum und Datenschutzseite gibt es nirgends unter zoubicloud.com (geprüft 23.12.2026: 404, oder sie gehören zu Daftar und Athar; https://learn.zoubicloud.com/legal/ ist Ahmads Impressum, sein Text gilt aber nur für jene Seite). Deshalb nichts verlinkt, nur Ahmads Profil unter „About this page“. Entscheidung Ahmad.
