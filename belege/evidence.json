@@ -25,6 +25,21 @@
       "url": "https://quranenc.com/en/browse/german_bubenheim",
       "terms": "Unaltered including footnotes, name publisher and QuranEnc.com, show the version number, keep it up to date. Same edition as Athar."
     },
+    "turkish": {
+      "key": "turkish_shahin",
+      "title": "Dr. Ali Özek ve diğerleri",
+      "source": "QuranEnc.com",
+      "version": "1.0.1",
+      "url": "https://quranenc.com/en/browse/turkish_shahin",
+      "terms": "Unaltered including footnotes, name publisher and QuranEnc.com, show the version number, keep it up to date. Same edition as Athar."
+    },
+    "polish": {
+      "title": "Jan Murza Tarak Buczacki, Koran, 1858",
+      "source": "Wikiźródła",
+      "revision": 3591223,
+      "url": "https://pl.wikisource.org/wiki/Koran_(tłum._Buczacki,_1858)",
+      "terms": "Public domain. Verbatim from Polish Wikisource, old spelling kept. His verse numbers differ from the Hafs count: polishVerse is his number, compared by hand with the English of the same verse. Where the sense departs from the Arabic, polish stays empty with polishNote."
+    },
     "attribution": "Arabic text: Tanzil Project (tanzil.net). English meaning: Saheeh International, Noor International Center, QuranEnc.com, version 1.1.2.",
     "fields": {
       "review": "pending = the verse stays hidden on the page until a scholar has looked at it. The entry is kept.",
@@ -50,7 +65,11 @@
         "footnotes": "[1945] By forgiving any errors which you may have committed previously or might commit consequently. \"Burden\" can also refer to the anxiety experienced by the Prophet (ﷺ) at the beginning of his mission.",
         "german": "und dir deine Last abgenommen,",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "yükünü senden alıp atmadık mı?",
+        "turkishFootnotes": null,
+        "polish": null,
+        "polishNote": "Buczacki 94:2 schreibt „ciężar starego przykazania“, das steht nicht im Arabischen."
       },
       "why": "The verse says that Allah took the Prophet's burden from him; the next verse describes it as a weight that had pressed upon his back.",
       "context": "Allah speaks to the Prophet Muḥammad ﷺ. Most early commentators read the burden as sins that were forgiven; al-Baghawī also records the view that the load of prophethood was made lighter. The verse names the lifting of a load, not a feeling called lightness.",
@@ -112,7 +131,11 @@
         "footnotes": null,
         "german": "Sag: Über die Huld Allahs und über Seine Barmherzigkeit, ja darüber sollen sie froh sein. Das ist besser als das, was sie zusammentragen.",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "De ki: Ancak Allah’ın lütfu ve rahmetiyle, işte bunlarla sevinsinler. Bu, onların (dünya malı olarak) topladıklarından daha hayırlıdır.",
+        "turkishFootnotes": null,
+        "polish": "Szacowne dary Jego hojności i łaskawości, oby ich posiadanie napełniło was radością, jakże one są wyższe nad bogactwa świata!",
+        "polishVerse": "10:59"
       },
       "why": "The verse tells people to rejoice in the bounty and mercy of Allah, using the Arabic word for joy (faraḥ).",
       "context": "The Prophet ﷺ is told to say this. The commentators explain bounty and mercy as the Qurʾān, faith and Islam, and contrast them with collected wealth. It is joy in guidance, not joy in general; elsewhere (28:76) exultant joy is blamed.",
@@ -194,7 +217,11 @@
           "arabic": "هُوَ ٱلَّذِىٓ أَنزَلَ ٱلسَّكِينَةَ فِى قُلُوبِ ٱلْمُؤْمِنِينَ لِيَزْدَادُوٓا۟ إِيمَٰنًا مَّعَ إِيمَٰنِهِمْ",
           "english": "It is He who sent down tranquility into the hearts of the believers that they would increase in faith along with their [present] faith.",
           "partial": true
-        }
+        },
+        "turkish": "İmanlarına iman katmaları için, müminlerin kalplerine huzuru indiren O'dur. Göklerin ve yerin orduları Allah'ındır. Allah, her şeyi hakkıyla bilendir; hikmet sahibidir.",
+        "turkishFootnotes": null,
+        "polish": null,
+        "polishNote": "Buczacki 48:4 schreibt „odwaga“ (Mut), das Arabische sagt sakīna (Ruhe)."
       },
       "why": "The verse says that Allah sent tranquillity (sakīna) down into the hearts of the believers; the Arabic word comes from the root for being still.",
       "context": "Revealed about the believers at al-Ḥudaybiya, a tense moment before a truce. It speaks of inner calm given by Allah, not of silence, which is what the Arabic name ṣamt means.",
@@ -244,7 +271,11 @@
           "arabic": "فَجَآءَتْهُ إِحْدَىٰهُمَا تَمْشِى عَلَى ٱسْتِحْيَآءٍ",
           "english": "Then one of the two women came to him walking with shyness.",
           "partial": true
-        }
+        },
+        "turkish": "Derken, o iki kadından biri utana utana yürüyerek ona geldi: Babam, dedi, bizim yerimize (hayvanları) sulamanın karşılığını ödemek için seni çağırıyor. Musa, ona (Hz. Şuayb'a) gelip başından geçeni anlatınca o: Korkma, o zalim kavimden kurtuldun, dedi.",
+        "turkishFootnotes": null,
+        "polish": "Jedna z siostr powróciła ku niemu, a przystępując doń ze skromnością, rzekła: Ojciec mój prosi ciebie i chce ci wynagrodzić wyrządzoną nam przysługę. Mojżesz poszedłszy opowiedział starcowi swoje wypadki, a ten Mu rzekł: nie bój się niczego, już cię Bóg uratował z rąk złośliwych.",
+        "polishVerse": "28:25"
       },
       "why": "The verse describes a young woman who comes to Moses “walking with shyness”; al-Ṭabarī explains that she covered her face with her garment.",
       "context": "One of the two women of Madyan invites Moses to her father. The shyness (istiḥyāʾ) is a praised quality here. It is not shame over something wrong.",
@@ -306,7 +337,11 @@
         "footnotes": "[614] i.e., he lost his sight.\n[615] He did not express the extent of his grief or his anger at what he suspected his sons had done but was patient, depending only upon Allāh for help.",
         "german": "Und er kehrte sich von ihnen ab und sagte: O mein Kummer um Yusuf! Und seine Augen wurden weiß vor Trauer, und so hielt er (seinen Kummer) zurück.",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "Onlardan yüz çevirdi, «Ah Yusuf'um ah!» diye sızlandı ve kederini içine gömmesi yüzünden iki gözü de bembeyaz kesilmişti.",
+        "turkishFootnotes": null,
+        "polish": "Odwrócił się od nich, wołając: Józefie! przedmiocie smutków moich! Blada boleść rozlała się po jego oczach, wzrok utracił, a serce jego napełniło się goryczą.",
+        "polishVerse": "12:84"
       },
       "why": "Jacob turns away and calls out for his lost son Joseph; al-Saʿdī says that an old grief and a lasting longing came to the surface.",
       "context": "Jacob has just lost a second son and thinks of the first. The verse itself names sorrow and grief; the word longing comes from the commentary.",
@@ -339,7 +374,11 @@
         "footnotes": null,
         "german": "Und es gehört zu Seinen Zeichen, daß Er euch aus euch selbst Gattinnen erschaffen hat, damit ihr bei ihnen Ruhe findet; und Er hat Zuneigung und Barmherzigkeit zwischen euch gesetzt. Darin sind wahrlich Zeichen für Leute, die nachdenken.",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "Size, kendi nefsinizden, kendisiyle huzura kavuşabileceğiniz eşler yaratıp aranıza sevgi ve merhamet koyması da O'nun delillerindendir. Bunda, hiç şüphesiz düşünen kimseler için ibretler vardır.",
+        "turkishFootnotes": null,
+        "polish": "Stworzenie waszych żon ze krwi waszéj, iżbyście mieszkali z niemi; miłość i pobożność które położył w wasze serca, głoszą Jego dobrodziejstwa w oczach tych którzy wierzą.",
+        "polishVerse": "30:20"
       },
       "why": "The verse counts it among the signs of Allah that He placed affection and mercy between spouses; Ibn Kathīr explains affection (mawadda) as love.",
       "context": "About husband and wife. The word is mawadda, not ḥubb.",
@@ -381,7 +420,11 @@
           "arabic": "فَبِمَا رَحْمَةٍ مِّنَ ٱللَّهِ لِنتَ لَهُمْ ۖ وَلَوْ كُنتَ فَظًّا غَلِيظَ ٱلْقَلْبِ لَٱنفَضُّوا۟ مِنْ حَوْلِكَ",
           "english": "So by mercy from Allāh, [O Muḥammad], you were lenient with them. And if you had been rude [in speech] and harsh in heart, they would have disbanded from about you.",
           "partial": true
-        }
+        },
+        "turkish": "O vakit Allah'tan bir rahmet ile onlara yumuşak davrandın! Şayet sen kaba, katı yürekli olsaydın, hiç şüphesiz, etrafından dağılıp giderlerdi. Şu halde onları affet; bağışlanmaları için dua et; iş hakkında onlara danış. Kararını verdiğin zaman da artık Allah’a dayanıp güven. Çünkü Allah, kendisine dayanıp güvenenleri sever.",
+        "turkishFootnotes": null,
+        "polish": "Bardzoś łagodnie odmalował im łaskawość Boską, gdybyś więcéj surowy, samą tylko ostrość im okazał, oniby się odłączyli od ciebie; pobłażaj im, błagaj o przebaczenie dla nich, radź im w ich przedsięwzięciach, a skoro będziesz rozmyślał nad jakową sprawą, połóż twą ufność w Panu, On kocha tych którzy mu ufają.",
+        "polishVerse": "3:153"
       },
       "why": "The verse says that by mercy from Allah the Prophet was gentle with his companions, and that a harsh heart would have driven them away.",
       "context": "Addressed to the Prophet Muḥammad ﷺ about his companions. The word is mercy (raḥma), and it comes from Allah; the modern word taʿāṭuf does not occur.",
@@ -430,7 +473,11 @@
         "footnotes": null,
         "german": "Und Er hat ihre Herzen zusammengefügt. Wenn du alles, was auf der Erde ist, (dafür) ausgegeben hättest, hättest du ihre Herzen nicht zusammenfügen können. Aber Allah hat sie zusammengefügt. Gewiß, Er ist Allmächtig und Allweise.",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "Ve (Allah), onların kalplerini birleştirmiştir. Sen yeryüzünde bulunan her şeyi verseydin, yine onların gönüllerini birleştiremezdin, fakat Allah onların aralarını bulup kaynaştırdı. Çünkü O, mutlak galiptir , hikmet sahibidir .",
+        "turkishFootnotes": null,
+        "polish": "Jeżeliby chcieli zdradzić cię; Bóg wstrzymałby ich zamachy. On cię umocnił swoją i wiernych pomocą. On zjednoczył ich serca, wszystkie skarby ziemskie, nie mogłyby sprawić tego połączenia, ono jest skutkiem Jego dobroci; On jest potężny i mądry.",
+        "polishVerse": "8:64"
       },
       "why": "The verse says that Allah brought people's hearts together, which no wealth on earth could have done.",
       "context": "About the first Muslims of Madina, the tribes al-Aws and al-Khazraj, who had been enemies. A specific event, not a general promise.",
@@ -468,7 +515,11 @@
         "footnotes": null,
         "german": "Und (auch) Zakariyya, als er zu seinem Herrn rief: „Mein Herr, lasse mich nicht kinderlos bleiben, und Du bist der beste Erbe.",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "Zekeriyya'yı da (an, ona da yardım etmiştik). Hani o, Rabbine şöyle niyaz etmişti: «Rabbim! Beni yalnız bırakma! Sen, vârislerin en hayırlısısın, (her şey sonunda senindir).»",
+        "turkishFootnotes": null,
+        "polish": "Ogłaszaj cnoty Zacharjasza, który do nieba taką zanosił modlitwę: Panie! nie dopuść abym umierał bezdzietny, Ty jesteś najlepszy z Panów.",
+        "polishVerse": "21:89"
       },
       "why": "Zechariah asks his Lord not to leave him alone; al-Baghawī explains the word as being alone, without a child.",
       "context": "A prayer of the prophet Zechariah in old age. He asks for a child and heir. It is about being without family, not about loneliness in general.",
@@ -505,7 +556,11 @@
         "footnotes": null,
         "german": "Er sagte: Ich klage meinen unerträglichen Kummer und meine Trauer nur Allah (allein), und ich weiß von Allah her, was ihr nicht wißt.",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "(Ya'kub:) Ben sadece gam ve kederimi Allah'a arzediyorum. Ve ben sizin bilemeyeceğiniz şeyleri Allah tarafından (vahiy ile) biliyorum, dedi.",
+        "turkishFootnotes": null,
+        "polish": "Bogu powierzyłem boleści moje, On mi dał wiadomości, których wy nie macie.",
+        "polishVerse": "12:86"
       },
       "why": "Jacob names his grief and says that he brings it only to Allah.",
       "context": "Jacob answers his sons after the loss of Joseph and Joseph's brother.",
@@ -542,7 +597,11 @@
         "footnotes": null,
         "german": "Und (auch) Ayyub, als er zu seinem Herrn rief: „Mir ist gewiß Unheil widerfahren, doch Du bist der Barmherzigste der Barmherzigen.",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "Eyyub'u da (an). Hani Rabbine: «Başıma bu dert geldi. Sen, merhametlilerin en merhametlisisin» diye niyaz etmişti (de ona da yardım etmiştik).",
+        "turkishFootnotes": null,
+        "polish": "Wysławiaj ufność Joba w Bogu, kiedy zawołał: Panie! ucisnęło mnie nieszczęście, ale Twe miłosierdzie jest nieskończone.",
+        "polishVerse": "21:83"
       },
       "why": "Job calls to his Lord that harm has touched him; the commentators explain it as severe illness of the body and loss.",
       "context": "A prayer of the prophet Job, answered in the next verse. The word is ḍurr (harm, affliction), not alam. The verse that does use the verb “to be in pain” (4:104) is about war.",
@@ -575,7 +634,11 @@
         "footnotes": "[566] i.e., with Our angels.",
         "german": "Als die Angst von Ibrahim gewichen und die frohe Botschaft zu ihm gekommen war, begann er mit Uns über das Volk Luts zu streiten.",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "İbrahim'den korku gidip kendisine müjde gelince, Lût kavmi hakkında (adeta) bizimle mücadeleye başladı.",
+        "turkishFootnotes": null,
+        "polish": "Ta pomyślna przepowiednia oddaliła od Abrahama jego pomieszanie, rozprawiał z nimi wstawiając się za ludem Lota, ponieważ był dobrym, ludzkim i pobożnym.",
+        "polishVerse": "11:77"
       },
       "why": "The verse says that the fright left Abraham, using a direct word for sudden fear (rawʿ).",
       "context": "Abraham had become afraid of his guests because they did not eat; they were angels. The verse describes the moment after the shock and goes on to his plea for the people of Lot.",
@@ -613,7 +676,11 @@
         "footnotes": null,
         "german": "Sicherlich, über Allahs Gefolgsleute soll keine Furcht kommen, noch sollen sie traurig sein,",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "Bilesiniz ki, Allah'ın dostlarına korku yoktur; onlar üzülmeyecekler de.",
+        "turkishFootnotes": null,
+        "polish": "Smutek, bojaźń, nie przystąpią do przyjaciół Boga.",
+        "polishVerse": "10:63"
       },
       "why": "The verse says of those close to Allah that no fear will be upon them and that they will not grieve.",
       "context": "A promise to the allies of Allah, whom the next verse describes as those who believe and are mindful of Him. Ibn Kathīr relates it to the Day of Resurrection. It speaks of the absence of fear, not of how fear feels, and must not be read as a reproach to anxious people.",
@@ -670,7 +737,11 @@
         "footnotes": null,
         "german": "und diejenigen, die schwerwiegende Sünden und Abscheulichkeiten meiden und, wenn sie zornig sind, (doch) vergeben,",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "Onlar, büyük günahlardan ve hayasızlıktan kaçınırlar; kızdıkları zaman da kusurları bağışlarlar.",
+        "turkishFootnotes": null,
+        "polish": "Dla tych którzy się strzegą niegodziwości i grzechu, i którzy umieją swój gniew hamować, iżby mogli przebaczać bliźnim.",
+        "polishVerse": "42:35"
       },
       "why": "The verse describes believers who forgive when they are angry.",
       "context": "Part of a list of qualities of the believers. The verse takes anger for granted and praises what they do with it.",
@@ -707,7 +778,11 @@
         "footnotes": null,
         "german": "denjenigen, die in ihrem Gebet demütig sind,",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "Onlar ki, namazlarında huşu içindedirler;",
+        "turkishFootnotes": null,
+        "polish": "I tym, którzy modlą się w pokorze.",
+        "polishVerse": "23:2"
       },
       "why": "The verse describes believers in prayer with the word khushūʿ; Ibn Kathīr reports from Ibn ʿAbbās that it means “fearful and still”.",
       "context": "Continues 23:1 (“Certainly will the believers have succeeded”). It is about prayer before Allah, not about awe at nature.",
@@ -755,7 +830,11 @@
         "footnotes": "[565] An expression of surprise and amazement.",
         "german": "Sie sagte: O wehe mir, soll ich noch gebären, wo ich doch alt bin, und dies ist doch mein Ehemann, schon ein Greis? Das ist fürwahr eine verwunderliche Sache.",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "(İbrahim'in karısı:) Olacak şey değil! Ben bir kocakarı, bu kocam da bir ihtiyar iken çocuk mu doğuracağım? Bu gerçekten şaşılacak bir şey! dedi.",
+        "turkishFootnotes": null,
+        "polish": "O nieba! zawołała, już postarzałam i mąż mój stary, a mam porodzić, nie jestże w tem coś cudownego?.",
+        "polishVerse": "11:75"
       },
       "why": "Abraham's wife is told that she will have a child in old age and calls it an amazing thing.",
       "context": "Her answer to the angels. It is amazement at one piece of news. The word is ʿajīb, not dahsha.",
@@ -792,7 +871,11 @@
         "footnotes": "[1035] i.e., gently, with dignity but without arrogance.\n[1036] Or \"safety,\" i.e., words free from fault or evil.",
         "german": "Die Diener des Allerbarmers sind diejenigen, die maßvoll auf der Erde umhergehen und die, wenn die Toren sie ansprechen, sagen: „Frieden!",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "Rahmân'ın( has) kulları onlardır ki, yeryüzünde tevazu ile yürürler ve kendini bilmez kimseler onlara laf attığında (incitmeksizin) «Selam!» derler (geçerler);",
+        "turkishFootnotes": null,
+        "polish": "Sługami Miłosiernego są ci, którzy postępując skromnie, z dobrocią odpowiadają nieumiejętnym na dane zapytania.",
+        "polishVerse": "25:64"
       },
       "why": "The verse describes the servants of the Most Merciful as those who walk gently on the earth; al-Baghawī explains this as being humble and not arrogant.",
       "context": "Opens a longer list of qualities of the believers.",
@@ -825,7 +908,11 @@
         "footnotes": null,
         "german": "O die ihr glaubt, eßt von den guten Dingen, mit denen Wir euch versorgt haben, und seid Allah dankbar, wenn ihr Ihm (allein) dient!",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "Ey iman edenler! Size verdiğimiz rızıkların temiz olanlarından yiyin, eğer siz yalnız Allah'a kulluk ediyorsanız O'na şükredin.",
+        "turkishFootnotes": null,
+        "polish": "Prawowierni! używajcie wszystkich dozwolonych owoców które na pokarm dałem; czyńcie dzięki Panu przez modlitwę, jeśli jesteście Jego czcicielami.",
+        "polishVerse": "2:167"
       },
       "why": "The verse asks the believers to eat of the good things given to them and to be grateful to Allah.",
       "context": "Addressed to the believers, within rules about lawful food (2:173). The word is shukr, gratitude shown to Allah.",
@@ -887,7 +974,11 @@
           "arabic": "وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥٓ",
           "english": "And whoever relies upon Allāh - then He is sufficient for him.",
           "partial": true
-        }
+        },
+        "turkish": "Ve ona beklemediği yerden rızık verir. Kim Allah'a güvenirse O, ona yeter. Şüphesiz Allah, emrini yerine getirendir. Allah her şey için bir ölçü koymuştur.",
+        "turkishFootnotes": null,
+        "polish": "Bóg jest nagrodą dla tych którzy pokładają w Nim nadzieję; Jego wola jest nieomylną, On ustanowił termin na wszystkie rzeczy.",
+        "polishVerse": "65:3"
       },
       "why": "The verse says that Allah is enough for whoever relies on Him; al-Saʿdī explains relying on Him as depending on Allah and trusting Him.",
       "context": "Stands within rules on divorce, as encouragement in a hard time. It is trust in Allah (tawakkul), not trust between people.",
@@ -945,7 +1036,11 @@
         "footnotes": null,
         "german": "So brachten Wir ihn zu seiner Mutter zurück, damit sie frohen Mutes und nicht mehr traurig sei und damit sie wissen sollte, daß Allahs Versprechen wahr ist. Aber die meisten von ihnen wissen nicht.",
         "germanFootnotes": null,
-        "partial": false
+        "partial": false,
+        "turkish": "Böylelikle biz onu, anasına, gözü aydın olsun, gam çekmesin ve Allah'ın vadinin gerçek olduğunu bilsin diye geri verdik. Fakat yine de pek çoğu (bunu) bilmezler.",
+        "turkishFootnotes": null,
+        "polish": "Oddałem dziecię, jego matce, aby osuszyć jéj łzy i uspokoić bojaźń, i aby poznała że obietnice Boskie są prawdziwe.",
+        "polishVerse": "28:12"
       },
       "why": "The verse says that Moses was returned to his mother so that she might be comforted and not grieve.",
       "context": "About the mother of Moses, who had put her child in the river. She is comforted because he comes back; it is not a promise that every loss is undone. The Arabic image is “that her eye might be cooled”; the word ʿazāʾ does not occur.",

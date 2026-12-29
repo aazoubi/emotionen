@@ -1,6 +1,6 @@
 # What stays when the light goes?
 
-https://emotion.zoubicloud.com, auf Englisch (`/`), Deutsch (`/de/`) und Arabisch (`/ar/`). Code, Kommentare und Notizen sind deutsch.
+https://emotion.zoubicloud.com, auf Englisch (`/`), Deutsch (`/de/`), Arabisch (`/ar/`), Polnisch (`/pl/`) und Türkisch (`/tr/`). Code, Kommentare und Notizen sind deutsch.
 
 Ein Ozean aus einem einzigen Schwarm von 80.896 Tropfen (Telefon 46.080). Man taucht von der Wasserlinie bis ins
 Challenger-Tief (10.935 m), und dieselben Tropfen sind nacheinander Dünung, Baum, Sardinen, Qualle, Pottwal,
@@ -57,6 +57,7 @@ Regeln für Cache, CSP und die übrigen Kopfzeilen: `_headers`.
 - `icon.svg`, `apple-touch-icon.png`: eigene Zeichnung.
 - Rosarivo, © 2011 UGR Design (Pablo Ugerman), SIL Open Font License 1.1, `schrift/OFL-Rosarivo.txt`. Unverändert und vollständig, weil der Name geschützt ist.
 - Sounding, elf aus Rosarivo abgeleitete Buchstaben mit Strich, Punkt oder Halbring (Allāh), eigener Name wegen der Lizenz, `schrift/OFL-Sounding.txt`.
+- Nachbarn, 17 polnische und türkische Buchstaben, aus den Umrissen von Rosarivo gebaut, eigener Name wegen der Lizenz, `schrift/OFL-Nachbarn.txt`.
 - Bad Script, © 2011 The Bad Script Project Authors, SIL Open Font License 1.1, `schrift/OFL-BadScript.txt`. Auszug mit den lateinischen Zeichen der Seite, für die großen Worte.
 - Tiefenhand, Auszug aus Lateef ExtraLight, © 1994–2025 SIL Global, SIL Open Font License 1.1, `schrift/OFL-Lateef.txt`. Umbenannt, weil der Name geschützt ist. Für die großen arabischen Worte.
 - Amiri, © 2010–2022 The Amiri Project Authors, SIL Open Font License 1.1, `schrift/OFL-Amiri.txt`. Auszug für die arabischen Texte (`amiri.woff2`) und für das eine Wort im Sprachwechsel (`sprachname.woff2`).

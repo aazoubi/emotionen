@@ -1,4 +1,4 @@
-/* Schreibt index.html und 404.html aller Sprachen (/, de/, ar/) und sitemap.xml. Alles steht danach fertig im HTML
+/* Schreibt index.html und 404.html aller Sprachen (/, de/, ar/, pl/, tr/) und sitemap.xml. Alles steht danach fertig im HTML
    und ist ohne JavaScript lesbar. Quellen: werkzeug/vorlage.html und vorlage-404.html (Gerüst), sprache/*.js (Texte), data.js (Aufbau), belege/evidence.json (Verse).
    node werkzeug/inhalt.mjs            schreibt
    node werkzeug/inhalt.mjs --pruefen  meldet Abweichungen, Lücken in einer Sprache und Zahlen, die nicht übereinstimmen */
@@ -23,7 +23,7 @@ const gezeigt = (id) => SHOW_EVIDENCE && beleg[id]?.verse && beleg[id].review !=
 const mitZeichen = (s) => s.replace(/(?:\u06de )?[^ ]+(?: [\u06d6-\u06dc\u06e9]+)*/g, (w) => (w.includes(" ") ? `<span class="halt">${w}</span>` : w));
 
 /** Zahl und Einheit bleiben in einer Zeile */
-const einheit = (s) => s.replace(/(\p{Nd}) (?=(?:m|%|°C|bar|م|بار|°م)(?![\p{L}\p{N}]))/gu, "$1\u00a0");
+const einheit = (s) => s.replace(/(\p{Nd}) (?=(?:m|%|°C|bar|bara|barı|م|بار|°م)(?![\p{L}\p{N}]))/gu, "$1\u00a0");
 const esc = (s) => einheit(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const attr = (s) => esc(s).replace(/"/g, "&quot;");
 const fuelle = (s, werte) => s.replace(/\{(\w+)\}/g, (_, k) => { if (!(k in werte)) fehlt.push(`{${k}} ohne Wert in „${s}“`); return werte[k]; });
@@ -40,7 +40,7 @@ function seiten(sp) {
   const zeit = (s) => z(s.replace(/^0:0?/, ar ? "0:" : "0:"));
   const quelle = (q, stelle) => {
     if (q.type !== "sabry") {
-      const [autor, werk] = ar ? t.tafsir[q.author] : [q.author, q.title];
+      const [autor, werk] = t.tafsir?.[q.author] ?? [q.author, q.title];
       return link(q.url, ar ? `${autor}، ${werk}، ${z(fuelle(t.quelle.zu, { stelle: stelle.split(":")[1] }))}` : `${autor}, ${werk}, ${fuelle(t.quelle.zu, { stelle })}`);
     }
     const [, tag] = q.title.match(/\(video, ([\d-]+)\)/), [von, bis] = q.locator.split("–");
@@ -48,9 +48,9 @@ function seiten(sp) {
   };
   const vers = (id) => {
     if (!gezeigt(id)) return "";
-    const b = beleg[id], v = b.verse, stelle = `${v.surah}:${v.ayah}`, noten = ({ en: v.footnotes, de: v.germanFootnotes }[sp.code] ?? "").split("\n").filter(Boolean);
-    const sinn = { en: v.english, de: v.german }[sp.code];
-    const orte = { sure: ar ? t.suren[v.surah] : v.surahName, stelle, aya: v.ayah };
+    const b = beleg[id], v = b.verse, stelle = `${v.surah}:${v.ayah}`, noten = ({ en: v.footnotes, de: v.germanFootnotes, tr: v.turkishFootnotes }[sp.code] ?? "").split("\n").filter(Boolean);
+    const sinn = { en: v.english, de: v.german, pl: v.polish, tr: v.turkish }[sp.code];
+    const orte = { sure: t.suren?.[v.surah] ?? v.surahName, stelle, aya: v.ayah };
     const gruende = sp.code === "en" ? [b.why, b.context] : [t.warum[id]];
     return `<section class="beleg" data-stelle="${attr(z(ar ? fuelle(t.quelle.stelle, orte) : fuelle(ui.vers, { stelle })))}"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#${stelle}">${mitZeichen(v.arabic)}</blockquote>${sinn ? `<p class="bedeutung">${esc(sinn)}</p>${noten.map((n) => `<p class="fussnote">${segen(n)}</p>`).join("")}` : ""}<p class="stelle">${x(fuelle(t.quelle.stelle, orte))}</p>${gruende.map((g) => `<p class="warum">${segen(z(g))}</p>`).join("")}<p class="quelle">${fuelle(esc(t.quelle.satz), { quelle: quelle(b.source, stelle) })}</p></section>`;
   };
@@ -65,15 +65,16 @@ function seiten(sp) {
   const anker = (e, inhalt) => `<a href="#${e.id}" data-gefuehl="${e.id}">${inhalt}</a>`;
   const ofl = (datei) => link(`/schrift/${datei}`, t.ofl);
   const sprachen = `<ul class="sprachen" aria-label="${attr(ui.sprachen)}">${SPRACHEN.map((q) => `<li>${q === sp ? `<span lang="${q.code}" aria-current="true">${q.name}</span>` : `<a href="${q.pfad}" lang="${q.code}" hreflang="${q.code}" dir="${q.dir}">${q.name}</a>`}</li>`).join("")}</ul>`;
-  const hand = { en: ["Bad Script", "OFL-BadScript.txt"], de: ["Bad Script", "OFL-BadScript.txt"], ar: ["Lateef (SIL)", "OFL-Lateef.txt"] }[sp.code], text = ar ? ["Amiri", "OFL-Amiri.txt"] : ["Rosarivo", "OFL-Rosarivo.txt"];
+  const hand = ar ? ["Lateef (SIL)", "OFL-Lateef.txt"] : ["Bad Script", "OFL-BadScript.txt"], text = ar ? ["Amiri", "OFL-Amiri.txt"] : ["Rosarivo", "OFL-Rosarivo.txt"];
+  const ausgabe = belege.meta[{ de: "german", pl: "polish", tr: "turkish" }[sp.code] ?? "english"], profil = ["en", "de", "ar"].includes(sp.code) ? sp.code : "en";
   const ueber = [...t.ueber.map(esc), ...(BODY_PLACES === "sabry" ? [esc(t.ueberOrte)] : []),
-    ...(SHOW_EVIDENCE ? t.ueberVerse.map((s) => fuelle(esc(s), { tanzil: link("https://tanzil.net", "Tanzil Project"), quranenc: link(belege.meta[{ de: "german" }[sp.code] ?? "english"].url, "QuranEnc.com"), version: belege.meta[{ de: "german" }[sp.code] ?? "english"].version, ofl: ofl("OFL-AmiriQuran.txt") })) : []),
-    ...t.ueberSchluss.map((s) => fuelle(esc(s), { hand: link(`/schrift/${hand[1]}`, hand[0]), text: link(`/schrift/${text[1]}`, text[0]), ofl: t.ofl, ahmad: link("https://profile.zoubicloud.com/" + sp.code, t.ahmad ?? "Ahmad Al Zoubi") }))];
-  const bis = (id) => t.zonen[id].tiefe.match(/[\d.,]+/g).at(-1);
+    ...(SHOW_EVIDENCE ? t.ueberVerse.map((s) => fuelle(esc(s), { tanzil: link("https://tanzil.net", "Tanzil Project"), quranenc: link(ausgabe.url, ausgabe.source), version: ausgabe.version, ofl: ofl("OFL-AmiriQuran.txt") })) : []),
+    ...t.ueberSchluss.map((s) => fuelle(esc(s), { hand: link(`/schrift/${hand[1]}`, hand[0]), text: link(`/schrift/${text[1]}`, text[0]), ofl: t.ofl, ahmad: link("https://profile.zoubicloud.com/" + profil, t.ahmad ?? "Ahmad Al Zoubi") }))];
+  const bis = (id) => t.zonen[id].tiefe.match(/\d[\d.,]*(?:\u00a0\d{3})*/g).at(-1);
   const zahl = new Intl.NumberFormat(sp.zahlen);
   const bloecke = {
     sprachlinks: [...SPRACHEN.map((q) => `  <link rel="alternate" hreflang="${q.code}" href="${WIRT}${q.pfad}">`), `  <link rel="alternate" hreflang="x-default" href="${WIRT}/">`].join("\n"),
-    schriften: (ar ? ["tiefenhand.woff2", "amiri.woff2"] : ["badscript.woff2", "rosarivo.woff2"]).map((f) => `  <link rel="preload" href="/schrift/${f}" as="font" type="font/woff2" crossorigin>`).join("\n"),
+    schriften: (ar ? ["tiefenhand.woff2", "amiri.woff2"] : ["badscript.woff2", "rosarivo.woff2", ...(sp.code === "pl" || sp.code === "tr" ? ["nachbarn.woff2"] : [])]).map((f) => `  <link rel="preload" href="/schrift/${f}" as="font" type="font/woff2" crossorigin>`).join("\n"),
     sprachen,
     tiefen: [["surface", ui.wasserlinie, `0 ${ar ? "م" : "m"}`], ["sunlight", "epi"], ["twilight", "meso"], ["midnight", "bathy"], ["abyss", "abysso"], ["trench", "roots"], ["floor", ui.challenger, `${bis("roots")} ${ar ? "م" : "m"}`], ["body", ui.wiederOben]]
       .map(([a, n, m]) => `      <li><a href="#${a}">${x(t.zonen[n]?.name ?? n)}${m || t.zonen[n] ? `<span>${x(m ?? fuelle(ui.bisTiefe, { n: bis(n) }))}</span>` : ""}</a></li>`).join("\n"),
@@ -114,8 +115,9 @@ ${SPRACHEN.map((sp) => `  <url><loc>${WIRT}${sp.pfad}</loc>${SPRACHEN.map((q) =>
 // ---------- Prüfen ----------
 /** Alle Texte einer Sprache als [Pfad, Text] */
 const blaetter = (o, pfad = "") => (typeof o === "string" ? [[pfad, o]] : Object.entries(o).flatMap(([k, v]) => blaetter(v, pfad ? `${pfad}.${k}` : k)));
-const zahlen = (s, code) => (s.replace(code === "de" ? /(?<=\d)\.(?=\d{3})/g : /(?<=\d),(?=\d{3})/g, "").replace(/(?<=\d),(?=\d)/g, ".").match(/\d+(?:\.\d+)?/g) ?? []).map(Number).sort((a, b) => a - b).join(" ");
-const EIGEN = { ar: ["ahmad", "tafsir", "suren", "ui.koerperDazu", "warum"], de: ["warum"], en: [] }; // was es nur in einer Sprache braucht
+const TAUSENDER = { de: /(?<=\d)\.(?=\d{3})/g, tr: /(?<=\d)\.(?=\d{3})/g, pl: /(?<=\d)\u00a0(?=\d{3})/g };
+const zahlen = (s, code) => (s.replace(TAUSENDER[code] ?? /(?<=\d),(?=\d{3})/g, "").replace(/(?<=\d),(?=\d)/g, ".").match(/\d+(?:\.\d+)?/g) ?? []).map(Number).sort((a, b) => a - b).join(" ");
+const EIGEN = { ar: ["ahmad", "tafsir", "suren", "ui.koerperDazu", "warum"], de: ["warum"], en: [], pl: ["tafsir", "warum"], tr: ["tafsir", "suren", "warum"] }; // was es nur in einer Sprache braucht
 const en = new Map(blaetter(T.en));
 for (const { code } of SPRACHEN) {
   const hier = new Map(blaetter(T[code]));
@@ -133,6 +135,8 @@ for (const f of belege.feelings) {
   if (!T.en.gefuehle[f.id]) fehlt.push(`${f.id} aus evidence.json gibt es nicht`);
   if (f.verse && mitZeichen(f.verse.arabic).replace(/<[^>]+>/g, "") !== f.verse.arabic) fehlt.push(`${f.id}: der Vers ist nicht mehr der von Tanzil`);
   if (f.verse && !f.verse.german) fehlt.push(`${f.id}: deutsche Bedeutung fehlt`);
+  if (f.verse && !f.verse.turkish) fehlt.push(`${f.id}: türkische Bedeutung fehlt`);
+  if (f.verse && !f.verse.polish && !f.verse.polishNote) fehlt.push(`${f.id}: polnische Bedeutung fehlt ohne Grund`);
 }
 // Tiefen der Abschnitte gegen die Zonen, Kurven des Tiefenmessers gegen die Angaben in sprache/en.js
 const feld = (s) => zahlen(s, "en").split(" ").map(Number), [html] = dateien.map(([, s]) => s);

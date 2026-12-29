@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="tr" dir="ltr" class="still">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Işık gidince geriye ne kalır? 24 duygudan bir okyanus</title>
+  <meta name="description" content="Tek bir damla sürüsünden doğan bir okyanus; su çizgisinden 10.935 m derine. Her duygu, suyun başka bir hareketi.">
+  <link rel="canonical" href="https://emotion.zoubicloud.com/tr/">
+  <link rel="alternate" hreflang="en" href="https://emotion.zoubicloud.com/">
+  <link rel="alternate" hreflang="de" href="https://emotion.zoubicloud.com/de/">
+  <link rel="alternate" hreflang="ar" href="https://emotion.zoubicloud.com/ar/">
+  <link rel="alternate" hreflang="pl" href="https://emotion.zoubicloud.com/pl/">
+  <link rel="alternate" hreflang="tr" href="https://emotion.zoubicloud.com/tr/">
+  <link rel="alternate" hreflang="x-default" href="https://emotion.zoubicloud.com/">
+  <meta name="theme-color" content="#0a3246">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://emotion.zoubicloud.com/tr/">
+  <meta property="og:title" content="Işık gidince geriye ne kalır?">
+  <meta property="og:description" content="Tek bir damla sürüsünden doğan bir okyanus. Her duygu, suyun başka bir hareketi.">
+  <meta property="og:image" content="https://emotion.zoubicloud.com/preview-tr.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Damlalardan oluşan bir ağaç, durgun bir denizin su çizgisinde duruyor; altında yansıması var.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/schrift/badscript.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/schrift/rosarivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/schrift/nachbarn.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Ohne WebGL2 oder JavaScript bleibt die Klasse "still": Standbilder und einfacher Lesefluss -->
+  <script>if (window.WebGL2RenderingContext) document.documentElement.className = "wasser hell";</script>
+  <link rel="stylesheet" href="/ozean.css">
+  <link rel="modulepreload" href="/js/wasser.js">
+  <link rel="modulepreload" href="/js/shader.js">
+  <link rel="modulepreload" href="/js/regie.js">
+  <link rel="modulepreload" href="/js/worte.js">
+  <script type="module" src="/js/seite.js"></script>
+</head>
+<body>
+  <a class="sprung" href="#sunlight">İçeriğe geç</a>
+  <canvas id="water" aria-hidden="true"></canvas>
+
+  <header id="top">
+    <button type="button" class="messer" popovertarget="depths">
+      <span class="nur-vorlesen">Derinlikleri aç. Şu an: </span><span id="depth">Su çizgisi</span>
+      <span id="readings">%100 ışık, 1 bar, 22 °C</span>
+    </button>
+    <div class="kopf-rechts">
+      <ul class="sprachen" aria-label="Dil"><li><a href="/" lang="en" hreflang="en" dir="ltr">English</a></li><li><a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch</a></li><li><a href="/ar/" lang="ar" hreflang="ar" dir="rtl">العربية</a></li><li><a href="/pl/" lang="pl" hreflang="pl" dir="ltr">Polski</a></li><li><span lang="tr" aria-current="true">Türkçe</span></li></ul>
+      <a href="#question">Duygular</a>
+      <button type="button" id="pause" hidden>Suyu durdur</button>
+    </div>
+  </header>
+
+  <nav popover id="depths" class="blatt" aria-label="Derinlikler">
+    <button type="button" class="blatt-zu" popovertarget="depths" popovertargetaction="hide">Kapat</button>
+    <ol>
+      <li><a href="#surface">Su çizgisi<span>0 m</span></a></li>
+      <li><a href="#sunlight">Güneş ışığı bölgesi<span>200 m’ye kadar</span></a></li>
+      <li><a href="#twilight">Alacakaranlık bölgesi<span>1.000 m’ye kadar</span></a></li>
+      <li><a href="#midnight">Gece yarısı bölgesi<span>4.000 m’ye kadar</span></a></li>
+      <li><a href="#abyss">Abisal düzlük<span>6.000 m’ye kadar</span></a></li>
+      <li><a href="#trench">Hadal bölge<span>10.935 m’ye kadar</span></a></li>
+      <li><a href="#floor">Challenger Çukuru<span>10.935 m</span></a></li>
+      <li><a href="#body">Yeniden yukarıda, senin içinde</a></li>
+    </ol>
+    <button type="button" class="wie-link" popovertarget="feelings">24 duygunun tamamı, metin olarak</button>
+    <ul class="sprachen" aria-label="Dil"><li><a href="/" lang="en" hreflang="en" dir="ltr">English</a></li><li><a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch</a></li><li><a href="/ar/" lang="ar" hreflang="ar" dir="rtl">العربية</a></li><li><a href="/pl/" lang="pl" hreflang="pl" dir="ltr">Polski</a></li><li><span lang="tr" aria-current="true">Türkçe</span></li></ul>
+  </nav>
+
+  <main>
+    <section id="surface" data-von="0" data-bis="18">
+      <div class="auftakt">
+        <h1 data-ruhig data-wort="0">Işık gidince geriye ne kalır?</h1>
+        <ul class="sprachen" aria-label="Dil"><li><a href="/" lang="en" hreflang="en" dir="ltr">English</a></li><li><a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch</a></li><li><a href="/ar/" lang="ar" hreflang="ar" dir="rtl">العربية</a></li><li><a href="/pl/" lang="pl" hreflang="pl" dir="ltr">Polski</a></li><li><span lang="tr" aria-current="true">Türkçe</span></li></ul>
+      </div>
+    </section>
+
+    <section id="sunlight" data-zone="epi" data-von="18" data-bis="200">
+      <p class="hinweis" data-ruhig>Elini suda gezdir.</p>
+      <div class="kapitel" data-ruhig>
+        <h2 data-wort="1">Hafiflik</h2>
+        <p data-wort="1">Burada her şey seni taşır. Işık, su, sen.</p>
+        <p class="fakt">Yaklaşık 10 m’den sonra kırmızının çoğu kaybolur. Dünya maviye döner.</p>
+        <button type="button" class="wie-link" popovertarget="about-epi">Güneş ışığı bölgesi hakkında</button>
+      </div>
+    </section>
+
+    <section id="twilight" data-zone="meso" data-von="200" data-bis="500">
+      <div class="kapitel" data-ruhig>
+        <h2 data-wort="6">Sükûnet</h2>
+        <p data-wort="6">Boş değil, yalnızca sessiz. İnsan ilk kez kendini duyar.</p>
+        <p class="fakt">200 m’ye güneş ışığının ancak %1 kadarı ulaşır.</p>
+        <button type="button" class="wie-link" popovertarget="about-meso">Alacakaranlık bölgesi hakkında</button>
+      </div>
+    </section>
+
+    <section id="question" data-zone="meso" data-von="500" data-bis="560" aria-labelledby="question-title">
+      <div class="frage-kopf" data-ruhig>
+        <h2 id="question-title" data-wort="20">Bugün içinde ne taşıyorsun?</h2>
+        <p>Bir duygu seç. Su cevap verir.</p>
+      </div>
+      <ul class="wahl" data-ruhig="0.4">
+<li><span class="wahl-tiefe">0–200 m</span><ul><li><a href="#lightness" data-gefuehl="lightness"><span class="w-name">Hafiflik</span></a></li><li><a href="#curiosity" data-gefuehl="curiosity"><span class="w-name">Merak</span></a></li><li><a href="#joy" data-gefuehl="joy"><span class="w-name">Sevinç</span></a></li><li><a href="#playfulness" data-gefuehl="playfulness"><span class="w-name">Neşe</span></a></li><li><a href="#excitement" data-gefuehl="excitement"><span class="w-name">Coşku</span></a></li></ul></li>
+<li><span class="wahl-tiefe">200–1.000 m</span><ul><li><a href="#stillness" data-gefuehl="stillness"><span class="w-name">Sükûnet</span></a></li><li><a href="#shame" data-gefuehl="shame"><span class="w-name">Utanç</span></a></li><li><a href="#melancholy" data-gefuehl="melancholy"><span class="w-name">Hüzün</span></a></li><li><a href="#longing" data-gefuehl="longing"><span class="w-name">Özlem</span></a></li><li><a href="#love" data-gefuehl="love"><span class="w-name">Sevgi</span></a></li><li><a href="#compassion" data-gefuehl="compassion"><span class="w-name">Şefkat</span></a></li><li><a href="#belonging" data-gefuehl="belonging"><span class="w-name">Aidiyet</span></a></li></ul></li>
+<li><span class="wahl-tiefe">1.000–4.000 m</span><ul><li><a href="#loneliness" data-gefuehl="loneliness"><span class="w-name">Yalnızlık</span></a></li><li><a href="#grief" data-gefuehl="grief"><span class="w-name">Keder</span></a></li><li><a href="#pain" data-gefuehl="pain"><span class="w-name">Acı</span></a></li><li><a href="#shock" data-gefuehl="shock"><span class="w-name">İrkilme</span></a></li><li><a href="#anxiety" data-gefuehl="anxiety"><span class="w-name">Kaygı</span></a></li><li><a href="#anger" data-gefuehl="anger"><span class="w-name">Öfke</span></a></li></ul></li>
+<li><span class="wahl-tiefe">4.000–6.000 m</span><ul><li><a href="#awe" data-gefuehl="awe"><span class="w-name">Huşu</span></a></li><li><a href="#wonder" data-gefuehl="wonder"><span class="w-name">Hayret</span></a></li><li><a href="#humility" data-gefuehl="humility"><span class="w-name">Tevazu</span></a></li><li><a href="#gratitude" data-gefuehl="gratitude"><span class="w-name">Şükran</span></a></li><li><a href="#trust" data-gefuehl="trust"><span class="w-name">Güven</span></a></li></ul></li>
+<li><span class="wahl-tiefe">6.000–10.935 m</span><ul><li><a href="#comfort" data-gefuehl="comfort"><span class="w-name">Teselli</span></a></li></ul></li>
+      </ul>
+    </section>
+
+    <section id="passage" data-zone="meso" data-von="560" data-bis="1000" aria-hidden="true"></section>
+
+    <section id="midnight" data-zone="bathy" data-von="1000" data-bis="4000">
+      <div class="kapitel" data-ruhig>
+        <h2 data-wort="13">Yalnızlık</h2>
+        <p data-wort="13">Burada görülmek isteyen, kendi ışığını yakmalı.</p>
+        <p class="fakt">Su sütununda gözlenen hayvanların yaklaşık %76’sı ışık üretebiliyor. <span class="nur-wasser">Elini oynat.</span></p>
+        <button type="button" class="wie-link" popovertarget="about-bathy">Gece yarısı bölgesi hakkında</button>
+      </div>
+    </section>
+
+    <section id="abyss" data-zone="abysso" data-von="4000" data-bis="6000">
+      <div class="kapitel" data-ruhig>
+        <h2 data-wort="19">Huşu</h2>
+        <p data-wort="19">Güneşe hiç ihtiyaç duymamış bir hayat.</p>
+        <p class="fakt">5.000 m’de her santimetrekareye yaklaşık 500 kg yük biner.</p>
+        <button type="button" class="wie-link" popovertarget="about-abysso">Abisal düzlük hakkında</button>
+      </div>
+    </section>
+
+    <section id="trench" data-zone="roots" data-von="6000" data-bis="10935">
+      <div class="kapitel" data-ruhig>
+        <h2 data-wort="24">Teselli</h2>
+        <p data-wort="24">Ağaç her şeyi bıraktı. Geriye kökleri kaldı.</p>
+        <button type="button" class="wie-link" popovertarget="about-roots">Okyanus çukurları hakkında</button>
+      </div>
+    </section>
+
+    <section id="floor" data-zone="roots" data-von="10935" data-bis="10935">
+      <div class="schluss">
+        <h2 data-ruhig data-wort="24">Burada artık hiçbir şey düşmez. Kalan, tutar.</h2>
+      </div>
+    </section>
+
+    <section id="ascent" data-zone="roots" data-von="10935" data-bis="60" aria-hidden="true"></section>
+
+    <section id="body" data-zone="epi" data-von="60" data-bis="30" aria-labelledby="body-title">
+      <div class="koerper-buehne">
+        <div class="koerper-kopf" data-ruhig>
+          <h2 id="body-title" data-wort="12">Aynı su, senin içinde.</h2>
+        </div>
+        <ul class="regionen" data-ruhig="0.05">
+<li data-region="face_neck"><h3><button type="button" aria-pressed="false">Yüz ve boyun</button></h3><p><a href="#curiosity" data-gefuehl="curiosity">Merak</a>, <a href="#shame" data-gefuehl="shame">Utanç</a></p></li>
+<li data-region="chest"><h3><button type="button" aria-pressed="false">Göğüs</button></h3><p><a href="#lightness" data-gefuehl="lightness">Hafiflik</a>, <a href="#excitement" data-gefuehl="excitement">Coşku</a>, <a href="#stillness" data-gefuehl="stillness">Sükûnet</a>, <a href="#longing" data-gefuehl="longing">Özlem</a>, <a href="#love" data-gefuehl="love">Sevgi</a>, <a href="#compassion" data-gefuehl="compassion">Şefkat</a>, <a href="#belonging" data-gefuehl="belonging">Aidiyet</a>, <a href="#loneliness" data-gefuehl="loneliness">Yalnızlık</a>, <a href="#pain" data-gefuehl="pain">Acı</a>, <a href="#shock" data-gefuehl="shock">İrkilme</a>, <a href="#anxiety" data-gefuehl="anxiety">Kaygı</a>, <a href="#anger" data-gefuehl="anger">Öfke</a>, <a href="#awe" data-gefuehl="awe">Huşu</a>, <a href="#wonder" data-gefuehl="wonder">Hayret</a>, <a href="#gratitude" data-gefuehl="gratitude">Şükran</a>, <a href="#trust" data-gefuehl="trust">Güven</a></p></li>
+<li data-region="abdomen"><h3><button type="button" aria-pressed="false">Karın</button></h3><p><a href="#joy" data-gefuehl="joy">Sevinç</a>, <a href="#playfulness" data-gefuehl="playfulness">Neşe</a>, <a href="#melancholy" data-gefuehl="melancholy">Hüzün</a>, <a href="#grief" data-gefuehl="grief">Keder</a>, <a href="#humility" data-gefuehl="humility">Tevazu</a>, <a href="#comfort" data-gefuehl="comfort">Teselli</a></p></li>
+        </ul>
+        <p class="anmerkung" data-ruhig>Bu şiirsel bir harita, tıbbi değil.</p>
+      </div>
+    </section>
+
+    <section id="end" data-zone="epi" data-von="30" data-bis="1">
+      <div class="abspann" data-ruhig>
+        <p>İlham kaynağı: Amin Sabry’nin Duygular Ağacı, Şeceretü’l-Meşâir.</p>
+        <p class="abspann-wege"><a href="#surface">Bir kez daha dal</a> <button type="button" class="wie-link" popovertarget="feelings">24 duygunun tamamı, metin olarak</button> <button type="button" class="wie-link" popovertarget="about">Bu sayfa hakkında</button></p>
+        <ul class="sprachen" aria-label="Dil"><li><a href="/" lang="en" hreflang="en" dir="ltr">English</a></li><li><a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch</a></li><li><a href="/ar/" lang="ar" hreflang="ar" dir="rtl">العربية</a></li><li><a href="/pl/" lang="pl" hreflang="pl" dir="ltr">Polski</a></li><li><span lang="tr" aria-current="true">Türkçe</span></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="answer" aria-labelledby="answer-name">
+    <div class="antwort-erst">
+      <h2 id="answer-name" data-ruhig tabindex="-1"></h2>
+      <div class="antwort-text" aria-live="polite">
+        <p id="answer-text" data-ruhig="0.12"></p>
+        <p class="klein" id="answer-place" data-ruhig="0.12"></p>
+        <p class="klein" id="answer-fact" data-ruhig="0.12"></p>
+        <p class="antwort-vers"><button type="button" class="wie-link" id="answer-verse" hidden></button></p>
+        <p class="antwort-wege"><button type="button" data-zu>Geri</button> <button type="button" data-weiter></button></p>
+      </div>
+    </div>
+    <div id="answer-evidence" data-ruhig="0" hidden>
+      <div></div>
+      <p class="antwort-wege"><button type="button" data-zu>Geri</button> <button type="button" data-weiter></button></p>
+    </div>
+  </dialog>
+
+<section popover id="about-epi" class="blatt" aria-labelledby="about-epi-title">
+<button type="button" class="blatt-zu" popovertarget="about-epi" popovertargetaction="hide">Kapat</button>
+<h2 id="about-epi-title">Epipelajik bölge, güneş ışığı bölgesi</h2><p>Okyanusun en üst katmanı, fotosenteze yetecek kadar ışık alır. Dünyadaki oksijenin yaklaşık yarısını burada fitoplankton üretir. Bu katman okyanus hacminin çok küçük bir parçasıdır; yine de bildiğimiz deniz hayvanlarının çoğu burada yaşar.</p><dl><div><dt>Işık</dt><dd>%100’den ~%1’e</dd></div><div><dt>Sıcaklık</dt><dd>enleme göre ~30 °C’ye kadar</dd></div><div><dt>Basınç</dt><dd>1–21 bar</dd></div></dl>
+<article><h3>Sardalya sürüsü</h3><p>Sürü, avcının aklını karıştırır: Birbirinin aynı binlerce beden arasında tek bir hedefe kilitlenmek zordur. Her balık, gözleri ve yanal çizgisiyle en yakın komşularını izler. Bir lider yoktur.</p><dl><div><dt>Derinlik</dt><dd>0 ile ~100 m arası</dd></div><div><dt>Strateji</dt><dd>kalabalıkta güven</dd></div></dl></article>
+<article><h3>Yeşil deniz kaplumbağası</h3><p>Chelonia mydas, beslenme alanlarıyla yuva kumsalları arasında binlerce kilometre yol alır ve yumurtlamak için çoğu kez kendi doğduğu kumsala döner. Yetişkinler daha çok deniz çayırı ve yosunla beslenir.</p><dl><div><dt>Derinlik</dt><dd>çoğunlukla 50 m’den sığ</dd></div><div><dt>Ömür</dt><dd>70 yılı aşabilir</dd></div></dl></article>
+<article><h3>Mercan resifi</h3><p>Resif kuran mercanlar, zooksantella denen alglerle ortak yaşar; algler fotosentezle onlara enerji sağlar. Işığa bu yüzden ihtiyaçları vardır. Resifler deniz tabanının %1’inden azını kaplar ama bütün deniz türlerinin yaklaşık dörtte birine yuva olur.</p><dl><div><dt>Derinlik</dt><dd>çoğunlukla 50 m’den sığ</dd></div><div><dt>Tehdit</dt><dd>su ısındıkça ağarma</dd></div></dl></article>
+</section>
+<section popover id="about-meso" class="blatt" aria-labelledby="about-meso-title">
+<button type="button" class="blatt-zu" popovertarget="about-meso" popovertargetaction="hide">Kapat</button>
+<h2 id="about-meso-title">Mezopelajik bölge, alacakaranlık bölgesi</h2><p>Işık fotosenteze yetmez ama görmeye yeter. Günlük büyük göç burada yaşanır: Milyarlarca hayvan gece beslenmek için yükselir, sabah yeniden derine iner. Birçoğu, aşağıdan bakınca gölgesi görünmesin diye karnını aydınlatır.</p><dl><div><dt>Işık</dt><dd>~%1’den 0’a</dd></div><div><dt>Sıcaklık</dt><dd>~4–15 °C</dd></div><div><dt>Basınç</dt><dd>21–101 bar</dd></div></dl>
+<article><h3>İspermeçet balinası</h3><p>Dişli balinaların en büyüğü, kalamar avlamak için sık sık 1.000 m’nin altına dalar; bir dalış bir saatten uzun sürebilir. Yolunu yankıyla bulur; çıkardığı tıklamalar hayvanlar dünyasının en gür seslerindendir.</p><dl><div><dt>Dalış derinliği</dt><dd>çoğu kez 400–1.200 m, bazen daha derin</dd></div><div><dt>Boy</dt><dd>~16 m’ye kadar (erkekler)</dd></div></dl></article>
+<article><h3>Sifonofor</h3><p>Tek bir hayvan değil, her biri ayrı bir işe yarayan bireylerin, yani zooitlerin kolonisidir. Kimi yüzer, kimi beslenir, kimi ürer. Bazı türlerin boyu 40 m’yi geçer; bu da onları dünyanın en uzun canlıları arasına sokar.</p><dl><div><dt>Derinlik</dt><dd>yüzeyden derin denize</dd></div><div><dt>Özelliği</dt><dd>“ben” yerine “biz”</dd></div></dl></article>
+<article><h3>Işıldak balıkları</h3><p>Dünyada sayısı en çok olan omurgalılardandır. Fotofor denen ışık organları her türde ayrı bir desen çizer. Gece beslenmek için yüzeye yaklaşır, böylece karbonu derine taşırlar.</p><dl><div><dt>Derinlik</dt><dd>gündüz ~300–1.500 m</dd></div><div><dt>Boy</dt><dd>çoğunlukla 2–15 cm</dd></div></dl></article>
+</section>
+<section popover id="about-bathy" class="blatt" aria-labelledby="about-bathy-title">
+<button type="button" class="blatt-zu" popovertarget="about-bathy" popovertargetaction="hide">Kapat</button>
+<h2 id="about-bathy-title">Batipelajik bölge, gece yarısı bölgesi</h2><p>Güneş ışığı artık yok. Tek ışık biyolüminesanstır; lusiferin ile lusiferazın tepkimesinden doğar. Kaliforniya açıklarında yapılan bir araştırma, su sütununda gözlenen hayvanların yaklaşık %76’sının ışık üretebildiğini gösterdi. Besin azdır; bu yüzden birçok hayvanın kocaman bir ağzı ve esneyen bir midesi vardır.</p><dl><div><dt>Işık</dt><dd>yalnızca biyolüminesans</dd></div><div><dt>Sıcaklık</dt><dd>~4 °C</dd></div><div><dt>Basınç</dt><dd>101–401 bar</dd></div></dl>
+<article><h3>Derin deniz fener balığı</h3><p>Dişi, ucu parlayan bir olta taşır; eska denen bu uçta ışığı ortak yaşayan bakteriler üretir. Bazı türlerde minicik erkek dişiyi ısırır ve bir daha ayrılmamak üzere onunla kaynaşır. Biyologlar buna cinsel asalaklık der.</p><dl><div><dt>Derinlik</dt><dd>çoğunlukla 1.000–4.000 m</dd></div><div><dt>Işık</dt><dd>bakterilerden ödünç</dd></div></dl></article>
+<article><h3>Atolla denizanası</h3><p>Saldırıya uğrayınca çanının çevresinde mavi ışık dalgaları döndürür; buna hırsız alarmı denir. Varsayıma göre bu ışık daha büyük bir avcıyı çeker, o da saldırganı yer.</p><dl><div><dt>Derinlik</dt><dd>~1.000–4.000 m</dd></div><div><dt>İşaret</dt><dd>dönen mavi ışık dalgaları</dd></div></dl></article>
+<article><h3>Vampir kalamar</h3><p>Vampyroteuthis infernalis ne vampirdir ne de gerçek bir kalamar; başlı başına, çok eski bir koldur. Tehlike anında mürekkep yerine parlayan bir salgı bulutu bırakır. Oksijenin az olduğu sularda yaşar ve sakin sakin deniz karıyla beslenir.</p><dl><div><dt>Derinlik</dt><dd>~600–1.200 m</dd></div><div><dt>Besin</dt><dd>deniz karı</dd></div></dl></article>
+<article><h3>Taraklı denizanası</h3><p>Taraklılar gerçek denizanası değildir; dünyanın en eski hayvan soylarından birine aittir. Kürek gibi kullandıkları plakalar ışığı kırıp gökkuşağı renklerinde parıldatır. Tehlike anında birçok tür mavi mavi yanıp söner. Beyinleri yoktur ama karmaşık, yaygın bir sinir sistemleri vardır.</p><dl><div><dt>Derinlik</dt><dd>0 ile ~3.000 m arası</dd></div><div><dt>Özelliği</dt><dd>ışık saçan en eski soylardan biri</dd></div></dl></article>
+</section>
+<section popover id="about-abysso" class="blatt" aria-labelledby="about-abysso-title">
+<button type="button" class="blatt-zu" popovertarget="about-abysso" popovertargetaction="hide">Kapat</button>
+<h2 id="about-abysso-title">Abisopelajik bölge, abisal düzlük</h2><p>Derin denizin uçsuz bucaksız düzlükleri gezegenin büyük bir bölümünü kaplar. Su donma noktasına yakındır; besin neredeyse yalnızca yukarıdan, deniz karı olarak gelir. Çoğu okyanus ortası sırtlarda bulunan hidrotermal bacalar ise birer vahadır: Orada hayat güneş ışığına değil, kemosenteze dayanır.</p><dl><div><dt>Işık</dt><dd>yok</dd></div><div><dt>Sıcaklık</dt><dd>~2–3 °C</dd></div><div><dt>Basınç</dt><dd>401–601 bar</dd></div></dl>
+<article><h3>Dumbo ahtapotu</h3><p>Grimpoteuthis cinsi bu lakabı, suda uçarcasına yüzmesini sağlayan kulak biçimli yüzgeçlerine borçlu. En derinde yaşayan ahtapotlardandır; yaklaşık 7.000 m’de bile görülmüştür.</p><dl><div><dt>Derinlik</dt><dd>~1.000–7.000 m</dd></div><div><dt>Boy</dt><dd>çoğunlukla 20–30 cm</dd></div></dl></article>
+<article><h3>Siyah baca</h3><p>Deniz suyu tabana sızar, magmayla ısınır ve mineral yüklü olarak yeniden fışkırır. Sıcaklığı yaklaşık 400 °C’yi bulur; yine de muazzam basınç yüzünden sıvı kalır. İçinde çözünmüş metal sülfürler çöker ve suyu siyaha boyar.</p><dl><div><dt>Su sıcaklığı</dt><dd>~400 °C’ye kadar</dd></div><div><dt>Keşif</dt><dd>1977 (Galápagos Yarığı, Alvin denizaltısı)</dd></div></dl></article>
+<article><h3>Dev tüp solucanı</h3><p>Riftia pachyptila 2 m’den uzun olabilir ama ne ağzı ne bağırsağı vardır. Bedenindeki bakteriler, bacalardan çıkan hidrojen sülfürü besine çevirir. Tüylerinin kırmızısı hemoglobinden gelir.</p><dl><div><dt>Boy</dt><dd>2 m’den uzun</dd></div><div><dt>Enerji</dt><dd>kemosentez</dd></div></dl></article>
+<article><h3>Derin deniz hıyarı</h3><p>Deniz hıyarları derin deniz tabanının hâkimidir; bazı abisal bölgelerde taban hayvanlarının %90’ını onlar oluşturur. Kimi türler yüzebilir. Kimileri tehdit altında iç organlarını dışarı atar, sonra hepsini yeniden oluşturur. Dışkıları, derin denizdeki besin döngüsünün önemli bir parçasıdır.</p><dl><div><dt>Derinlik</dt><dd>4.000–9.000 m</dd></div><div><dt>Taban faunasındaki payı</dt><dd>bazı bölgelerde %90’a kadar</dd></div></dl></article>
+</section>
+<section popover id="about-roots" class="blatt" aria-labelledby="about-roots-title">
+<button type="button" class="blatt-zu" popovertarget="about-roots" popovertargetaction="hide">Kapat</button>
+<h2 id="about-roots-title">Hadal bölge, okyanus çukurları</h2><p>Adını Hades’ten alır. Çukurlar, bir tektonik levhanın diğerinin altına daldığı yerde oluşur. Bilinen en derin nokta, Mariana Çukuru’ndaki Challenger Çukuru’dur: yaklaşık 10.935 m. Oraya ilk kez 1960’ta, Trieste ile Jacques Piccard ve Don Walsh indi.</p><dl><div><dt>Işık</dt><dd>yok</dd></div><div><dt>Sıcaklık</dt><dd>~1–4 °C</dd></div><div><dt>Basınç</dt><dd>~1.100 bara kadar</dd></div></dl>
+<article><h3>Mariana salyangoz balığı</h3><p>Pseudoliparis swirei, Mariana Çukuru’nda yaklaşık 7.000–8.000 m derinlikte yaşar. Bedeni jöle gibidir, iskeleti yalnızca kısmen kemikleşmiştir. Yaklaşık 8.200–8.400 m’nin altında balıklar için fizyolojik bir sınır olduğu düşünülüyor.</p><dl><div><dt>Derinlik</dt><dd>~6.900–8.000 m</dd></div><div><dt>Rekor</dt><dd>en derinde filme alınan balık, ~8.336 m (2022, bir salyangoz balığı)</dd></div></dl></article>
+<article><h3>Derin deniz amfipodu</h3><p>Hirondellea gigas, Challenger Çukuru’nun dibine kadar her yerde yaşar. Özel bir enzim sayesinde odunu, yani yukarıdan batan bitki kalıntılarını sindirebilir; kabuğunu da derin suyun aşındırıcı etkisine karşı alüminyumla korur.</p><dl><div><dt>Derinlik</dt><dd>~10.900 m’ye kadar</dd></div><div><dt>Boy</dt><dd>birkaç santimetre</dd></div></dl></article>
+</section>
+
+  <section popover id="about" class="blatt" aria-labelledby="about-title">
+    <button type="button" class="blatt-zu" popovertarget="about" popovertargetaction="hide">Kapat</button>
+    <h2 id="about-title">Bu sayfa hakkında</h2>
+    <p>Ağaç, hayvanlar ve su, senin tarayıcında o anda hesaplanıyor; hepsi tek bir damla sürüsünden. Ne fotoğraf var ne de başkasından alınmış bir model.</p>
+    <p>Bu tek bir ağaç. Kökleri dibe kadar iniyor; 24 duygunun her biri, kendi derinliğinde bu köklere tutunup kalmış bir yaprak.</p>
+    <p>Derinlikler yuvarlanmıştır. Işık, basınç ve sıcaklık, berrak deniz suyu için gerçeğe yakın değerlerdir. Bir duygunun ne kadar derinde olduğu, nasıl hareket ettiği ve bedenin neresinde yaşadığı ise şiirdir, tıp değil.</p>
+    <p>Duyguları bir ağaç gibi anlatma fikri Amin Sabry’ye ve onun Duygular Ağacı’na ait.</p>
+    <p>Bedendeki yerler, belirtildiği ölçüde Amin Sabry’nin haritasına dayanıyor. O, şefkati ağacın gövdesine koyuyor; burada göğüste duruyor.</p>
+    <p>Ayetler Kur’an’dandır. Bir ayetin bir duygunun yanında durması, altında yazan kaynağa dayanır: Amin Sabry’ye ya da klasik bir tefsire. Bu seçimi henüz bir âlim incelemedi; bu yüzden bazı ayetleri şimdilik göstermiyoruz. Suyun nasıl hareket ettiği ise bizim yorumumuzdur, bir kaynağı yoktur.</p>
+    <p>Arapça metin: <a href="https://tanzil.net">Tanzil Project</a>. Türkçe meal: Dr. Ali Özek ve diğerleri, <a href="https://quranenc.com/en/browse/turkish_shahin">QuranEnc.com</a>, sürüm 1.0.1. Ayetlerin yazı tipi: Amiri Quran, <a href="/schrift/OFL-AmiriQuran.txt">SIL Open Font License</a>.</p>
+    <p>Bu sayfa çerez kullanmaz, istatistik tutmaz ve başka sunuculardan hiçbir şey yüklemez.</p>
+    <p>El yazısı: <a href="/schrift/OFL-BadScript.txt">Bad Script</a>. Metin yazı tipi: <a href="/schrift/OFL-Rosarivo.txt">Rosarivo</a>. İkisi de SIL Open Font License ile lisanslıdır.</p>
+    <p>Hazırlayan: <a href="https://profile.zoubicloud.com/en">Ahmad Al Zoubi</a>.</p>
+  </section>
+
+  <section popover id="feelings" class="blatt" aria-labelledby="feelings-title">
+    <button type="button" class="blatt-zu" popovertarget="feelings" popovertargetaction="hide">Kapat</button>
+    <h2 id="feelings-title">24 duygunun tamamı</h2>
+<article id="lightness" data-zone="epi"><h3 class="g-name">Hafiflik</h3><p class="g-text">Tutmadan taşır seni.</p><p class="g-ort">Güneş ışığı bölgesi, 0–200 m. Su şöyle hareket eder: yumuşacık bir süzülüş.</p><p class="g-fakt">Dünyadaki oksijenin yaklaşık yarısını fitoplankton üretir.</p></article>
+<article id="curiosity" data-zone="epi"><h3 class="g-name">Merak</h3><p class="g-text">Yargıdan önceki ilk bakış.</p><p class="g-ort">Güneş ışığı bölgesi, 0–200 m. Su şöyle hareket eder: yaklaşıp durmak.</p></article>
+<article id="joy" data-zone="epi"><h3 class="g-name">Sevinç</h3><p class="g-text">Sebep aramayan ışık.</p><p class="g-ort">Güneş ışığı bölgesi, 0–200 m. Su şöyle hareket eder: yeniden ve yeniden açılmak.</p><section class="beleg" data-stelle="Kur’an 10:58"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#10:58">قُلْ بِفَضْلِ ٱللَّهِ وَبِرَحْمَتِهِۦ فَبِذَٰلِكَ فَلْيَفْرَحُوا۟ هُوَ خَيْرٌ مِّمَّا يَجْمَعُونَ</blockquote><p class="bedeutung">De ki: Ancak Allah’ın lütfu ve rahmetiyle, işte bunlarla sevinsinler. Bu, onların (dünya malı olarak) topladıklarından daha hayırlıdır.</p><p class="stelle">Kur’an, Yûnus suresi 10:58</p><p class="warum">Ayet, Allah’ın lütfuna ve rahmetine sevinmeye çağırıyor. Kastedilen, iman ve Kur’an sevincidir; her sevinç değil.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://quran.com/10:58/tafsirs/ar-tafsir-ibn-kathir">İbn Kesîr, Tefsîrü’l-Kur’âni’l-Azîm, 10:58 tefsiri</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="playfulness" data-zone="epi"><h3 class="g-name">Neşe</h3><p class="g-text">Sırf yüzmüş olmak için yüzmek.</p><p class="g-ort">Güneş ışığı bölgesi, 0–200 m. Su şöyle hareket eder: acelesiz halkalar.</p></article>
+<article id="excitement" data-zone="epi"><h3 class="g-name">Coşku</h3><p class="g-text">Seni yukarı çeken güç.</p><p class="g-ort">Güneş ışığı bölgesi, 0–200 m. Su şöyle hareket eder: yukarı ve dışarı akmak.</p><p class="g-fakt">Bir sürüde milyonlarca balık olabilir, yine de tek bir beden gibi hareket eder.</p></article>
+<article id="stillness" data-zone="meso"><h3 class="g-name">Sükûnet</h3><p class="g-text">Boşluk değil. Sessizlik.</p><p class="g-ort">Alacakaranlık bölgesi, 200–1.000 m. Su şöyle hareket eder: tek, yavaş bir nefes.</p><section class="beleg" data-stelle="Kur’an 48:4"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#48:4">هُوَ ٱلَّذِىٓ أَنزَلَ ٱلسَّكِينَةَ فِى قُلُوبِ ٱلْمُؤْمِنِينَ لِيَزْدَادُوٓا۟ إِيمَٰنًا مَّعَ <span class="halt">إِيمَٰنِهِمْ ۗ</span> وَلِلَّهِ جُنُودُ ٱلسَّمَٰوَٰتِ <span class="halt">وَٱلْأَرْضِ ۚ</span> وَكَانَ ٱللَّهُ عَلِيمًا حَكِيمًا</blockquote><p class="bedeutung">İmanlarına iman katmaları için, müminlerin kalplerine huzuru indiren O'dur. Göklerin ve yerin orduları Allah'ındır. Allah, her şeyi hakkıyla bilendir; hikmet sahibidir.</p><p class="stelle">Kur’an, Fetih suresi 48:4</p><p class="warum">Allah, müminlerin kalplerine huzur (sekîne) indiriyor. Bu bir iç huzurudur, susmak değil. Ayetin arka planında Hudeybiye var: anlaşmadan önceki gergin bir an.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://www.youtube.com/watch?v=sF5Eg7nmN50&amp;t=248s">Amin Sabry, 3 Haziran 2018 tarihli video, 0:4:08–0:4:29</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="shame" data-zone="meso"><h3 class="g-name">Utanç</h3><p class="g-text">Saklanmak isteyen yüz.</p><p class="g-ort">Alacakaranlık bölgesi, 200–1.000 m. Su şöyle hareket eder: yüzünü çevirmek.</p></article>
+<article id="melancholy" data-zone="meso"><h3 class="g-name">Hüzün</h3><p class="g-text">Geçip gitmiş bir şeyin hafif yankısı.</p><p class="g-ort">Alacakaranlık bölgesi, 200–1.000 m. Su şöyle hareket eder: aynı ağırlıkta, usulca batmak.</p><p class="g-fakt">Işıldak balıkları şafakta derine iner; sanki derinlik ışığını geri istiyordur.</p></article>
+<article id="longing" data-zone="meso"><h3 class="g-name">Özlem</h3><p class="g-text">Artık orada olmayan bir yere uzanan çizgi.</p><p class="g-ort">Alacakaranlık bölgesi, 200–1.000 m. Su şöyle hareket eder: uzun bir çekiliş.</p></article>
+<article id="love" data-zone="meso"><h3 class="g-name">Sevgi</h3><p class="g-text">Aynı yönü bulan iki akıntı.</p><p class="g-ort">Alacakaranlık bölgesi, 200–1.000 m. Su şöyle hareket eder: ortak bir yörünge.</p><section class="beleg" data-stelle="Kur’an 30:21"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#30:21">وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً <span class="halt">وَرَحْمَةً ۚ</span> إِنَّ فِى ذَٰلِكَ لَـَٔايَٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</blockquote><p class="bedeutung">Size, kendi nefsinizden, kendisiyle huzura kavuşabileceğiniz eşler yaratıp aranıza sevgi ve merhamet koyması da O'nun delillerindendir. Bunda, hiç şüphesiz düşünen kimseler için ibretler vardır.</p><p class="stelle">Kur’an, Rûm suresi 30:21</p><p class="warum">Allah eşlerin arasına sevgi ve merhamet koymuştur. İbn Kesîr, “meveddet” sözcüğünü sevgi olarak açıklar.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://quran.com/30:21/tafsirs/ar-tafsir-ibn-kathir">İbn Kesîr, Tefsîrü’l-Kur’âni’l-Azîm, 30:21 tefsiri</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="compassion" data-zone="meso"><h3 class="g-name">Şefkat</h3><p class="g-text">Bir şeyi düzeltmeye çalışmadan yanında olmak.</p><p class="g-ort">Alacakaranlık bölgesi, 200–1.000 m. Su şöyle hareket eder: sessizce adım uydurmak.</p><section class="beleg" data-stelle="Kur’an 3:159"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#3:159">فَبِمَا رَحْمَةٍ مِّنَ ٱللَّهِ لِنتَ <span class="halt">لَهُمْ ۖ</span> وَلَوْ كُنتَ فَظًّا غَلِيظَ ٱلْقَلْبِ لَٱنفَضُّوا۟ مِنْ <span class="halt">حَوْلِكَ ۖ</span> فَٱعْفُ عَنْهُمْ وَٱسْتَغْفِرْ لَهُمْ وَشَاوِرْهُمْ فِى <span class="halt">ٱلْأَمْرِ ۖ</span> فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى <span class="halt">ٱللَّهِ ۚ</span> إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُتَوَكِّلِينَ</blockquote><p class="bedeutung">O vakit Allah'tan bir rahmet ile onlara yumuşak davrandın! Şayet sen kaba, katı yürekli olsaydın, hiç şüphesiz, etrafından dağılıp giderlerdi. Şu halde onları affet; bağışlanmaları için dua et; iş hakkında onlara danış. Kararını verdiğin zaman da artık Allah’a dayanıp güven. Çünkü Allah, kendisine dayanıp güvenenleri sever.</p><p class="stelle">Kur’an, Âl-i İmrân suresi 3:159</p><p class="warum">Allah’ın rahmetiyle Peygamber, ashabına yumuşak davrandı; katı bir kalp onları dağıtırdı. Ayetteki sözcük rahmettir.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://www.youtube.com/watch?v=yGyuwuxWVLQ&amp;t=663s">Amin Sabry, 3 Kasım 2026 tarihli video, 0:11:03–0:12:07</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="belonging" data-zone="meso"><h3 class="g-name">Aidiyet</h3><p class="g-text">Birçok beden aynı şeyi hissettiğinde.</p><p class="g-ort">Alacakaranlık bölgesi, 200–1.000 m. Su şöyle hareket eder: aynı ritimde süzülmek.</p><section class="beleg" data-stelle="Kur’an 8:63"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#8:63">وَأَلَّفَ بَيْنَ <span class="halt">قُلُوبِهِمْ ۚ</span> لَوْ أَنفَقْتَ مَا فِى ٱلْأَرْضِ جَمِيعًا مَّآ أَلَّفْتَ بَيْنَ قُلُوبِهِمْ وَلَٰكِنَّ ٱللَّهَ أَلَّفَ <span class="halt">بَيْنَهُمْ ۚ</span> إِنَّهُۥ عَزِيزٌ حَكِيمٌ</blockquote><p class="bedeutung">Ve (Allah), onların kalplerini birleştirmiştir. Sen yeryüzünde bulunan her şeyi verseydin, yine onların gönüllerini birleştiremezdin, fakat Allah onların aralarını bulup kaynaştırdı. Çünkü O, mutlak galiptir , hikmet sahibidir .</p><p class="stelle">Kur’an, Enfâl suresi 8:63</p><p class="warum">Allah, yeryüzünün bütün servetinin birleştiremeyeceği kalpleri birleştirdi. Söz konusu olan, daha önce birbirine düşman olan Medine kabileleridir.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://quran.com/8:63/tafsirs/ar-tafsir-al-baghawi">Begavî, Meâlimü’t-Tenzîl, 8:63 tefsiri</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="loneliness" data-zone="bathy"><h3 class="g-name">Yalnızlık</h3><p class="g-text">Burada görülmek isteyen, kendi ışığını yakmalı.</p><p class="g-ort">Gece yarısı bölgesi, 1.000–4.000 m. Su şöyle hareket eder: yavaş yavaş uzaklaşmak.</p><section class="beleg" data-stelle="Kur’an 21:89"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#21:89">وَزَكَرِيَّآ إِذْ نَادَىٰ رَبَّهُۥ رَبِّ لَا تَذَرْنِى فَرْدًا وَأَنتَ خَيْرُ ٱلْوَٰرِثِينَ</blockquote><p class="bedeutung">Zekeriyya'yı da (an, ona da yardım etmiştik). Hani o, Rabbine şöyle niyaz etmişti: «Rabbim! Beni yalnız bırakma! Sen, vârislerin en hayırlısısın, (her şey sonunda senindir).»</p><p class="stelle">Kur’an, Enbiyâ suresi 21:89</p><p class="warum">Zekeriya, yalnız bırakılmamayı diliyor. Kastettiği, çocuksuz ve vârissiz kalmaktır.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://quran.com/21:89/tafsirs/ar-tafsir-al-baghawi">Begavî, Meâlimü’t-Tenzîl, 21:89 tefsiri</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="grief" data-zone="bathy"><h3 class="g-name">Keder</h3><p class="g-text">Bırakmak ve bunun istediği zaman.</p><p class="g-ort">Gece yarısı bölgesi, 1.000–4.000 m. Su şöyle hareket eder: batan bir ağırlık.</p><section class="beleg" data-stelle="Kur’an 12:86"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#12:86">قَالَ إِنَّمَآ أَشْكُوا۟ بَثِّى وَحُزْنِىٓ إِلَى ٱللَّهِ وَأَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ</blockquote><p class="bedeutung">(Ya'kub:) Ben sadece gam ve kederimi Allah'a arzediyorum. Ve ben sizin bilemeyeceğiniz şeyleri Allah tarafından (vahiy ile) biliyorum, dedi.</p><p class="stelle">Kur’an, Yûsuf suresi 12:86</p><p class="warum">Yakub kederini dile getiriyor ve onu yalnızca Allah’a arz ediyor.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://quran.com/12:86/tafsirs/ar-tafsir-al-baghawi">Begavî, Meâlimü’t-Tenzîl, 12:86 tefsiri</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="pain" data-zone="bathy"><h3 class="g-name">Acı</h3><p class="g-text">Unutamayan beden.</p><p class="g-ort">Gece yarısı bölgesi, 1.000–4.000 m. Su şöyle hareket eder: kasılma.</p><section class="beleg" data-stelle="Kur’an 21:83"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#21:83"><span class="halt">۞ وَأَيُّوبَ</span> إِذْ نَادَىٰ رَبَّهُۥٓ أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ</blockquote><p class="bedeutung">Eyyub'u da (an). Hani Rabbine: «Başıma bu dert geldi. Sen, merhametlilerin en merhametlisisin» diye niyaz etmişti (de ona da yardım etmiştik).</p><p class="stelle">Kur’an, Enbiyâ suresi 21:83</p><p class="warum">Eyüp, başına bir dert geldiğini söyleyerek yakarıyor. Müfessirler ağır bir hastalıktan ve kayıptan söz eder.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://quran.com/21:83/tafsirs/ar-tafseer-al-saddi">Sa‘dî, Teysîrü’l-Kerîmi’r-Rahmân, 21:83 tefsiri</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="shock" data-zone="bathy"><h3 class="g-name">İrkilme</h3><p class="g-text">Bir saniye; önce beden anlar.</p><p class="g-ort">Gece yarısı bölgesi, 1.000–4.000 m. Su şöyle hareket eder: ansızın dağılmak.</p><section class="beleg" data-stelle="Kur’an 11:74"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#11:74">فَلَمَّا ذَهَبَ عَنْ إِبْرَٰهِيمَ ٱلرَّوْعُ وَجَآءَتْهُ ٱلْبُشْرَىٰ يُجَٰدِلُنَا فِى قَوْمِ لُوطٍ</blockquote><p class="bedeutung">İbrahim'den korku gidip kendisine müjde gelince, Lût kavmi hakkında (adeta) bizimle mücadeleye başladı.</p><p class="stelle">Kur’an, Hûd suresi 11:74</p><p class="warum">İbrahim’in korkusu geçiyor. “Rav‘” sözcüğü tam da bu ani korkuyu anlatır.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://quran.com/11:74/tafsirs/ar-tafsir-al-tabari">Taberî, Câmiu’l-Beyân, 11:74 tefsiri</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="anxiety" data-zone="bathy"><h3 class="g-name">Kaygı</h3><p class="g-text">Kovalayan yokken bile kaçmaya hazır.</p><p class="g-ort">Gece yarısı bölgesi, 1.000–4.000 m. Su şöyle hareket eder: dört bir yana saçılmak.</p><section class="beleg" data-stelle="Kur’an 10:62"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#10:62">أَلَآ إِنَّ أَوْلِيَآءَ ٱللَّهِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ</blockquote><p class="bedeutung">Bilesiniz ki, Allah'ın dostlarına korku yoktur; onlar üzülmeyecekler de.</p><p class="stelle">Kur’an, Yûnus suresi 10:62</p><p class="warum">Allah’ın dostlarına korku yoktur, onlar üzülmeyecekler de. İbn Kesîr bunu kıyamet gününe bağlar. Ayet bir müjdedir; kaygı duyan insanlara bir sitem değil.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://www.youtube.com/watch?v=jOI82_LN9qA&amp;t=3967s">Amin Sabry, 18 Haziran 2025 tarihli video, 1:06:07–1:07:39</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="anger" data-zone="bathy"><h3 class="g-name">Öfke</h3><p class="g-text">Çıkış bulamayan enerji.</p><p class="g-ort">Gece yarısı bölgesi, 1.000–4.000 m. Su şöyle hareket eder: keskin dönüşler.</p><section class="beleg" data-stelle="Kur’an 42:37"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#42:37">وَٱلَّذِينَ يَجْتَنِبُونَ كَبَٰٓئِرَ ٱلْإِثْمِ وَٱلْفَوَٰحِشَ وَإِذَا مَا غَضِبُوا۟ هُمْ يَغْفِرُونَ</blockquote><p class="bedeutung">Onlar, büyük günahlardan ve hayasızlıktan kaçınırlar; kızdıkları zaman da kusurları bağışlarlar.</p><p class="stelle">Kur’an, Şûrâ suresi 42:37</p><p class="warum">Müminler öfkelendiklerinde bağışlar. Ayet öfkeyi doğal kabul eder ve onunla ne yaptıklarını över.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://quran.com/42:37/tafsirs/ar-tafsir-al-baghawi">Begavî, Meâlimü’t-Tenzîl, 42:37 tefsiri</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="awe" data-zone="abysso"><h3 class="g-name">Huşu</h3><p class="g-text">Güneşe hiç ihtiyaç duymamış bir hayat.</p><p class="g-ort">Abisal düzlük, 4.000–6.000 m. Su şöyle hareket eder: geniş bir duruş.</p><section class="beleg" data-stelle="Kur’an 23:2"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#23:2">ٱلَّذِينَ هُمْ فِى صَلَاتِهِمْ خَٰشِعُونَ</blockquote><p class="bedeutung">Onlar ki, namazlarında huşu içindedirler;</p><p class="stelle">Kur’an, Mü’minûn suresi 23:2</p><p class="warum">Müminler namazlarını huşu içinde kılar. İbn Kesîr’in aktardığına göre İbn Abbas bunu “korkan ve sakin duran” diye açıklar. Anlatılan namazdır, doğa karşısında duyulan hayranlık değil.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://www.youtube.com/watch?v=p4Z0uuQ2G2w&amp;t=753s">Amin Sabry, 24 Haziran 2021 tarihli video, 0:12:33–0:16:29</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="wonder" data-zone="abysso"><h3 class="g-name">Hayret</h3><p class="g-text">Bilinmeyenin artık bir ada ihtiyacı kalmadığında.</p><p class="g-ort">Abisal düzlük, 4.000–6.000 m. Su şöyle hareket eder: asılı kalmak.</p><p class="g-fakt">Dumbo ahtapotları 7.000 m’nin de altında görüldü; başka hiçbir ahtapot bu kadar derinde görülmedi.</p><section class="beleg" data-stelle="Kur’an 11:72"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#11:72">قَالَتْ يَٰوَيْلَتَىٰٓ ءَأَلِدُ وَأَنَا۠ عَجُوزٌ وَهَٰذَا بَعْلِى <span class="halt">شَيْخًا ۖ</span> إِنَّ هَٰذَا لَشَىْءٌ عَجِيبٌ</blockquote><p class="bedeutung">(İbrahim'in karısı:) Olacak şey değil! Ben bir kocakarı, bu kocam da bir ihtiyar iken çocuk mu doğuracağım? Bu gerçekten şaşılacak bir şey! dedi.</p><p class="stelle">Kur’an, Hûd suresi 11:72</p><p class="warum">İbrahim’in eşi, ileri yaşında çocuğu olacağını öğreniyor ve buna şaşılacak bir şey diyor.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://quran.com/11:72/tafsirs/ar-tafsir-ibn-kathir">İbn Kesîr, Tefsîrü’l-Kur’âni’l-Azîm, 11:72 tefsiri</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="humility" data-zone="abysso"><h3 class="g-name">Tevazu</h3><p class="g-text">Kaybolmadan küçülmek.</p><p class="g-ort">Abisal düzlük, 4.000–6.000 m. Su şöyle hareket eder: dibe inen benlik.</p><section class="beleg" data-stelle="Kur’an 25:63"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#25:63">وَعِبَادُ ٱلرَّحْمَٰنِ ٱلَّذِينَ يَمْشُونَ عَلَى ٱلْأَرْضِ هَوْنًا وَإِذَا خَاطَبَهُمُ ٱلْجَٰهِلُونَ قَالُوا۟ سَلَٰمًا</blockquote><p class="bedeutung">Rahmân'ın( has) kulları onlardır ki, yeryüzünde tevazu ile yürürler ve kendini bilmez kimseler onlara laf attığında (incitmeksizin) «Selam!» derler (geçerler);</p><p class="stelle">Kur’an, Furkân suresi 25:63</p><p class="warum">Rahmân’ın kulları yeryüzünde yumuşak adımlarla yürür. Begavî bunu, kibirden uzak bir tevazu olarak açıklar.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://quran.com/25:63/tafsirs/ar-tafsir-al-baghawi">Begavî, Meâlimü’t-Tenzîl, 25:63 tefsiri</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="gratitude" data-zone="abysso"><h3 class="g-name">Şükran</h3><p class="g-text">Karşılığı istenmeden verilenler için.</p><p class="g-ort">Abisal düzlük, 4.000–6.000 m. Su şöyle hareket eder: dibe usulca dokunmak.</p><section class="beleg" data-stelle="Kur’an 2:172"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#2:172">يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُلُوا۟ مِن طَيِّبَٰتِ مَا رَزَقْنَٰكُمْ وَٱشْكُرُوا۟ لِلَّهِ إِن كُنتُمْ إِيَّاهُ تَعْبُدُونَ</blockquote><p class="bedeutung">Ey iman edenler! Size verdiğimiz rızıkların temiz olanlarından yiyin, eğer siz yalnız Allah'a kulluk ediyorsanız O'na şükredin.</p><p class="stelle">Kur’an, Bakara suresi 2:172</p><p class="warum">Müminlerden temiz rızıklardan yemeleri ve Allah’a şükretmeleri isteniyor.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://www.youtube.com/watch?v=xtzoFIYlFGg&amp;t=2623s">Amin Sabry, 16 Ekim 2026 tarihli video, 0:43:43–0:48:29</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="trust" data-zone="abysso"><h3 class="g-name">Güven</h3><p class="g-text">Batarken yalnız olmamak.</p><p class="g-ort">Abisal düzlük, 4.000–6.000 m. Su şöyle hareket eder: birlikte taşımak.</p><section class="beleg" data-stelle="Kur’an 65:3"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#65:3">وَيَرْزُقْهُ مِنْ حَيْثُ لَا <span class="halt">يَحْتَسِبُ ۚ</span> وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ <span class="halt">حَسْبُهُۥٓ ۚ</span> إِنَّ ٱللَّهَ بَٰلِغُ <span class="halt">أَمْرِهِۦ ۚ</span> قَدْ جَعَلَ ٱللَّهُ لِكُلِّ شَىْءٍ قَدْرًا</blockquote><p class="bedeutung">Ve ona beklemediği yerden rızık verir. Kim Allah'a güvenirse O, ona yeter. Şüphesiz Allah, emrini yerine getirendir. Allah her şey için bir ölçü koymuştur.</p><p class="stelle">Kur’an, Talâk suresi 65:3</p><p class="warum">Kim Allah’a tevekkül ederse O, ona yeter. Anlatılan, Allah’a duyulan güvendir; insanların birbirine güveni değil. Ayet, boşanma hükümlerinin arasında yer alır.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://www.youtube.com/watch?v=xtzoFIYlFGg&amp;t=2368s">Amin Sabry, 16 Ekim 2026 tarihli video, 0:39:28–0:40:11</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+<article id="comfort" data-zone="roots"><h3 class="g-name">Teselli</h3><p class="g-text">Kalan, tutar.</p><p class="g-ort">Hadal bölge, 6.000–10.935 m. Su şöyle hareket eder: tutmak.</p><p class="g-fakt">1.000 barı aşan basınçta, Challenger Çukuru’nda bile amfipodlar ve foraminiferler yaşar.</p><section class="beleg" data-stelle="Kur’an 28:13"><blockquote class="vers" lang="ar" dir="rtl" cite="https://tanzil.net/#28:13">فَرَدَدْنَٰهُ إِلَىٰٓ أُمِّهِۦ كَىْ تَقَرَّ عَيْنُهَا وَلَا تَحْزَنَ وَلِتَعْلَمَ أَنَّ وَعْدَ ٱللَّهِ حَقٌّ وَلَٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ</blockquote><p class="bedeutung">Böylelikle biz onu, anasına, gözü aydın olsun, gam çekmesin ve Allah'ın vadinin gerçek olduğunu bilsin diye geri verdik. Fakat yine de pek çoğu (bunu) bilmezler.</p><p class="stelle">Kur’an, Kasas suresi 28:13</p><p class="warum">Musa, annesinin gözü aydın olsun ve üzülmesin diye ona geri veriliyor. Amin Sabry bu ayeti, Allah’ın duyguları gözettiğinin bir işareti olarak anar.</p><p class="quelle">Bu duyguyla eşleştirmenin kaynağı: <a href="https://www.youtube.com/watch?v=jOI82_LN9qA&amp;t=3196s">Amin Sabry, 18 Haziran 2025 tarihli video, 0:53:16–0:54:45</a>. Bu seçimi henüz bir âlim incelemedi.</p></section></article>
+  </section>
+  <script type="application/json" id="worte">{"zahlen":"tr-TR","m":"{n} m","wasserlinie":"Su çizgisi","halt":"Suyu durdur","haltKurz":"Durdur","weiter":"Bırak su aksın","weiterKurz":"Devam","naechstes":"Sıradaki: {name}","licht":"%{n} ışık","keinLicht":"ışık yok","druck":"{n} bar","grad":"{n} °C","kaumLicht":"%0,01’den az ışık"}</script>
+</body>
+</html>

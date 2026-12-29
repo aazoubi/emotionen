@@ -1,6 +1,8 @@
 @font-face { font-family: Rosarivo; src: url(schrift/rosarivo.woff2) format("woff2"); font-display: swap; }
 /* Buchstaben mit Strich und Punkt (Allāh, Shuʿayb), die Rosarivo nicht hat */
 @font-face { font-family: Sounding; src: url(schrift/sounding.woff2) format("woff2"); font-display: swap; unicode-range: U+0100-0101, U+012B, U+016B, U+02BE-02BF, U+1E0D, U+1E24-1E25, U+1E63, U+1E6C-1E6D, U+1E93; }
+/* Polnische und türkische Buchstaben, die Rosarivo nicht hat, aus seinen eigenen Umrissen gebaut */
+@font-face { font-family: Nachbarn; src: url(schrift/nachbarn.woff2) format("woff2"); font-display: swap; unicode-range: U+0104-0107, U+0118-0119, U+011E-011F, U+0130, U+015A-015B, U+015E-015F, U+0179-017C; }
 /* Die Handschrift der großen Worte: lateinisch Bad Script, arabisch ein leichtes Naskh (Auszug aus Lateef, umbenannt wegen der Lizenz) */
 @font-face { font-family: "Bad Script"; src: url(schrift/badscript.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Tiefenhand; src: url(schrift/tiefenhand.woff2) format("woff2"); font-display: swap; }
@@ -32,7 +34,7 @@
 :lang(ar) { --hand: Tiefenhand, Amiri, serif; --hoch: 1.2; }
 
 * { box-sizing: border-box; }
-html { background: var(--meso); color: var(--schrift); font: 400 1.1875rem/1.5 Rosarivo, Sounding, Georgia, serif; -webkit-text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: #5b7f8c transparent; }
+html { background: var(--meso); color: var(--schrift); font: 400 1.1875rem/1.5 Rosarivo, Nachbarn, Sounding, Georgia, serif; -webkit-text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: #5b7f8c transparent; }
 html.hell #top { color: var(--tinte); }
 html.antwortet { overflow: hidden; }
 html:lang(ar) { font: 400 1.36rem/1.7 Amiri, Rosarivo, serif; }
@@ -183,7 +185,7 @@ h1 { width: min-content; min-width: 5.1em; font-size: calc(clamp(3.2rem, 7.6vw, 
 #depths .wie-link { margin-top: 1.6rem; min-height: 44px; }
 
 /* ── Sprachen: leise, jede in ihrem eigenen Namen ─────────── */
-.sprachen { display: flex; gap: 1.5rem; font-size: 1.0625rem; }
+.sprachen { display: flex; gap: clamp(0.85rem, 3.4vw, 1.5rem); font-size: 1.0625rem; }
 :lang(ar) > body .sprachen { font-size: 0.95rem; }
 .sprachen li > * { display: inline-flex; align-items: center; min-height: 44px; }
 .sprachen [aria-current] { opacity: 0.72; }
@@ -216,6 +218,8 @@ h1 { width: min-content; min-width: 5.1em; font-size: calc(clamp(3.2rem, 7.6vw, 
   .kurz { display: inline; }
   .kopf-rechts .sprachen { display: none; }
   .auftakt .sprachen { display: flex; }
+  .sprachen, :lang(ar) > body .sprachen { flex-wrap: wrap; gap: 0 0.75rem; font-size: 0.94rem; }
+  :lang(ar) > body .sprachen { font-size: 0.82rem; }
   .auftakt { width: auto; max-width: none; right: var(--rand); top: 11svh; }
   h1 { font-size: calc(clamp(2.6rem, 11.6vw, 5.6rem) * var(--hoch)); }
   .kapitel { width: auto; margin-inline: var(--rand); }

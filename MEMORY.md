@@ -49,6 +49,8 @@ Emotionsprotokoll:
 - `AGENTS.md`-TODO „Kernemotion eintragen“ ist weiter offen (Ahmad).
 - Echte Geräte (iPhone, Android) noch nicht geprüft, nur Chromium und WebKit auf dem Mac.
 
+- Polnisch und Türkisch (29.12.2026) sind noch nicht muttersprachlich gegengelesen. Türkische Verse: Ali Özek (QuranEnc, wie Athar). Polnische: Buczacki 1858 (Wikisource, gemeinfrei, frei übersetzt, eigene Verszählung in `polishVerse`); wo er vom Sinn abweicht (48:4, 94:2), steht nur der arabische Vers.
+
 ## Veröffentlichen
 `werkzeug/bauen.sh`, dann `dist/` zu Cloudflare Pages. Mit den Kopfzeilen aus `_headers` geprüft (Chromium, WebKit): keine CSP-Meldung, keine Anfrage nach außen.
 Ein neues Inline-Skript in `index.html` bricht die CSP: `bauen.sh` nimmt nur den Hash des ersten.

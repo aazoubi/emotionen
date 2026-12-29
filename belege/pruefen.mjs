@@ -5,6 +5,8 @@
  *   Arabisch   zeichengenau gegen Tanzil (Uthmani), dazu die Buchstaben gegen quran.com
  *   Englisch   zeichengenau gegen QuranEnc (Saheeh International) mit Fußnoten und Version
  *   Deutsch    ebenso (Bubenheim und Elias, dieselbe Ausgabe wie bei Athar)
+ *   Türkisch   ebenso (Ali Özek und andere, dieselbe Ausgabe wie bei Athar)
+ *   Polnisch   Buchstabe für Buchstabe gegen die polnische Wikisource (Buczacki 1858); leer nur mit Begründung
  *   Auszüge    müssen wörtlich im ganzen Vers stehen
  *   Tafsir     das Zitat muss im Kommentar zu genau diesem Vers stehen
  *   Adressen   müssen antworten
@@ -45,14 +47,18 @@ for (const zeile of (await (await hole(TANZIL)).text()).split("\n")) {
 pruefe(tanzil.size === 6236, `Tanzil: ${tanzil.size} statt 6236 Verse`);
 
 const ausgaben = (await json("https://quranenc.com/api/v1/translations/list")).translations;
-for (const q of [meta.english, meta.german]) {
+for (const q of [meta.english, meta.german, meta.turkish]) {
   const ausgabe = ausgaben.find((t) => t.key === q.key);
   pruefe(ausgabe?.version === q.version, `QuranEnc ${q.key}: Version ${ausgabe?.version}, hier steht ${q.version}`);
 }
 
+const nurBuchstaben = (s) => s.replace(/[^\p{L}]/gu, "");
+const buczacki = nurBuchstaben((await json(`https://pl.wikisource.org/w/api.php?${new URLSearchParams({ action: "parse", format: "json", formatversion: "2", prop: "text", page: "Koran (tłum. Buczacki, 1858)/całość" })}`)).parse.text
+  .replace(/<sup[^>]*class="reference"[\s\S]*?<\/sup>/g, "").replace(/<span class="n0kh"[\s\S]*?<\/span>/g, "").replace(/<[^>]+>|&#?\w+;/g, " "));
+
 pruefe(feelings.length === 24 && new Set(feelings.map((f) => f.id)).size === 24, "Es müssen 24 verschiedene Gefühle sein");
 
-const adressen = new Set([meta.arabic.url, meta.arabic.licence, meta.english.url, meta.german.url]);
+const adressen = new Set([meta.arabic.url, meta.arabic.licence, meta.english.url, meta.german.url, meta.turkish.url, meta.polish.url]);
 for (const f of feelings) {
   if (f.sabry.place) adressen.add(f.sabry.place.url);
   if (!f.verse) {
@@ -74,6 +80,11 @@ for (const f of feelings) {
   const de = (await json(`https://quranenc.com/api/v1/translation/aya/${meta.german.key}/${v.surah}/${v.ayah}`)).result;
   pruefe(v.german === de.translation, `${name}: Deutsch weicht von QuranEnc ab`);
   pruefe((v.germanFootnotes ?? "") === (de.footnotes ?? ""), `${name}: deutsche Fußnoten weichen von QuranEnc ab`);
+
+  const tr = (await json(`https://quranenc.com/api/v1/translation/aya/${meta.turkish.key}/${v.surah}/${v.ayah}`)).result;
+  pruefe(v.turkish === tr.translation, `${name}: Türkisch weicht von QuranEnc ab`);
+  pruefe((v.turkishFootnotes ?? "") === (tr.footnotes ?? ""), `${name}: türkische Fußnoten weichen von QuranEnc ab`);
+  pruefe(v.polish ? buczacki.includes(nurBuchstaben(v.polish)) : v.polishNote, `${name}: Polnisch steht so nicht bei Buczacki`);
 
   if (v.excerpt) pruefe(v.arabic.includes(v.excerpt.arabic) && v.english.includes(v.excerpt.english), `${name}: Auszug steht nicht wörtlich im Vers`);
   pruefe(f.why && f.context && ["high", "medium", "low"].includes(f.confidence), `${name}: why, context oder confidence fehlt`);
@@ -98,4 +109,4 @@ if (fehler) {
   console.error(`\n${fehler} Fehler`);
   process.exit(1);
 }
-console.log(`✓ ${feelings.filter((f) => f.verse).length} Verse stimmen mit Tanzil, quran.com und QuranEnc (Englisch ${meta.english.version}, Deutsch ${meta.german.version}) überein, ${adressen.size} Adressen antworten`);
+console.log(`✓ ${feelings.filter((f) => f.verse).length} Verse stimmen mit Tanzil, quran.com und QuranEnc (Englisch ${meta.english.version}, Deutsch ${meta.german.version}, Türkisch ${meta.turkish.version}) und Buczacki überein, ${adressen.size} Adressen antworten`);

@@ -1,5 +1,5 @@
-/* Aufbau der Seite, für alle Sprachen gleich. Die Texte stehen in sprache/en.js, de.js und ar.js, die Verse in belege/evidence.json.
-   Nach einer Änderung `node werkzeug/inhalt.mjs` laufen lassen, es schreibt index.html, de/index.html und ar/index.html. */
+/* Aufbau der Seite, für alle Sprachen gleich. Die Texte stehen in sprache/<code>.js, die Verse in belege/evidence.json.
+   Nach einer Änderung `node werkzeug/inhalt.mjs` laufen lassen, es schreibt die Seiten aller Sprachen. */
 
 /** Verse aus belege/evidence.json neben den Gefühlen (Ahmad, 23.12.2026). Einträge mit review: "pending" bleiben verborgen.
     false: kein Vers auf keiner Seite, und bauen.sh lässt die Koranschrift weg. */
@@ -12,6 +12,8 @@ export const SPRACHEN = [
   { code: "en", pfad: "/", dir: "ltr", zahlen: "en-US", tag: "en-GB", og: "en_US", name: "English" },
   { code: "de", pfad: "/de/", dir: "ltr", zahlen: "de-DE", tag: "de-DE", og: "de_DE", name: "Deutsch" },
   { code: "ar", pfad: "/ar/", dir: "rtl", zahlen: "ar-EG", tag: "ar-EG", og: "ar_AR", name: "العربية" },
+  { code: "pl", pfad: "/pl/", dir: "ltr", zahlen: "pl-PL", tag: "pl-PL", og: "pl_PL", name: "Polski" },
+  { code: "tr", pfad: "/tr/", dir: "ltr", zahlen: "tr-TR", tag: "tr-TR", og: "tr_TR", name: "Türkçe" },
 ];
 
 /** Von oben nach unten. Genau ein Gefühl trägt jede Zone (AGENTS.md › Nordstern): das Kapitel. */

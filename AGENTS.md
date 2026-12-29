@@ -4,15 +4,15 @@
 **Zuerst lesen:** `MEMORY.md` – aktueller Arbeitsstand, Entscheidungen und nächste Schritte. Nach jeder Session aktualisieren.
 
 **Projekt:** "What stays when the light goes?", https://emotion.zoubicloud.com. Ein Ozean aus einem einzigen Schwarm von Tropfen, von der Wasserlinie bis ins Challenger-Tief (10.935 m). Gefühle sind Zustände des Wassers.
-**Sprache:** Drei Sprachen: `/` Englisch, `/de/`, `/ar/`. Alles Sichtbare (auch `alt`, `aria`, Titel) steht in der Sprache der Seite, Ankernamen überall englisch. Neue arabische Zeilen liest Ahmad gegen. Code, Kommentare, Commits und Notizen sind deutsch.
+**Sprache:** Fünf Sprachen: `/` Englisch, `/de/`, `/ar/`, `/pl/`, `/tr/`. Jede ist aus dem Sinn geschrieben, nicht Wort für Wort übersetzt. Alles Sichtbare (auch `alt`, `aria`, Titel) steht in der Sprache der Seite, Ankernamen überall englisch. Neue arabische Zeilen liest Ahmad gegen. Code, Kommentare, Commits und Notizen sind deutsch.
 **Stack (fix):** Vanilla HTML/CSS/JS (ES-Module), WebGL2 ohne Bibliothek, kein Build, kein Framework, keine Abhängigkeiten.
 **Start:** `python3 -m http.server 8765` → http://localhost:8765
 
 | Datei | Inhalt |
 |---|---|
-| `sprache/en.js`, `de.js`, `ar.js` | Alle Texte, eine Quelle je Sprache; werden zur Laufzeit nicht geladen |
+| `sprache/en.js`, `de.js`, `ar.js`, `pl.js`, `tr.js` | Alle Texte, eine Quelle je Sprache; werden zur Laufzeit nicht geladen |
 | `data.js` | Aufbau: Sprachen, Zonen, Tiere, 24 Gefühle mit Zone und Körperregion, Schalter |
-| `werkzeug/vorlage.html`, `vorlage-404.html` | Gerüst der Seiten. `index.html`, `404.html`, `de/`, `ar/` und `sitemap.xml` schreibt `werkzeug/inhalt.mjs`, nie von Hand ändern. `data-wort` = großes Wort aus Tropfen, `data-von`/`data-bis` = Tiefe je Abschnitt, `data-ruhig` = Text, vor dem das Wasser zurücktritt |
+| `werkzeug/vorlage.html`, `vorlage-404.html` | Gerüst der Seiten. `index.html`, `404.html`, `de/`, `ar/`, `pl/`, `tr/` und `sitemap.xml` schreibt `werkzeug/inhalt.mjs`, nie von Hand ändern. `data-wort` = großes Wort aus Tropfen, `data-von`/`data-bis` = Tiefe je Abschnitt, `data-ruhig` = Text, vor dem das Wasser zurücktritt |
 | `ozean.css` | Zonenfarben als Variablen, Satz, eigene Aufteilung für Telefon hoch und quer, Fassung ohne WebGL (`.still`) |
 | `js/seite.js` | Verbindet Scrollstand, Hand, Gefühlswahl und Tiefenmesser mit dem Wasser; Standbilder bei reduzierter Bewegung |
 | `js/regie.js` | Dramaturgie: welche Form wann, wo und wie groß; Kamera; Licht, Druck, Temperatur |
