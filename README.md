@@ -13,5 +13,5 @@ Dann http://localhost:8765 öffnen. Regeln & Dateien: siehe `AGENTS.md`. Foto-Va
 <!-- profile:begin (automatisch gepflegt von profile-sync, nicht von Hand ändern) -->
 ---
 
-Built by [Ahmad Al Zoubi](https://profile.zoubicloud.com) · Platform, backend and cloud architect · [LinkedIn](https://linkedin.com/in/ahmad-al-zoubi-ai) · [GitHub](https://github.com/aazoubi)
+Built by [Ahmad Al Zoubi](https://profile.zoubicloud.com) · Platform, backend and cloud developer · [LinkedIn](https://linkedin.com/in/ahmad-al-zoubi-ai) · [GitHub](https://github.com/aazoubi)
 <!-- profile:end -->
