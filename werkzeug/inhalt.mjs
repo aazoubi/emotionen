@@ -4,6 +4,7 @@
    node werkzeug/inhalt.mjs --pruefen  meldet Abweichungen, Lücken in einer Sprache und Zahlen, die nicht übereinstimmen */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { BODY_PLACES, GEFUEHLE as LISTE, SHOW_EVIDENCE, SPRACHEN, TIERE, ZONEN } from "../data.js";
+import { KARTE, KARTE_SPRACHEN } from "../karte.js";
 import { druck, licht, temperatur } from "../js/regie.js";
 import { GEFUEHLE } from "../js/shader.js";
 
@@ -13,6 +14,7 @@ const T = Object.fromEntries(await Promise.all(SPRACHEN.map(async ({ code }) => 
 const belege = JSON.parse(lies("belege/evidence.json"));
 const beleg = Object.fromEntries(belege.feelings.map((f) => [f.id, f]));
 const fehlt = [];
+const NAMEN = Object.values(KARTE).flat(), BAUM = "https://www.aminsabry.net/%d8%b4%d8%ac%d8%b1%d8%a9-%d8%a7%d9%84%d9%85%d8%b4%d8%a7%d8%b9%d8%b1/";
 
 // Seine Karte kennt mehr Orte als unsere drei; der Stamm liegt zwischen Bauch und Brust und zählt hier zur Brust
 const ORTE = { face: "face_neck", chest: "chest", trunk: "chest", belly: "abdomen" };
@@ -82,6 +84,12 @@ function seiten(sp) {
     schluss: `        <h2 data-ruhig data-wort="24">${x(ui.schluss.join(" "))}</h2>`,
     koerperDazu: ui.koerperDazu ? `          <p>${x(ui.koerperDazu)}</p>` : "",
     wahl: ZONEN.map((q) => `<li><span class="wahl-tiefe">${x(t.zonen[q.id].tiefe)}</span><ul>${LISTE.filter((e) => e.zone === q.id).map((e) => `<li>${anker(e, `<span class="w-name">${x(t.gefuehle[e.id].name)}</span>`)}</li>`).join("")}</ul></li>`).join("\n"),
+    karteKnopf: x(fuelle(ui.karte, { n: String(NAMEN.length) })),
+    // Heißt ein Name wie eines der 24 Gefühle, führt er zu diesem selbst, mit Satz und Vers
+    karte: `    <h2 id="names-title">${x(fuelle(ui.karteTitel, { n: String(NAMEN.length) }))}</h2>
+    <p>${fuelle(esc(ui.karteDazu), { quelle: link(BAUM, ui.karteQuelle) })}</p>
+${Object.entries(KARTE).map(([r, namen]) => `    <h3>${x(t.regionen[r])}</h3>
+    <ul class="namen">${namen.map((n) => { const name = n[2 + KARTE_SPRACHEN.indexOf(sp.code)]; return `<li><a href="#${n[1]}" data-gefuehl="${n[1]}"${name === t.gefuehle[n[1]].name ? "" : ` data-ort="${attr(t.regionen[r])}"`}>${esc(name)}</a></li>`; }).join("")}</ul>`).join("\n")}`,
     regionen: Object.entries(t.regionen).map(([r, name]) => `<li data-region="${r}"><h3><button type="button" aria-pressed="false">${x(name)}</button></h3><p>${LISTE.filter((e) => region(e) === r).map((e) => anker(e, x(t.gefuehle[e.id].name))).join(ar ? "، " : ", ")}</p></li>`).join("\n"),
     zonen: ZONEN.map(({ id }) => {
       const q = t.zonen[id];
@@ -96,7 +104,7 @@ ${Object.keys(TIERE).filter((k) => TIERE[k] === id).map((k) => `<article><h3>${x
       const g = t.gefuehle[e.id], q = t.zonen[e.zone];
       return `<article id="${e.id}" data-zone="${e.zone}"><h3 class="g-name">${x(g.name)}</h3><p class="g-text">${x(g.satz)}</p><p class="g-ort">${x(`${fuelle(ui.ort, { zone: q.name, tiefe: q.tiefe })} ${fuelle(ui.bewegung, { b: g.bewegung })}`)}</p>${g.meer ? `<p class="g-fakt">${x(g.meer)}</p>` : ""}${vers(e.id)}</article>`;
     }).join("\n"),
-    worte: JSON.stringify({ zahlen: sp.zahlen, m: `{n} ${ar ? "م" : "m"}`, ...Object.fromEntries(["wasserlinie", "halt", "haltKurz", "weiter", "weiterKurz", "naechstes", "licht", "keinLicht", "druck", "grad"].map((k) => [k, ui[k]])), kaumLicht: z(ui.kaumLicht) }).replace(/</g, "\\u003c"),
+    worte: JSON.stringify({ zahlen: sp.zahlen, m: `{n} ${ar ? "م" : "m"}`, ...Object.fromEntries(["wasserlinie", "halt", "haltKurz", "weiter", "weiterKurz", "naechstes", "licht", "keinLicht", "druck", "grad", "karteWie"].map((k) => [k, ui[k]])), kaumLicht: z(ui.kaumLicht) }).replace(/</g, "\\u003c"),
   };
   const komma = ar ? "، " : ", ";
   const einfach = { ...sp, adresse: WIRT + sp.pfad, bild: `${WIRT}/preview${sp.code === "en" ? "" : `-${sp.code}`}.jpg`, startwerte: [fuelle(ui.licht, { n: zahl.format(100) }), fuelle(ui.druck, { n: zahl.format(1) }), fuelle(ui.grad, { n: zahl.format(22) })].join(komma) };
@@ -132,6 +140,8 @@ for (const { code } of SPRACHEN) {
   if (code !== "en") for (const f of belege.feelings) if (f.verse && !T[code].warum[f.id]) fehlt.push(`${code}: warum.${f.id} fehlt`);
 }
 if (LISTE.map((e) => e.id).join() !== GEFUEHLE.join()) fehlt.push("Reihenfolge der Gefühle in data.js und js/shader.js ist verschieden");
+for (const n of NAMEN) if (!GEFUEHLE.includes(n[1]) || n.length !== 2 + KARTE_SPRACHEN.length || n.some((s) => !s)) fehlt.push(`karte.js: ${n[0]} ist unvollständig`);
+if (new Set(NAMEN.map((n) => n[0])).size !== NAMEN.length) fehlt.push("karte.js: ein Name steht doppelt");
 for (const f of belege.feelings) {
   if (!T.en.gefuehle[f.id]) fehlt.push(`${f.id} aus evidence.json gibt es nicht`);
   if (f.verse && mitZeichen(f.verse.arabic).replace(/<[^>]+>/g, "") !== f.verse.arabic) fehlt.push(`${f.id}: der Vers ist nicht mehr der von Tanzil`);

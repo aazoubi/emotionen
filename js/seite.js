@@ -54,24 +54,29 @@ function start() {
   const wahl = { m: 0, zone: "", tiefe: 0, von: 0, seit: 0, strang: [0, 0, 0] };
   const amStrang = () => [z.strangWeg, z.strangAt[0], z.strangAt[1]];
   plan.setzeZonen(GEFUEHLE.map((id) => document.getElementById(id).dataset.zone));
-  let zurueckZu = null;
+  let zurueckZu = null, danach = null;
   const name = feder.kennen($("#answer-name"), 0), satz = feder.kennen($("#answer-text"), 0);
   /** Das Gefühl geht, wie es ist. Steht ein Vers im Bild, geht es still: kein Tropfen darf in ihn hineinfallen. */
   const gehe = (eile = 0) => { for (const w of [name, satz]) if (z.leise > 0.01 || still) feder.leere(w); else feder.loese(w, wahl.m, zeiger, eile); };
-  const oeffne = (id) => {
+  const namen = $$("#names a[data-gefuehl]");
+  /** aus: ein Name aus der Karte (karte.js). Er borgt sich nur die Bewegung, Satz und Vers gehören dem Gefühl selbst. */
+  const oeffne = (id, aus = null) => {
+    const geborgt = aus?.dataset.ort;
     const text = document.getElementById(id), i = GEFUEHLE.indexOf(id);
     if (!text || i < 0) return;
     const war = antwort.open;
     if (war) gehe(1); else if (!still) for (const w of kapitel) feder.loese(w, i + 1, zeiger);
-    schriftzug(name.el, $(".g-name", text).textContent);
-    $("#answer-place").textContent = $(".g-ort", text).textContent;
-    schriftzug(satz.el, $(".g-text", text).textContent);
-    const fakt = $(".g-fakt", text);
+    const selbst = $(".g-name", text).textContent;
+    schriftzug(name.el, geborgt ? aus.textContent : selbst);
+    $("#answer-place").textContent = (geborgt ? `${geborgt}. ` : "") + $(".g-ort", text).textContent;
+    schriftzug(satz.el, geborgt ? W.karteWie.replace("{name}", selbst) : $(".g-text", text).textContent);
+    const fakt = geborgt ? null : $(".g-fakt", text);
     $("#answer-fact").textContent = fakt?.textContent ?? "";
     $("#answer-fact").hidden = !fakt;
     const next = GEFUEHLE[(i + 1) % GEFUEHLE.length];
-    for (const w of $$("[data-weiter]", antwort)) { w.textContent = W.naechstes.replace("{name}", $(".g-name", document.getElementById(next)).textContent); w.dataset.weiter = next; }
-    const vers = $(".beleg", text);
+    danach = aus ? namen[(namen.indexOf(aus) + 1) % namen.length] : null;
+    for (const w of $$("[data-weiter]", antwort)) { w.textContent = W.naechstes.replace("{name}", (danach ?? $(".g-name", document.getElementById(next))).textContent); w.dataset.weiter = danach?.dataset.gefuehl ?? next; }
+    const vers = geborgt ? null : $(".beleg", text);
     beleg.hidden = zumVers.hidden = !vers;
     beleg.firstElementChild.replaceChildren(...(vers ? [vers.cloneNode(true)] : []));
     if (vers) zumVers.textContent = vers.dataset.stelle;
@@ -94,7 +99,7 @@ function start() {
   antwort.addEventListener("close", zu);
   antwort.addEventListener("click", (e) => {
     const w = e.target.closest("[data-weiter]");
-    if (w) oeffne(w.dataset.weiter); else if (e.target.closest("[data-zu]")) { gehe(); antwort.close(); }
+    if (w) oeffne(w.dataset.weiter, danach); else if (e.target.closest("[data-zu]")) { gehe(); antwort.close(); }
   });
   antwort.addEventListener("cancel", () => gehe());
   antwort.addEventListener("scroll", () => { if (still && gezeichnet) { texteLesen(); see.bild(z); } }, { passive: true });
@@ -105,7 +110,7 @@ function start() {
     if (!a) return;
     e.preventDefault();
     a.closest("[popover]")?.hidePopover();
-    oeffne(a.dataset.gefuehl);
+    oeffne(a.dataset.gefuehl, a.closest("#names") && a);
   });
 
   // ---------- Körper: Gesicht, Brust, Bauch ----------

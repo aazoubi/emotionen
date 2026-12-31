@@ -12,6 +12,7 @@
 |---|---|
 | `sprache/en.js`, `de.js`, `ar.js`, `pl.js`, `tr.js` | Alle Texte, eine Quelle je Sprache; werden zur Laufzeit nicht geladen |
 | `data.js` | Aufbau: Sprachen, Zonen, Tiere, 24 Gefühle mit Zone und Körperregion, Schalter |
+| `karte.js` | 133 Namen aus Amin Sabrys Karte, aus Athar übernommen, je mit einer der 24 Bewegungen. Nur beim Schreiben der Seiten gelesen. Seine Website nie automatisch abrufen (seine Bedingungen vom 28.12.2026) |
 | `werkzeug/vorlage.html`, `vorlage-404.html` | Gerüst der Seiten. `index.html`, `404.html`, `de/`, `ar/`, `pl/`, `tr/` und `sitemap.xml` schreibt `werkzeug/inhalt.mjs`, nie von Hand ändern. `data-wort` = großes Wort aus Tropfen, `data-von`/`data-bis` = Tiefe je Abschnitt, `data-ruhig` = Text, vor dem das Wasser zurücktritt |
 | `ozean.css` | Zonenfarben als Variablen, Satz, eigene Aufteilung für Telefon hoch und quer, Fassung ohne WebGL (`.still`) |
 | `js/seite.js` | Verbindet Scrollstand, Hand, Gefühlswahl und Tiefenmesser mit dem Wasser; Standbilder bei reduzierter Bewegung |

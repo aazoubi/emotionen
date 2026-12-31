@@ -12,6 +12,8 @@ export default {
     sprung: "Przejdź do treści", tiefenJetzt: "Otwórz listę głębokości. Teraz: ", wasserlinie: "Linia wody", gefuehle: "Uczucia",
     halt: "Zatrzymaj wodę", haltKurz: "Zatrzymaj", weiter: "Niech woda płynie", weiterKurz: "Wznów",
     tiefen: "Głębokości", sprachen: "Język", schliessen: "Zamknij", bisTiefe: "do {n} m", challenger: "Głębia Challengera", wiederOben: "Znów na górze, w tobie", alle: "Wszystkie 24 uczucia jako tekst", alleTitel: "Wszystkie 24 uczucia",
+    karte: "Wszystkie nazwy: {n}", karteTitel: "Nazwy tego, co czujesz: {n}", karteWie: "Woda porusza się tak jak tutaj: {name}.",
+    karteDazu: "Nazwy i ich miejsce, w klatce piersiowej albo w brzuchu, pochodzą z {quelle}. To, jak odpowiada woda, jest naszą własną interpretacją.", karteQuelle: "Drzewa uczuć Amina Sabry’ego",
     frageOben: "Co zostaje, gdy gaśnie światło?", hinweis: "Przesuń dłonią po wodzie.",
     frage: "Co dziś w sobie nosisz?", frageDazu: "Wybierz uczucie. Woda odpowie.",
     schluss: ["Tu na dole nic już nie spada.", "To, co zostaje, daje oparcie."], koerper: "Ta sama woda, w tobie.", koerperHinweis: "To mapa poetycka, nie medyczna.",

@@ -80,6 +80,7 @@
       <ul class="wahl" data-ruhig="0.4">
 {{>wahl}}
       </ul>
+      <p class="wahl-mehr"><button type="button" class="wie-link" popovertarget="names">{{>karteKnopf}}</button></p>
     </section>
 
     <section id="passage" data-zone="meso" data-von="560" data-bis="1000" aria-hidden="true"></section>
@@ -155,6 +156,11 @@
     <button type="button" class="blatt-zu" popovertarget="feelings" popovertargetaction="hide">{{ui.schliessen}}</button>
     <h2 id="feelings-title">{{ui.alleTitel}}</h2>
 {{>liste}}
+  </section>
+
+  <section popover id="names" class="blatt" aria-labelledby="names-title">
+    <button type="button" class="blatt-zu" popovertarget="names" popovertargetaction="hide">{{ui.schliessen}}</button>
+{{>karte}}
   </section>
   <script type="application/json" id="worte">{{>worte}}</script>
 </body>

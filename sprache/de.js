@@ -12,6 +12,8 @@ export default {
     sprung: "Zum Inhalt springen", tiefenJetzt: "Tiefen öffnen. Jetzt: ", wasserlinie: "Wasserlinie", gefuehle: "Gefühle",
     halt: "Wasser anhalten", haltKurz: "Anhalten", weiter: "Wasser fließen lassen", weiterKurz: "Weiter",
     tiefen: "Tiefen", sprachen: "Sprache", schliessen: "Schließen", bisTiefe: "bis {n} m", challenger: "Challenger-Tief", wiederOben: "Wieder oben, in dir", alle: "Alle 24 Gefühle als Text", alleTitel: "Alle 24 Gefühle",
+    karte: "Alle {n} Namen", karteTitel: "{n} Namen für das, was du fühlst", karteWie: "Das Wasser bewegt sich wie hier: {name}.",
+    karteDazu: "Die Namen und ihr Platz in Brust oder Bauch stammen aus {quelle}. Wie das Wasser antwortet, ist unsere eigene Lesart.", karteQuelle: "Amin Sabrys Baum der Gefühle",
     frageOben: "Was bleibt, wenn das Licht geht?", hinweis: "Zieh die Hand durchs Wasser.",
     frage: "Was trägst du heute mit dir?", frageDazu: "Wähl ein Gefühl. Das Wasser antwortet.",
     schluss: ["Hier unten fällt nichts mehr.", "Was bleibt, hält."], koerper: "Dasselbe Wasser, in dir.", koerperHinweis: "Eine poetische Zuordnung, keine medizinische.",

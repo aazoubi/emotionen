@@ -12,6 +12,8 @@ export default {
     sprung: "İçeriğe geç", tiefenJetzt: "Derinlikleri aç. Şu an: ", wasserlinie: "Su çizgisi", gefuehle: "Duygular",
     halt: "Suyu durdur", haltKurz: "Durdur", weiter: "Bırak su aksın", weiterKurz: "Devam",
     tiefen: "Derinlikler", sprachen: "Dil", schliessen: "Kapat", bisTiefe: "{n} m’ye kadar", challenger: "Challenger Çukuru", wiederOben: "Yeniden yukarıda, senin içinde", alle: "24 duygunun tamamı, metin olarak", alleTitel: "24 duygunun tamamı",
+    karte: "{n} adın tümü", karteTitel: "Hissettiklerin için {n} ad", karteWie: "Su, burada olduğu gibi hareket ediyor: {name}.",
+    karteDazu: "Adlar ve göğüsteki ya da karındaki yerleri {quelle} haritasından. Suyun verdiği yanıt ise bizim yorumumuz.", karteQuelle: "Amin Sabry’nin Duygular Ağacı",
     frageOben: "Işık gidince geriye ne kalır?", hinweis: "Elini suda gezdir.",
     frage: "Bugün içinde ne taşıyorsun?", frageDazu: "Bir duygu seç. Su cevap verir.",
     schluss: ["Burada artık hiçbir şey düşmez.", "Kalan, tutar."], koerper: "Aynı su, senin içinde.", koerperHinweis: "Bu şiirsel bir harita, tıbbi değil.",

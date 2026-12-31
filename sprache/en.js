@@ -12,6 +12,8 @@ export default {
     sprung: "Skip to content", tiefenJetzt: "Open the depths. Now at: ", wasserlinie: "Waterline", gefuehle: "Feelings",
     halt: "Pause the water", haltKurz: "Pause", weiter: "Let the water flow", weiterKurz: "Resume",
     tiefen: "Depths", sprachen: "Language", schliessen: "Close", bisTiefe: "to {n} m", challenger: "Challenger Deep", wiederOben: "Back up, in you", alle: "All 24 feelings as text", alleTitel: "All 24 feelings",
+    karte: "All {n} names", karteTitel: "{n} names for what you feel", karteWie: "The water moves as it does here: {name}.",
+    karteDazu: "The names, and their place in the chest or the belly, come from {quelle}. How the water answers is our own reading.", karteQuelle: "Amin Sabry’s Tree of Feelings",
     frageOben: "What stays when the light goes?", hinweis: "Draw your hand through the water.",
     frage: "What are you carrying today?", frageDazu: "Choose a feeling. The water will answer.",
     schluss: ["Down here, nothing falls any further.", "What stays, holds."], koerper: "The same water, in you.", koerperHinweis: "A poetic map, not a medical one.",

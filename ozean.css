@@ -43,7 +43,7 @@ html:lang(ar) { font: 400 1.36rem/1.7 Amiri, Rosarivo, serif; }
 :lang(ar) > body { direction: ltr; text-align: left; }
 :lang(ar) > body :is(h1, h2, h3, p, ul, a, button, dl, .kopf-rechts, .antwort-wege, .abspann-wege, #depth, #readings, .wahl-tiefe) { direction: rtl; }
 :lang(ar) > body :is(.messer, .wahl > li, #depths ol a, .regionen h3) { direction: ltr; }
-:lang(ar) > body :is(.sprachen, .wahl ul, .antwort-wege, .abspann-wege) { justify-content: flex-end; }
+:lang(ar) > body :is(.sprachen, .wahl ul, .namen, .antwort-wege, .abspann-wege) { justify-content: flex-end; }
 html:not(:lang(ar)) .sprachen :lang(ar) { font: 400 1.2em/1 Sprachname, Amiri, serif; }
 .kurz { display: none; }
 body { margin: 0; overflow-wrap: break-word; }
@@ -113,6 +113,12 @@ h1 { width: min-content; min-width: 5.1em; font-size: calc(clamp(3.2rem, 7.6vw, 
 .wahl > li { display: grid; grid-template-columns: 10.5rem 1fr; align-items: baseline; }
 .wahl > li ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.7rem; }
 .wahl-tiefe { font-size: 1rem; }
+.wahl-mehr { margin: 2.4rem var(--rand) 0; }
+.wahl-mehr .wie-link { min-height: 44px; }
+.blatt h3:has(+ .namen) { margin-top: 2.2rem; }
+.namen { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.5rem; }
+.namen a { display: flex; align-items: center; min-height: 44px; font-size: 1.2rem; text-decoration: none; }
+.namen a:is(:hover, :focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em; }
 .wahl a { display: block; text-decoration: none; padding-block: 0.15rem; }
 .w-name { font-size: calc(1.85rem * var(--hoch)); }
 .wahl a:hover .w-name, .wahl a:focus-visible .w-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }

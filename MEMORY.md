@@ -49,7 +49,8 @@ Emotionsprotokoll:
 - `AGENTS.md`-TODO „Kernemotion eintragen“ ist weiter offen (Ahmad).
 - Echte Geräte (iPhone, Android) noch nicht geprüft, nur Chromium und WebKit auf dem Mac.
 
-- Polnisch und Türkisch (29.12.2026) sind noch nicht muttersprachlich gegengelesen. Türkische Verse: Ali Özek (QuranEnc, wie Athar). Polnische: Buczacki 1858 (Wikisource, gemeinfrei, frei übersetzt, eigene Verszählung in `polishVerse`); wo er vom Sinn abweicht (48:4, 94:2), steht nur der arabische Vers.
+- **133 Namen (Branch `feat/namen`, 31.12.2026), nicht veröffentlicht:** Namen und Seite (Brust, Bauch) aus Sabrys Karte, übernommen aus Athar. Wartet auf Ahmads Wort, am besten nach Sabrys Erlaubnis. Seine Bedingungen vom 28.12.2026 verbieten, seine Seite automatisch abzurufen.
+- Polnisch am 31.12.2026 von GPT-6.2 Astra lektoriert, einzeln übernommen. Polnisch und Türkisch (29.12.2026) sind noch nicht muttersprachlich gegengelesen. Türkische Verse: Ali Özek (QuranEnc, wie Athar). Polnische: Buczacki 1858 (Wikisource, gemeinfrei, frei übersetzt, eigene Verszählung in `polishVerse`); wo er vom Sinn abweicht (48:4, 94:2), steht nur der arabische Vers.
 
 ## Veröffentlichen
 `werkzeug/bauen.sh`, dann `dist/` zu Cloudflare Pages. Mit den Kopfzeilen aus `_headers` geprüft (Chromium, WebKit): keine CSP-Meldung, keine Anfrage nach außen.
