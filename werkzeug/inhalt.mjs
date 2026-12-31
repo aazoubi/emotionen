@@ -126,6 +126,7 @@ for (const { code } of SPRACHEN) {
     const eigen = EIGEN[code].some((q) => k === q || k.startsWith(`${q}.`));
     if (!en.has(k) && !eigen) fehlt.push(`${code}: ${k} gibt es im Englischen nicht`);
     if (en.has(k) && !k.startsWith("kopf.titel") && !k.startsWith("ui.alle") && !k.startsWith("ueber") && zahlen(s, code) !== zahlen(en.get(k), "en")) fehlt.push(`${code}: ${k} hat andere Zahlen (${zahlen(s, code)} statt ${zahlen(en.get(k), "en")})`);
+    if (code === "pl" && /kibl/i.test(s)) fehlt.push(`pl: ${k} sagt „kibla“ (klingt wie Klo), richtig ist „kierunek modlitwy“`);
     if (code === "ar" ? /[a-z]{3}/i.test(s.replace(/\{\w+\}|SIL Open Font License|Amiri Quran/g, "")) : /[\u0600-\u06ff]/.test(s)) fehlt.push(`${code}: ${k} enthält fremde Schrift`);
   }
   if (code !== "en") for (const f of belege.feelings) if (f.verse && !T[code].warum[f.id]) fehlt.push(`${code}: warum.${f.id} fehlt`);

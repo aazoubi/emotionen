@@ -60,7 +60,7 @@ pruefe(feelings.length === 24 && new Set(feelings.map((f) => f.id)).size === 24,
 
 const adressen = new Set([meta.arabic.url, meta.arabic.licence, meta.english.url, meta.german.url, meta.turkish.url, meta.polish.url]);
 for (const f of feelings) {
-  if (f.sabry.place) adressen.add(f.sabry.place.url);
+  // Sabrys Seite wird nicht automatisch aufgerufen (seine Bedingungen vom 28.12.2026)
   if (!f.verse) {
     pruefe(f.reason && !f.source, `${f.id}: ohne Vers braucht es einen Grund und keine Quelle`);
     continue;
@@ -99,7 +99,7 @@ for (const f of feelings) {
   }
 }
 
-for (const url of adressen) {
+for (const url of [...adressen].filter((u) => !new URL(u).hostname.endsWith("aminsabry.net"))) {
   const video = /[?&]v=([\w-]+)/.exec(url)?.[1];
   // YouTube antwortet auch bei gelöschten Videos mit 200, oEmbed nicht.
   await hole(video ? `https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${video}` : url).catch((e) => pruefe(false, e.message));
